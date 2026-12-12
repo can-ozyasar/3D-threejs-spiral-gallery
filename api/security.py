@@ -13,6 +13,63 @@ Layer 8: Context-only enforcement (no-hallucination guarantee — see rag_servic
 import re
 import time
 from collections import defaultdict
+from threading import Lock
+
+
+class ChatBodyLimit:
+    """Reject oversized or non-JSON chat bodies before FastAPI parses them."""
+
+    def __init__(self, app, max_bytes: int = 4096):
+        self.app = app
+        self.max_bytes = max_bytes
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or scope["path"] != "/api/chat" or scope["method"] != "POST":
+            await self.app(scope, receive, send)
+            return
+
+        headers = {key.lower(): value for key, value in scope.get("headers", [])}
+        content_type = headers.get(b"content-type", b"").split(b";", 1)[0].strip().lower()
+        status = 415 if content_type != b"application/json" else 0
+        declared = headers.get(b"content-length", b"")
+        if declared.isdigit() and int(declared) > self.max_bytes:
+            status = 413
+
+        chunks = []
+        total = 0
+        if not status:
+            while True:
+                message = await receive()
+                if message["type"] == "http.disconnect":
+                    return
+                chunk = message.get("body", b"")
+                total += len(chunk)
+                if total > self.max_bytes:
+                    status = 413
+                    break
+                chunks.append(chunk)
+                if not message.get("more_body", False):
+                    break
+
+        if status:
+            body = b'{"detail":"Invalid chat request."}'
+            await send({"type": "http.response.start", "status": status,
+                        "headers": [(b"content-type", b"application/json"),
+                                    (b"cache-control", b"no-store")]})
+            await send({"type": "http.response.body", "body": body})
+            return
+
+        body = b"".join(chunks)
+        used = False
+
+        async def replay():
+            nonlocal used
+            if not used:
+                used = True
+                return {"type": "http.request", "body": body, "more_body": False}
+            return await receive()
+
+        await self.app(scope, replay, send)
 
 # ─── Layer 2: Injection & persona-attack patterns ────────────────────────────
 INJECTION_PATTERNS = [
@@ -70,32 +127,43 @@ def sanitize_input(text: str) -> str:
 
 # ─── Layer 4: Rate limiter ────────────────────────────────────────────────────
 class RateLimiter:
-    """Sliding-window rate limiter. Thread-safe for single-process deployments."""
+    """Sliding-window rate limiter for a single process."""
 
     def __init__(self, max_per_minute: int | None = None):
         self.max = max_per_minute or int(
             __import__("os").getenv("RATE_LIMIT_PER_MINUTE", "10")
         )
         self._requests: dict[str, list[float]] = defaultdict(list)
+        self._lock = Lock()
+        self._checks = 0
 
     def check(self, identifier: str) -> bool:
         """Return True if request is allowed, False if rate-limited."""
-        now = time.time()
-        window_start = now - 60.0
-        bucket = self._requests[identifier]
-        # Evict old timestamps
-        self._requests[identifier] = [t for t in bucket if t > window_start]
-        if len(self._requests[identifier]) >= self.max:
-            return False
-        self._requests[identifier].append(now)
-        return True
+        now = time.monotonic()
+        with self._lock:
+            self._checks += 1
+            if self._checks % 256 == 0:
+                for key in list(self._requests):
+                    fresh = [t for t in self._requests[key] if t > now - 60]
+                    if fresh:
+                        self._requests[key] = fresh
+                    else:
+                        del self._requests[key]
+            bucket = [t for t in self._requests[identifier] if t > now - 60]
+            if len(bucket) >= self.max:
+                self._requests[identifier] = bucket
+                return False
+            bucket.append(now)
+            self._requests[identifier] = bucket
+            return True
 
     def seconds_until_reset(self, identifier: str) -> int:
-        bucket = self._requests.get(identifier, [])
-        if not bucket:
-            return 0
-        oldest = min(bucket)
-        return max(0, int(60 - (time.time() - oldest)))
+        with self._lock:
+            bucket = self._requests.get(identifier, [])
+            if not bucket:
+                return 0
+            oldest = min(bucket)
+            return max(0, int(60 - (time.monotonic() - oldest)))
 
 
 # ─── Layer 6: Output validation ───────────────────────────────────────────────

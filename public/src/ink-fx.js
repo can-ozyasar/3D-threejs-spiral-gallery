@@ -1,7 +1,8 @@
 // ink-fx.js — Saha Defteri mürekkep efektleri.
 // 1) .ink-dust kapları: arka planda yavaşça gezinen mürekkep tozları.
 // 2) Damla fırlaması: seçili öğelere hover'da küçük mürekkep damlaları saçılır.
-// Her ikisi de prefers-reduced-motion'da tamamen devre dışıdır.
+// 3) İletişim bölümünde e-posta adresine akan ince çizgiler.
+// Hareket azaltma tercihinde efektler devre dışıdır.
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -32,8 +33,7 @@ function spawnDust() {
 /* --- hover'da damla fırlaması ------------------------------------------- */
 
 const BURST_SELECTOR = [
-  '.hero__actions a',
-  '.blog-cta-pill',
+  '.hero__profile',
   '#rag-toggle',
   '.nav__hr',
   '.hr-btn',
@@ -83,277 +83,301 @@ function wireBursts() {
   });
 }
 
-/* --- doodle roket + mürekkep havai fişeği -------------------------------- */
+/* The drawn circle around Can follows a nearby pointer like a pen in hand. */
+function wireCircle() {
+  const mark = document.querySelector('.hero .circled');
+  const hero = document.querySelector('.hero');
+  if (!mark || !hero) return;
 
-const ROCKET_SVG = `<svg viewBox="0 0 48 48" aria-hidden="true">
-  <g fill="none" stroke="#2547c0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M10,24 C17,13 30,11 41,24 C30,37 17,35 10,24 Z" fill="#fefefd" />
-    <circle cx="27" cy="24" r="4" />
-    <path d="M15,17 L8,10" />
-    <path d="M15,31 L8,38" />
-  </g>
-  <g stroke="#eab308" stroke-width="2.6" stroke-linecap="round">
-    <path d="M8,24 L-1,24" />
-    <path d="M9,20 L3,17" />
-    <path d="M9,28 L3,31" />
-  </g>
-</svg>`;
+  let frame = 0;
+  let lastEvent = null;
+  const reset = () => {
+    mark.classList.remove('is-tracing');
+    mark.style.removeProperty('--circle-x');
+    mark.style.removeProperty('--circle-y');
+    mark.style.removeProperty('--circle-tilt');
+    mark.style.removeProperty('--trace-offset');
+  };
 
-function launchRocket() {
-  if (document.hidden) return;
-  const w = window.innerWidth;
-  const h = window.innerHeight;
-  const endX = w * 0.84;
-  const endY = h * 0.16;
+  hero.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'touch') return;
+    lastEvent = event;
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const rect = mark.getBoundingClientRect();
+      const dx = lastEvent.clientX - (rect.left + rect.width / 2);
+      const dy = lastEvent.clientY - (rect.top + rect.height / 2);
+      const nx = dx / (rect.width * .68);
+      const ny = dy / (rect.height * .85);
+      if (Math.hypot(nx, ny) > 1.7) { reset(); return; }
 
-  const el = document.createElement('div');
-  el.className = 'ink-rocket';
-  el.innerHTML = ROCKET_SVG;
-  el.style.offsetPath = `path('M -70 ${(h * 0.88).toFixed(0)} Q ${(w * 0.38).toFixed(0)} ${(h * 0.58).toFixed(0)} ${endX.toFixed(0)} ${endY.toFixed(0)}')`;
-  document.body.appendChild(el);
-
-  const dur = 2600;
-  const flight = el.animate(
-    [
-      { offsetDistance: '0%', opacity: 0 },
-      { offsetDistance: '6%', opacity: 1, offset: 0.06 },
-      { offsetDistance: '97%', opacity: 1, offset: 0.93 },
-      { offsetDistance: '100%', opacity: 0 },
-    ],
-    { duration: dur, easing: 'cubic-bezier(0.3, 0.1, 0.4, 1)' }
-  );
-
-  // uçuş boyunca arkada ince mürekkep izi
-  const trail = setInterval(() => {
-    const r = el.getBoundingClientRect();
-    if (r.width) burstAt(r.left + r.width / 2, r.top + r.height / 2, 1, 6);
-  }, 110);
-
-  flight.addEventListener('finish', () => {
-    clearInterval(trail);
-    el.remove();
+      const angle = Math.atan2(ny, nx);
+      mark.classList.add('is-tracing');
+      mark.style.setProperty('--circle-x', `${Math.max(-6, Math.min(6, dx * .035)).toFixed(1)}px`);
+      mark.style.setProperty('--circle-y', `${Math.max(-5, Math.min(5, dy * .045)).toFixed(1)}px`);
+      mark.style.setProperty('--circle-tilt', `${Math.max(-4, Math.min(4, dx * .025)).toFixed(1)}deg`);
+      mark.style.setProperty('--pen-left', `${(50 + 57 * Math.cos(angle)).toFixed(1)}%`);
+      mark.style.setProperty('--pen-top', `${(50 + 48 * Math.sin(angle)).toFixed(1)}%`);
+      mark.style.setProperty('--pen-angle', `${(angle * 180 / Math.PI + 90).toFixed(0)}deg`);
+      mark.style.setProperty('--trace-offset', `${(-(angle + Math.PI) / (Math.PI * 2) * 100).toFixed(1)}`);
+    });
   });
-
-  // varışta üç kademeli havai fişek
-  setTimeout(() => {
-    burstAt(endX, endY, 16, 96, 6);
-    setTimeout(() => burstAt(endX + 34, endY - 22, 11, 68, 5), 160);
-    setTimeout(() => burstAt(endX - 38, endY + 14, 11, 72, 5), 320);
-  }, dur - 240);
+  hero.addEventListener('pointerleave', reset);
 }
 
-function wireRocket() {
-  // yalnızca ana sayfada (hero var) ve offset-path destekleyen tarayıcılarda
-  if (!document.querySelector('.hero')) return;
-  if (!(window.CSS && CSS.supports("offset-path", "path('M0 0 L1 1')"))) return;
-  setTimeout(launchRocket, 4200);
-  setInterval(launchRocket, 26000);
-}
+/* --- postal ink currents: two banks of hand-drawn lines meet at the address --- */
 
-/* --- mürekkep girdabı: iletişimde damlalar e-postaya mıknatıs gibi çekilir --- */
-
-function wireVortex() {
+function wireInkCurrent() {
   const section = document.querySelector('.conversation');
-  const emailEl = section && section.querySelector('.conversation__email');
+  const emailEl = section?.querySelector('.conversation__email');
   if (!section || !emailEl) return;
 
   const canvas = document.createElement('canvas');
-  canvas.className = 'ink-vortex';
+  canvas.className = 'ink-current';
   canvas.setAttribute('aria-hidden', 'true');
   section.prepend(canvas);
   const ctx = canvas.getContext('2d');
+  if (!ctx) return;
 
-  // zengin mürekkep paleti: mavi ağırlıklı ama yeşil, sarı, kehribar,
-  // damga kırmızısı, mor ve turkuaz da girdaba katılır
-  const COLORS = [
-    '37,71,192', '37,71,192', '15,122,92', '234,179,8',
-    '156,107,16', '200,55,31', '112,72,232', '15,163,163',
-  ];
-  // biçim dağılımı: nokta, kare, üçgen, top ve nadiren mini bilgisayar
-  const SHAPES = ['dot', 'dot', 'dot', 'square', 'square', 'tri', 'tri', 'ball', 'pc'];
-  const COUNT = 52;
-  const LINK_DIST = 92;
-  let parts = [];
-  let running = false;
-  let rafId = 0;
-  let W = 0;
-  let H = 0;
-  let boost = 1;
+  const rightCount = 22;
+  const leftCount = 10;
+  const tokens = {
+    'right-3': ['compass', .16],
+    'right-10': ['envelope', .38],
+    'right-17': ['paperclip', .69],
+    'left-2': ['key', .1],
+    'left-7': ['pencil', .54],
+  };
+  const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
+  let width = 0;
+  let height = 0;
+  let active = false;
+  let emphasized = false;
+  let frame = 0;
 
   function resize() {
-    const r = section.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = r.width;
-    H = r.height;
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const rect = section.getBoundingClientRect();
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    width = rect.width;
+    height = rect.height;
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   }
 
-  function spawn() {
-    const side = (Math.random() * 4) | 0;
-    const t = Math.random();
-    let x, y;
-    if (side === 0) { x = t * W; y = -12; }
-    else if (side === 1) { x = W + 12; y = t * H; }
-    else if (side === 2) { x = t * W; y = H + 12; }
-    else { x = -12; y = t * H; }
-    const shape = SHAPES[(Math.random() * SHAPES.length) | 0];
-    const base = shape === 'dot' ? 1.6 + Math.random() * 2.4 : 2.6 + Math.random() * 2.6;
+  function address() {
+    const mail = emailEl.getBoundingClientRect();
+    const area = section.getBoundingClientRect();
     return {
-      x, y, vx: 0, vy: 0,
-      shape,
-      r: shape === 'pc' ? 5 + Math.random() * 2 : base,
-      rot: Math.random() * 6.2832,
-      vr: (Math.random() - 0.5) * 0.09,
-      c: COLORS[(Math.random() * COLORS.length) | 0],
-      a: 0.35 + Math.random() * 0.4,
+      x: mail.left - area.left + mail.width * .5,
+      y: mail.top - area.top + mail.height * .5,
     };
   }
 
-  function drawParticle(p) {
+  function bezier(a, b, c, d, t) {
+    const u = 1 - t;
+    return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d;
+  }
+
+  function drawToken(kind, x, y, angle, alpha) {
     ctx.save();
-    ctx.translate(p.x, p.y);
-    ctx.rotate(p.rot);
-    const col = `rgba(${p.c},${p.a})`;
-    switch (p.shape) {
-      case 'square':
-        ctx.fillStyle = col;
-        ctx.fillRect(-p.r, -p.r, p.r * 2, p.r * 2);
-        break;
-      case 'tri':
-        ctx.fillStyle = col;
-        ctx.beginPath();
-        ctx.moveTo(0, -p.r * 1.25);
-        ctx.lineTo(p.r * 1.15, p.r * 0.85);
-        ctx.lineTo(-p.r * 1.15, p.r * 0.85);
-        ctx.closePath();
-        ctx.fill();
-        break;
-      case 'ball':
-        ctx.fillStyle = col;
-        ctx.beginPath();
-        ctx.arc(0, 0, p.r * 1.15, 0, 6.2832);
-        ctx.fill();
-        ctx.fillStyle = 'rgba(255,255,255,0.65)';
-        ctx.beginPath();
-        ctx.arc(-p.r * 0.38, -p.r * 0.38, p.r * 0.34, 0, 6.2832);
-        ctx.fill();
-        break;
-      case 'pc': {
-        // mini bilgisayar doodle: ekran + ayak + taban
-        const w = p.r;
-        ctx.strokeStyle = col;
-        ctx.lineWidth = 1.4;
-        ctx.fillStyle = `rgba(${p.c},${(p.a * 0.25).toFixed(2)})`;
-        ctx.beginPath();
-        ctx.rect(-w, -w * 0.75, w * 2, w * 1.3);
-        ctx.fill();
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(0, w * 0.55);
-        ctx.lineTo(0, w * 0.95);
-        ctx.moveTo(-w * 0.6, w * 0.95);
-        ctx.lineTo(w * 0.6, w * 0.95);
-        ctx.stroke();
-        break;
-      }
-      default:
-        ctx.fillStyle = col;
-        ctx.beginPath();
-        ctx.arc(0, 0, p.r, 0, 6.2832);
-        ctx.fill();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.scale(1.2, 1.2);
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = '#f7f8f6';
+    ctx.strokeStyle = '#2547a0';
+    ctx.lineWidth = 1.3;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    if (kind === 'envelope') {
+      ctx.rect(-10, -6, 20, 12); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-10, -6); ctx.lineTo(0, 1); ctx.lineTo(10, -6); ctx.stroke();
+    } else if (kind === 'compass') {
+      ctx.arc(0, 0, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-3, 4); ctx.lineTo(2, -5); ctx.lineTo(3, 2); ctx.closePath(); ctx.fillStyle = '#2547a0'; ctx.fill();
+    } else if (kind === 'paperclip') {
+      ctx.moveTo(-7, 2); ctx.bezierCurveTo(-10, -7, 3, -9, 5, -4);
+      ctx.bezierCurveTo(8, 2, -1, 8, -4, 3); ctx.bezierCurveTo(-6, -1, 0, -5, 2, -2); ctx.stroke();
+    } else if (kind === 'key') {
+      ctx.arc(-5, 0, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-1, 0); ctx.lineTo(9, 0); ctx.lineTo(9, 4); ctx.moveTo(5, 0); ctx.lineTo(5, 3); ctx.stroke();
+    } else if (kind === 'pencil') {
+      ctx.moveTo(-9, -3); ctx.lineTo(6, -3); ctx.lineTo(10, 0); ctx.lineTo(6, 3); ctx.lineTo(-9, 3); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(6, -3); ctx.lineTo(6, 3); ctx.moveTo(-6, -3); ctx.lineTo(-6, 3); ctx.stroke();
     }
     ctx.restore();
   }
 
-  function targetPos() {
-    const er = emailEl.getBoundingClientRect();
-    const sr = section.getBoundingClientRect();
-    return { x: er.left - sr.left + er.width / 2, y: er.top - sr.top + er.height / 2 };
-  }
+  function draw(now) {
+    if (!active) return;
+    ctx.clearRect(0, 0, width, height);
+    pointer.x += (pointer.targetX - pointer.x) * .055;
+    pointer.y += (pointer.targetY - pointer.y) * .055;
+    const destination = address();
 
-  emailEl.addEventListener('pointerenter', () => { boost = 3; });
-  emailEl.addEventListener('pointerleave', () => { boost = 1; });
+    for (const side of ['right', 'left']) {
+      if (side === 'left' && width < 720) continue;
+      const count = side === 'right' ? rightCount : leftCount;
+      for (let i = 0; i < count; i += 1) {
+        const lane = i / (count - 1);
+        const wave = Math.sin(now * .00032 + i * .71);
+        const startX = side === 'right' ? width + 28 : -28;
+        const startY = side === 'right' ? height * (.12 + lane * .77) : destination.y + (lane - .5) * height * .48;
+        const endX = destination.x + Math.sin(i * 1.7) * (emphasized ? 10 : side === 'right' ? 35 : 11);
+        const endY = destination.y + (i - count / 2) * (emphasized ? 1.1 : side === 'right' ? 3.2 : 2.1);
+        const c1x = side === 'right' ? width * .77 + pointer.x * 20 : destination.x * .22 + pointer.x * 12;
+        const c1y = startY + wave * 19 + pointer.y * 26;
+        const c2x = side === 'right' ? destination.x + width * .18 + pointer.x * 16 : destination.x * .75 + pointer.x * 10;
+        const c2y = destination.y + (lane - .5) * height * (side === 'right' ? .6 : .22) + wave * 12;
+        const alpha = (i % 5 === 0 ? .23 : .11) * (emphasized ? 1.45 : 1);
 
-  function tick() {
-    if (!running) return;
-    ctx.clearRect(0, 0, W, H);
-    const t = targetPos();
+        ctx.beginPath();
+        ctx.moveTo(startX, startY);
+        ctx.bezierCurveTo(c1x, c1y, c2x, c2y, endX, endY);
+        ctx.strokeStyle = 'rgba(38, 75, 95, ' + alpha.toFixed(3) + ')';
+        ctx.lineWidth = i % 5 === 0 ? 1.5 : .8;
+        ctx.stroke();
 
-    for (const p of parts) {
-      const dx = t.x - p.x;
-      const dy = t.y - p.y;
-      const d = Math.hypot(dx, dy) || 1;
-      const ux = dx / d;
-      const uy = dy / d;
-      // mıknatıs çekimi + teğetsel girdap bileşeni
-      const pull = (Math.min(0.5, 30 / d) + 0.02) * 0.85 * boost;
-      const swirl = Math.min(0.85, 120 / d) * 0.4;
-      p.vx += ux * pull - uy * swirl * 0.32;
-      p.vy += uy * pull + ux * swirl * 0.32;
-      p.vx *= 0.945;
-      p.vy *= 0.945;
-      p.x += p.vx;
-      p.y += p.vy;
-      p.rot += p.vr + Math.hypot(p.vx, p.vy) * 0.006;
-      if (d < 26) Object.assign(p, spawn()); // adrese emildi, kenardan yeniden doğar
-    }
+        const progress = (now * .00009 + i * .071) % 1;
+        const next = Math.min(1, progress + .035);
+        ctx.beginPath();
+        ctx.moveTo(bezier(startX, c1x, c2x, endX, progress), bezier(startY, c1y, c2y, endY, progress));
+        ctx.lineTo(bezier(startX, c1x, c2x, endX, next), bezier(startY, c1y, c2y, endY, next));
+        ctx.strokeStyle = 'rgba(37, 71, 150, ' + (emphasized ? .62 : .36) + ')';
+        ctx.lineWidth = i % 4 === 0 ? 2.1 : 1.3;
+        ctx.stroke();
 
-    // sinir ağı: yakın damlalar arasında ince mürekkep bağları
-    ctx.lineWidth = 1;
-    for (let i = 0; i < parts.length; i += 1) {
-      for (let j = i + 1; j < parts.length; j += 1) {
-        const a = parts[i];
-        const b = parts[j];
-        const dx = a.x - b.x;
-        const dy = a.y - b.y;
-        const d2 = dx * dx + dy * dy;
-        if (d2 < LINK_DIST * LINK_DIST) {
-          const alpha = (1 - Math.sqrt(d2) / LINK_DIST) * 0.16;
-          ctx.strokeStyle = `rgba(37,71,192,${alpha.toFixed(3)})`;
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.stroke();
+        const token = tokens[`${side}-${i}`];
+        if (token) {
+          const t = (now * .000052 + token[1]) % 1;
+          const x = bezier(startX, c1x, c2x, endX, t);
+          const y = bezier(startY, c1y, c2y, endY, t);
+          const ahead = Math.min(.999, t + .008);
+          const tilt = Math.atan2(bezier(startY, c1y, c2y, endY, ahead) - y, bezier(startX, c1x, c2x, endX, ahead) - x);
+          drawToken(token[0], x, y, tilt, Math.min(1, t * 8, (1 - t) * 8));
         }
       }
     }
 
-    for (const p of parts) drawParticle(p);
-
-    rafId = requestAnimationFrame(tick);
+    if (emphasized) {
+      ctx.beginPath();
+      ctx.ellipse(destination.x, destination.y, 64, 22, -.08, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(37, 71, 150, .24)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+    frame = requestAnimationFrame(draw);
   }
 
-  // yalnızca bölüm görünürken çalışır — boşa rAF yakmaz
-  const io = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting && !running) {
-        running = true;
-        resize();
-        if (!parts.length) parts = Array.from({ length: COUNT }, spawn);
-        rafId = requestAnimationFrame(tick);
-      } else if (!entry.isIntersecting && running) {
-        running = false;
-        cancelAnimationFrame(rafId);
-      }
-    },
-    { threshold: 0.12 }
-  );
-  io.observe(section);
-  window.addEventListener('resize', () => { if (running) resize(); });
+  section.addEventListener('pointermove', event => {
+    const rect = section.getBoundingClientRect();
+    pointer.targetX = ((event.clientX - rect.left) / rect.width - .5) * 2;
+    pointer.targetY = ((event.clientY - rect.top) / rect.height - .5) * 2;
+  });
+  section.addEventListener('pointerleave', () => {
+    pointer.targetX = 0;
+    pointer.targetY = 0;
+  });
+  emailEl.addEventListener('pointerenter', () => { emphasized = true; });
+  emailEl.addEventListener('pointerleave', () => { emphasized = false; });
+  emailEl.addEventListener('focus', () => { emphasized = true; });
+  emailEl.addEventListener('blur', () => { emphasized = false; });
 
-  // Tuvalin CSS kutusu inset:0 ile her reflow'da otomatik takip eder, ama
-  // çizim çözünürlüğü (canvas.width/height) yalnızca JS ile güncellenir.
-  // Mobilde .conversation__row 3 sütundan 1 sütuna yığılınca bölüm boyu
-  // ciddi değişiyor ama bu bir 'resize' olayı tetiklemez (adres çubuğu
-  // kayması, kırılma noktası geçişi vb.) — tuval gerilip girdap mail'in
-  // üstünden kayardı. ResizeObserver, sebep ne olursa olsun asıl kutu
-  // boyu değiştiğinde haber verir.
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !active) {
+      active = true;
+      resize();
+      frame = requestAnimationFrame(draw);
+    } else if (!entry.isIntersecting && active) {
+      active = false;
+      cancelAnimationFrame(frame);
+    }
+  }, { threshold: .12 });
+  observer.observe(section);
+  window.addEventListener('resize', () => { if (active) resize(); });
   if ('ResizeObserver' in window) {
-    const ro = new ResizeObserver(() => { if (running) resize(); });
-    ro.observe(section);
+    new ResizeObserver(() => { if (active) resize(); }).observe(section);
   }
+}
+
+/* Reference notes are linked by a moving, hand-drawn correspondence thread. */
+function wireReferenceThreads() {
+  const section = document.querySelector('.references');
+  const cards = [...(section?.querySelectorAll('.reference-card') || [])];
+  if (!section || cards.length < 2) return;
+
+  section.classList.add('has-motion');
+  cards.forEach((card, i) => card.style.setProperty('--ref-order', i));
+  const canvas = document.createElement('canvas');
+  canvas.className = 'references__thread';
+  canvas.setAttribute('aria-hidden', 'true');
+  section.prepend(canvas);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) { section.classList.remove('has-motion'); return; }
+  let width = 0;
+  let height = 0;
+  let active = false;
+  let hover = -1;
+  let frame = 0;
+
+  function resize() {
+    const box = section.getBoundingClientRect();
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    width = box.width; height = box.height;
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  }
+
+  function draw(now) {
+    if (!active) return;
+    ctx.clearRect(0, 0, width, height);
+    const root = section.getBoundingClientRect();
+    const vertical = window.innerWidth < 760;
+    const anchors = cards.map(card => {
+      const r = card.getBoundingClientRect();
+      return { x: r.left - root.left + (vertical ? 19 : r.width / 2), y: r.top - root.top + (vertical ? r.height / 2 : 2) };
+    });
+
+    for (let i = 0; i < anchors.length - 1; i += 1) {
+      const a = anchors[i];
+      const b = anchors[i + 1];
+      const cx = vertical ? Math.min(a.x, b.x) - 28 : (a.x + b.x) / 2;
+      const cy = vertical ? (a.y + b.y) / 2 : Math.min(a.y, b.y) - 29 - Math.sin(now * .00035 + i) * 3;
+      const lit = hover === i || hover === i + 1;
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.quadraticCurveTo(cx, cy, b.x, b.y);
+      ctx.strokeStyle = `rgba(37,71,150,${lit ? .62 : .32})`;
+      ctx.lineWidth = lit ? 1.7 : 1.1;
+      ctx.stroke();
+      const t = (now * .00009 + i * .21) % 1;
+      const u = 1 - t;
+      const x = u * u * a.x + 2 * u * t * cx + t * t * b.x;
+      const y = u * u * a.y + 2 * u * t * cy + t * t * b.y;
+      ctx.beginPath(); ctx.arc(x, y, lit ? 3.5 : 2.3, 0, Math.PI * 2);
+      ctx.fillStyle = lit ? '#2547c0' : '#718aa6';
+      ctx.fill();
+    }
+    frame = requestAnimationFrame(draw);
+  }
+
+  cards.forEach((card, i) => {
+    card.addEventListener('pointerenter', () => { hover = i; });
+    card.addEventListener('pointerleave', () => { hover = -1; });
+  });
+  const io = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      section.classList.add('is-in-view');
+      if (!active) { active = true; resize(); frame = requestAnimationFrame(draw); }
+    } else if (active) { active = false; cancelAnimationFrame(frame); }
+  }, { threshold: .12 });
+  io.observe(section);
+  window.addEventListener('resize', () => { if (active) resize(); });
+  if ('ResizeObserver' in window) new ResizeObserver(() => { if (active) resize(); }).observe(section);
 }
 
 /* --- görünüme girince çizilen mürekkep öğeleri (.ink-draw, .ink-swipe) --- */
@@ -379,15 +403,17 @@ if (!reduced) {
     document.addEventListener('DOMContentLoaded', () => {
       spawnDust();
       wireBursts();
+      wireCircle();
       wireInkReveal();
-      wireRocket();
-      wireVortex();
+      wireInkCurrent();
+      wireReferenceThreads();
     });
   } else {
     spawnDust();
     wireBursts();
+    wireCircle();
     wireInkReveal();
-    wireRocket();
-    wireVortex();
+    wireInkCurrent();
+    wireReferenceThreads();
   }
 }

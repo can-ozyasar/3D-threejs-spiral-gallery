@@ -1,67 +1,21 @@
-// rag-world.js — AXIOM Portal: teaser → ink-iris transition → a cinematic
-// sky world. The chat itself is untouched — mountChatInterior/wireChatForm
-// from rag-core.js are reused as-is, so the backend, security and bilingual
-// wiring are exactly what they were before. Only the environment around it
-// (sky, light, the ink-bird companion) is new.
+// AXIOM portal: an illustrated archive landscape, entered directly from the FAB.
+// The chat form is shared with the rest of the site.
 
 import { on, ChatEvent } from "./chat-bus.js";
-import { AXIOM_ICON, mountChatInterior, t } from "./rag-core.js";
+import { mountChatInterior, t } from "./rag-core.js";
 import { createBird } from "./rag-bird.js";
 
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Elle çizilmiş doodle siluetler — bulutların arkasında, uzakta süzülür.
-// AXIOM'un kendisi artık ayrı, büyük bir mürekkep turnasıdır (rag-bird.js);
-// bunlar sadece atmosferi dolduran uzak figürlerdir.
-const SILHOUETTES = [
-  { d: "M4,10 L28,4 L24,10 L28,16 Z", w: 32, h: 20 }, // kağıt uçak
-  { d: "M14,2 L26,14 L14,26 L2,14 Z M14,2 L14,26 M2,14 L26,14", w: 28, h: 28 }, // uçurtma
-  { d: "M2,14 C2,7 8,2 15,2 C22,2 28,7 28,14 M6,14 L2,20 M24,14 L28,20 M15,2 L15,-2", w: 30, h: 22 }, // kuş
-];
-
-// onClose: dünya veya teaser HER ne şekilde kapanırsa kapansın (× düğmesi,
-// Escape, arka plana tıklama, "Vazgeç") çağrılır — FAB'ın kendi is-open
+// onClose: dünya hangi yolla kapanırsa kapansın (× düğmesi, Escape)
+// çağrılır — FAB'ın kendi is-open
 // durumunu tek bir yerden senkron tutması için.
 export function buildAxiomPortal(onClose) {
   let hasEntered = false;
   let originEl = null;
-
-  // ── Teaser ────────────────────────────────────────────────────────────
-  const teaser = document.createElement("div");
-  teaser.className = "rag-teaser";
-  teaser.setAttribute("role", "dialog");
-  teaser.setAttribute("aria-modal", "true");
-  teaser.hidden = true;
-  teaser.innerHTML = `
-    <div class="rag-teaser__backdrop"></div>
-    <div class="rag-teaser__card">
-      <span class="rag-teaser__icon">${AXIOM_ICON}</span>
-      <p class="rag-teaser__eyebrow"></p>
-      <h2 class="rag-teaser__title"></h2>
-      <p class="rag-teaser__body"></p>
-      <div class="rag-teaser__actions">
-        <button type="button" class="rag-teaser__enter"></button>
-        <button type="button" class="rag-teaser__cancel"></button>
-      </div>
-    </div>`;
-  document.body.appendChild(teaser);
-
-  const teaserEls = {
-    eyebrow: teaser.querySelector(".rag-teaser__eyebrow"),
-    title: teaser.querySelector(".rag-teaser__title"),
-    body: teaser.querySelector(".rag-teaser__body"),
-    enter: teaser.querySelector(".rag-teaser__enter"),
-    cancel: teaser.querySelector(".rag-teaser__cancel"),
-  };
-
-  function labelTeaser() {
-    teaserEls.eyebrow.textContent = t("teaserEyebrow");
-    teaserEls.title.textContent = t("teaserTitle");
-    teaserEls.body.textContent = t("teaserBody");
-    teaserEls.enter.textContent = t("teaserEnter");
-    teaserEls.cancel.textContent = t("teaserCancel");
-  }
-  labelTeaser();
+  let entranceTimer = null;
+  let focusTimer = null;
+  let closeTimer = null;
 
   // ── World ─────────────────────────────────────────────────────────────
   const world = document.createElement("div");
@@ -70,34 +24,20 @@ export function buildAxiomPortal(onClose) {
   world.setAttribute("aria-modal", "true");
   world.hidden = true;
 
-  const silhouetteMarkup = SILHOUETTES.map((s, i) => `
-    <svg class="rag-world__silhouette rag-world__silhouette--${i}" viewBox="0 0 ${s.w} ${s.h}" aria-hidden="true">
-      <path d="${s.d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-    </svg>`).join("");
-
-  // Her bulut kendi elemanı — tek tekrarlayan bir doku değil, net kümülüs
-  // siluetleri. Negatif animation-delay ile gökyüzü ilk kareden itibaren
-  // zaten dağılmış görünür (hepsi soldan aynı anda başlamaz).
-  const cloudMarkup = [
-    { depth: "back", top: 8, scale: 1.05, dur: 52, delay: -6 },
-    { depth: "back", top: 17, scale: 0.8, dur: 52, delay: -30 },
-    { depth: "mid", top: 27, scale: 1.3, dur: 36, delay: -10 },
-    { depth: "mid", top: 39, scale: 0.95, dur: 36, delay: -24 },
-    { depth: "front", top: 52, scale: 1.55, dur: 24, delay: -4 },
-    { depth: "front", top: 62, scale: 1.1, dur: 24, delay: -15 },
-  ].map((c) => `
-    <div class="rag-cloud rag-cloud--${c.depth}" style="top:${c.top}%; left:-14%; animation-duration:${c.dur}s; animation-delay:${c.delay}s;">
-      <div class="rag-cloud-shape" style="transform:scale(${c.scale})"></div>
-    </div>`).join("");
-
   world.innerHTML = `
     <div class="rag-world__sky" aria-hidden="true">
+      <div class="rag-world__halo"></div>
       <div class="rag-world__sun"></div>
-      <div class="rag-world__silhouettes">${silhouetteMarkup}</div>
-      ${cloudMarkup}
-      <div class="ink-dust"></div>
+      <svg class="rag-world__landscape" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <path class="rag-world__ridge rag-world__ridge--far" d="M0 560 C170 515 245 547 360 465 C461 402 531 446 634 390 C736 335 786 385 900 354 C1072 307 1160 428 1280 389 C1370 362 1416 345 1440 353 L1440 900 L0 900Z"/>
+        <path class="rag-world__ridge rag-world__ridge--mid" d="M0 650 C132 584 244 600 380 543 C510 488 618 522 733 474 C886 409 962 488 1100 460 C1251 426 1335 474 1440 438 L1440 900 L0 900Z"/>
+        <path class="rag-world__ridge rag-world__ridge--near" d="M0 720 C166 680 215 709 363 655 C500 606 576 645 680 612 C810 569 935 622 1032 581 C1212 510 1315 597 1440 552 L1440 900 L0 900Z"/>
+        <path class="rag-world__shore" d="M0 713 C181 680 265 727 406 672 C550 616 633 662 755 621 C902 570 1044 623 1166 584 C1287 550 1364 584 1440 553"/>
+        <path class="rag-world__shore rag-world__shore--fine" d="M0 747 C170 718 289 748 415 705 C566 660 642 702 773 654 C910 614 1068 650 1180 620 C1287 592 1370 609 1440 592"/>
+      </svg>
       <div class="rag-world__haze"></div>
     </div>
+    <div class="rag-world__folio" aria-hidden="true"><span>AXIOM</span></div>
     <button type="button" class="rag-world__close">
       <span aria-hidden="true">×</span>
     </button>
@@ -130,25 +70,18 @@ export function buildAxiomPortal(onClose) {
     world.style.setProperty("--iris-x", `${r.left + r.width / 2}px`);
     world.style.setProperty("--iris-y", `${r.top + r.height / 2}px`);
   }
+  window.addEventListener("resize", () => { if (!world.hidden) positionIris(); });
 
-  function openTeaserOrWorld(origin) {
+  function openWorldFrom(origin) {
     originEl = origin;
-    if (hasEntered) {
-      openWorld();
-      return;
-    }
-    teaser.hidden = false;
-    requestAnimationFrame(() => teaser.classList.add("is-open"));
-    teaserEls.enter.focus();
-  }
-
-  function closeTeaser(notify = true) {
-    teaser.classList.remove("is-open");
-    setTimeout(() => { teaser.hidden = true; }, reduced ? 0 : 320);
-    if (notify) onClose && onClose();
+    openWorld();
   }
 
   function openWorld() {
+    clearTimeout(closeTimer);
+    clearTimeout(entranceTimer);
+    clearTimeout(focusTimer);
+    world.classList.remove("is-closing");
     const firstEntrance = !hasEntered;
     hasEntered = true;
     positionIris();
@@ -157,40 +90,52 @@ export function buildAxiomPortal(onClose) {
     bird.wake(firstEntrance);
     // Sahne düzeni: gökyüzü açılır → kuş süzülür → sohbet camı yükselir (sinematik giriş).
     const chatDelay = reduced ? 0 : firstEntrance ? 1000 : 420;
-    setTimeout(() => chatRoot.classList.add("is-risen"), chatDelay);
-    setTimeout(() => chat.input.focus(), chatDelay + (reduced ? 40 : 260));
+    entranceTimer = setTimeout(() => chatRoot.classList.add("is-risen"), chatDelay);
+    focusTimer = setTimeout(() => chat.input.focus(), chatDelay + (reduced ? 40 : 260));
   }
 
   // Kapanış çemberi geri sarmaz (clip-path'i tersine çevirmek opacity ile
   // yarışır) — .is-open'ı KORUYUP üstüne .is-closing eklenir, böylece
   // clip-path 150%'de sabit kalır ve yalnızca opacity temiz biçimde söner.
   function closeWorld(notify = true) {
+    if (world.hidden || world.classList.contains("is-closing")) return;
+    clearTimeout(entranceTimer);
+    clearTimeout(focusTimer);
     world.classList.add("is-closing");
     chatRoot.classList.remove("is-risen");
     bird.sleep();
-    setTimeout(() => {
+    closeTimer = setTimeout(() => {
       world.hidden = true;
       world.classList.remove("is-open", "is-closing");
+      originEl?.focus();
     }, reduced ? 0 : 280);
     if (notify) onClose && onClose();
   }
 
-  teaserEls.enter.addEventListener("click", () => { closeTeaser(false); openWorld(); });
-  teaserEls.cancel.addEventListener("click", () => closeTeaser());
-  teaser.querySelector(".rag-teaser__backdrop").addEventListener("click", () => closeTeaser());
   closeBtn.addEventListener("click", () => closeWorld());
 
   document.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape") return;
-    if (!teaser.hidden) closeTeaser();
-    else if (!world.hidden) closeWorld();
+    const activeDialog = !world.hidden ? world : null;
+    if (!activeDialog) return;
+    if (e.key === "Escape") {
+      closeWorld();
+    }
+    if (e.key !== "Tab") return;
+    const focusable = [...activeDialog.querySelectorAll("button:not(:disabled), input:not(:disabled)")];
+    const first = focusable[0];
+    const last = focusable.at(-1);
+    if (!first) return;
+    if (e.shiftKey && (document.activeElement === first || !activeDialog.contains(document.activeElement))) {
+      e.preventDefault(); last.focus();
+    } else if (!e.shiftKey && (document.activeElement === last || !activeDialog.contains(document.activeElement))) {
+      e.preventDefault(); first.focus();
+    }
   });
 
-  // Dil değişince teaser'ı da yeniden etiketle (rag-core zaten chat'i kendi güncelliyor).
+  // Dil değişince kapanış etiketini yenile (rag-core sohbeti kendi güncelliyor).
   document.addEventListener("click", (e) => {
     if (e.target.id === "lang-toggle") {
       setTimeout(() => {
-        labelTeaser();
         closeBtn.setAttribute("aria-label", t("worldClose"));
       }, 50);
     }
@@ -199,7 +144,8 @@ export function buildAxiomPortal(onClose) {
   return {
     chat,
     closeBtn,
-    openTeaserOrWorld,
+    openWorldFrom,
     closeWorld: () => closeWorld(false),
+    closePortal: () => closeWorld(false),
   };
 }

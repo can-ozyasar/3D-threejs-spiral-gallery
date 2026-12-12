@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="title">
+  <title id="title">İleri Sistemler ve Proje Geliştirme Kulübü işareti</title>
+  <path fill="#13436a" d="M100 7c-21 29-39 72-44 112L9 172h49l42-62V7Z"/>
+  <path fill="#1684b9" d="M100 7c21 29 39 72 44 112l47 53h-49l-42-62V7Z"/>
+  <path fill="#216f9a" d="M100 7c-10 16-19 37-24 60l24 43V7Z"/>
+  <path fill="#e89358" d="m58 172 42-35 42 35v24l-42-27-42 27v-24Z"/>
+  <path fill="#c96c37" d="m100 137 42 35v24l-42-27v-32Z"/>
+</svg>

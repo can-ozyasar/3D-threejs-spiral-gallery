@@ -1,3 +1,4 @@
+<!-- Archived: HR mode is not published. Move back to public/hr.html to reactivate. -->
 <!doctype html>
 <html lang="tr">
 <head>
@@ -641,7 +642,6 @@
 
       <div class="hr-actions" aria-label="Hızlı aksiyonlar">
         <a class="hr-btn hr-btn--primary" href="mailto:can.ozyasarr@gmail.com" data-en="Email directly">E-posta gönder</a>
-        <a class="hr-btn" href="/CV_MCanOzyasar.pdf" download data-en="Download CV">CV indir</a>
         <a class="hr-btn" href="/#projeler" data-en="View projects">Projeleri gör</a>
         <a class="hr-btn" href="https://github.com/can-ozyasar" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -834,7 +834,6 @@
       </div>
       <div class="hr-cta__actions">
         <a class="hr-btn hr-btn--primary" href="mailto:can.ozyasarr@gmail.com">can.ozyasarr@gmail.com</a>
-        <a class="hr-btn" href="/CV_MCanOzyasar.pdf" download data-en="Download CV">CV indir</a>
         <a class="hr-btn" href="/#referanslar" data-en="View references">Referansları gör</a>
       </div>
     </section>

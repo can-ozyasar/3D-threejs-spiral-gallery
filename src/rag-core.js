@@ -12,26 +12,19 @@ export const SESSION_ID = crypto.randomUUID();
 const UI = {
   tr: {
     title: "AXIOM",
-    subtitle: "Yalnızca arşiv bilgileri",
+    subtitle: "Can'ın araştırma arşivi",
     placeholder: "Can'ın projeleri, deneyimi veya becerileri hakkında sor…",
     send: "Gönder",
     thinking: "AXIOM arşivleri taranıyor…",
     error429: "Çok fazla soru. Lütfen bir dakika bekleyin.",
     error400: "AXIOM bu girdiyi tanımıyor. Lütfen sorunuzu yeniden yazın.",
     errorGeneric: "AXIOM şu an ulaşılamıyor. Daha sonra tekrar deneyin.",
-    welcome:
-      "Merhaba. Ben AXIOM — Can Özyaşar'ın araştırmalarını, projelerini ve deneyimlerini sessizce izleyen dijital izdüşümüyüm. Ne öğrenmek istersin?",
-    teaserEyebrow: "Ek A — Canlı Arşiv",
-    teaserTitle: "AXIOM evrenine hazır mısın?",
-    teaserBody:
-      "Bulutların ardında, Can'ın arşivini bilen bir izdüşüm seni bekliyor. Sorularını oraya taşı.",
-    teaserEnter: "Evrene gir →",
-    teaserCancel: "Vazgeç",
+    welcome: "Merhaba, ben AXIOM. Can'ın projeleri veya araştırmaları hakkında ne öğrenmek istersin?",
     worldClose: "Evreni kapat",
   },
   en: {
     title: "AXIOM",
-    subtitle: "Archive knowledge only",
+    subtitle: "Can's research archive",
     placeholder: "Ask about Can's projects, experience or skills…",
     send: "Send",
     thinking: "AXIOM scanning archives…",
@@ -39,14 +32,7 @@ const UI = {
     error400:
       "AXIOM does not recognise that input. Please rephrase your question.",
     errorGeneric: "AXIOM is unreachable right now. Try again later.",
-    welcome:
-      "Greetings. I am AXIOM — the digital presence who quietly watches over Can Özyaşar's research, projects, and experience. What would you like to know?",
-    teaserEyebrow: "Appendix A — Live Archive",
-    teaserTitle: "Ready for the AXIOM universe?",
-    teaserBody:
-      "Behind the clouds, a digital presence who knows Can's archive is waiting. Bring your questions there.",
-    teaserEnter: "Enter the universe →",
-    teaserCancel: "Cancel",
+    welcome: "Hello, I'm AXIOM. What would you like to know about Can's projects or research?",
     worldClose: "Close the universe",
   },
 };
@@ -97,6 +83,7 @@ export async function fetchAnswer(question) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ question, session_id: SESSION_ID }),
+    signal: AbortSignal.timeout(30000),
   });
 
   if (res.status === 429) throw new Error("429");
@@ -104,6 +91,7 @@ export async function fetchAnswer(question) {
   if (!res.ok) throw new Error("generic");
 
   const data = await res.json();
+  if (typeof data.answer !== "string" || data.answer.length > 5000) throw new Error("generic");
   return data.answer;
 }
 

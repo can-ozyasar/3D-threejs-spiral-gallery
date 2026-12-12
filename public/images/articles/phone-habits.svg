@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" role="img" aria-labelledby="title">
+  <title id="title">A repeating signal around a quiet phone</title>
+  <rect width="600" height="300" fill="#dce8e4"/>
+  <g fill="none" stroke="#7f9d99" opacity=".45">
+    <path d="M-25 210 C85 115 162 96 246 151 S413 285 635 95" stroke-width="2"/>
+    <path d="M-25 235 C81 140 177 114 246 170 S425 298 635 122" stroke-width="1"/>
+    <path d="M-25 262 C93 166 184 143 246 190 S429 318 635 148" stroke-width="1"/>
+  </g>
+  <g transform="translate(276 35) rotate(-10 70 110)">
+    <rect x="0" y="0" width="140" height="230" rx="19" fill="#263f49" stroke="#172d37" stroke-width="5"/>
+    <rect x="9" y="12" width="122" height="198" rx="10" fill="#edf3e9"/>
+    <path d="M26 92 C61 64 79 112 111 84 M25 133 C65 101 91 155 113 126" fill="none" stroke="#547d82" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="70" cy="177" r="8" fill="none" stroke="#547d82" stroke-width="2"/>
+    <path d="M56 8 h28" stroke="#a7c3bd" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g fill="none" stroke="#284851" stroke-width="2" opacity=".8">
+    <circle cx="346" cy="148" r="122" stroke-dasharray="5 15"/>
+    <circle cx="346" cy="148" r="148" stroke-dasharray="1 13"/>
+    <path d="M83 35 v32 M67 51 h32 M510 213 v29 M496 227 h28"/>
+  </g>
+</svg>

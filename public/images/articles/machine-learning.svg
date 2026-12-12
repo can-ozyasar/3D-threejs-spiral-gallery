@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" role="img" aria-labelledby="title">
+  <title id="title">Three distinct paths of learning on graph paper</title>
+  <rect width="600" height="300" fill="#e1eae4"/>
+  <g stroke="#a9bdb7" stroke-width="1" opacity=".55">
+    <path d="M0 50 H600 M0 100 H600 M0 150 H600 M0 200 H600 M0 250 H600 M50 0 V300 M100 0 V300 M150 0 V300 M200 0 V300 M250 0 V300 M300 0 V300 M350 0 V300 M400 0 V300 M450 0 V300 M500 0 V300 M550 0 V300"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 234 C99 230 121 154 177 151 S260 97 305 94 S363 121 409 79 S514 43 565 38" stroke="#274b5a" stroke-width="5"/>
+    <path d="M44 210 C111 189 119 204 174 172 S264 135 302 172 S389 192 433 155 S512 137 565 103" stroke="#5b8180" stroke-width="3" stroke-dasharray="1 10"/>
+    <path d="M45 250 C101 205 143 254 188 213 S271 232 319 191 S415 238 459 202 S523 227 566 190" stroke="#8ba7a0" stroke-width="3"/>
+  </g>
+  <g fill="#e1eae4" stroke="#274b5a" stroke-width="3">
+    <circle cx="45" cy="234" r="7"/><circle cx="177" cy="151" r="7"/><circle cx="305" cy="94" r="7"/><circle cx="409" cy="79" r="7"/><circle cx="565" cy="38" r="7"/>
+  </g>
+</svg>

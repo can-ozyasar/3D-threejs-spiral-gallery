@@ -20,6 +20,17 @@ const lenis = new Lenis({
 // positions even though Lenis is interpolating wheel events.
 lenis.on('scroll', ScrollTrigger.update);
 
+// The fieldnote gallery consumes wheel gestures while its cards are centered.
+// Cancel any smooth-scroll target left by the gesture that brought it into view;
+// otherwise the page can drift past the gallery on the way back up.
+window.addEventListener('fieldnote:pin', event => {
+  const stage = event.detail?.stage;
+  if (!(stage instanceof HTMLElement)) return;
+  const bounds = stage.getBoundingClientRect();
+  const offset = (bounds.top + bounds.bottom - window.innerHeight) / 2;
+  lenis.scrollTo(window.scrollY + offset, { immediate: true, force: true });
+});
+
 function lenisRaf(time) {
   lenis.raf(time);
   requestAnimationFrame(lenisRaf);

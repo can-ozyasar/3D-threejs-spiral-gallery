@@ -1,6 +1,6 @@
 """
 knowledge.py — Curated knowledge chunks for the RAG system.
-Source of truth: cv.md (verified 2026-05-13).
+Source of truth: owner's CV (2026-10-01) and portfolio updates (2026-10-08).
 Each chunk has: id, section (display label), text (for embedding + retrieval).
 """
 
@@ -10,7 +10,8 @@ CHUNKS: list[dict] = [
         "section": "Kimlik / Identity",
         "text": (
             "Ad: Muhammed Can Özyaşar. "
-            "Ünvan: YZ/ML Araştırmacısı, TÜBİTAK Proje Yürütücüsü, ML Odaklı Backend Geliştirici. "
+            "Sakarya Üniversitesi Bilgisayar Mühendisliği 4. sınıf öğrencisi; yapay zekâ alanında gelişiyor. "
+            "TÜBİTAK 2209-A proje yürütücüsü ve Morexim'de gönüllü yapay zekâ stajyeri. "
             "E-posta: can.ozyasarr@gmail.com. "
             "Web sitesi: canozyasar.dev. GitHub: github.com/can-ozyasar. "
             "LinkedIn: linkedin.com/in/muhammed-can-ozyasar. "
@@ -21,26 +22,25 @@ CHUNKS: list[dict] = [
         "id": "summary",
         "section": "Profesyonel Özet / Summary",
         "text": (
-            "Sakarya Üniversitesi Bilgisayar Mühendisliği 3. sınıf öğrencisi (GNO: 3,27/4,00). "
+            "Sakarya Üniversitesi Bilgisayar Mühendisliği 4. sınıf öğrencisi (GNO: 3,25/4,00). "
             "TÜBİTAK 2209-A kapsamında federe öğrenme tabanlı tıbbi görüntü sınıflandırma projesini yürütüyor. "
-            "TÜBİTAK 2247-C STAR programında lityum-iyon batarya SoH/SoC tahmini için makine öğrenmesi modelleri geliştiriyor (Şubat 2026–). "
-            "PyTorch, scikit-learn ve LLM entegrasyonuyla üretim kalitesinde YZ sistemleri inşa etti. "
+            "TÜBİTAK 2247-C STAR araştırmasını Şubat–Ağustos 2026 arasında tamamladı; lityum-iyon batarya SoH/SoC tahmini üzerine çalıştı. "
+            "ProSicht Ar-Ge stajında Gaussian Splatting ile mobil videodan 3B yeniden oluşturma üzerine çalıştı. "
+            "Şu anda Morexim'de dış ticaret platformunun yapay zekâ tarafında ekipçe proje geliştiriyor. "
             "RAG mimarisi ve federe öğrenme pipeline'larında uygulamalı deneyim. "
             "Obsidian tabanlı araştırma sistemiyle güncel YZ/ML makalelerini takip ediyor, bulgularını GitHub'da paylaşıyor. "
-            "Claude Code gibi YZ ajan sistemlerini open-source araçlarla (Obsidian, Fabric) güçlendiriyor. "
-            "Uygulamalı YZ/ML mühendisliği alanında teknik pozisyon hedefliyor."
+            "Bilgisayarlı görü, federe öğrenme, zaman serileri ve üretken yapay zekâ alanlarında gelişiyor."
         ),
     },
     {
         "id": "exp_star",
         "section": "Deneyim: TÜBİTAK 2247-C STAR",
         "text": (
-            "TÜBİTAK 2247-C STAR Programı — Öğrenci Araştırmacı (Şubat 2026 – devam ediyor). "
+            "TÜBİTAK 2247-C STAR Programı — Öğrenci Araştırmacı (Şubat–Ağustos 2026; tamamlandı). "
             "SoH/SoC Tahmin Modelleri: Lityum-iyon batarya sağlık durumu (SoH) ve şarj durumu (SoC) tahmini için "
             "Random Forest ve LSTM regresyon modelleri geliştirildi. Büyük ölçekli zaman serisi verisi üzerinde "
             "kayan pencere (sliding window) özellik çıkarımı ve Bayesian hiperparametre optimizasyonu uygulandı. "
-            "Radar Sinyal İşleme Araştırması: BSM kapsamında YZ tabanlı radar sinyal işleme modülüne katkı. "
-            "Akademik Çıktı: Teknik ilerleme raporları ve literatür sentezi; konferans yayını hedefleniyor."
+            "Teknik ilerleme raporları ve literatür taraması da yürüttü."
         ),
     },
     {
@@ -50,8 +50,8 @@ CHUNKS: list[dict] = [
             "TÜBİTAK 2209-A Üniversite Öğrencileri Araştırma Projeleri — Proje Yürütücüsü (2025 – devam ediyor). "
             "Federe Öğrenme Sistemi: Hasta verilerini merkezi sunucuya göndermeden HAM10000 veri kümesiyle "
             "ResNet-18 tabanlı cilt lezyon sınıflandırıcı eğitmek için FedAvg algoritması uygulandı. "
-            "Gizlilik Tasarımı: KVKK/GDPR uyumlu mimari; yalnızca model ağırlıkları transfer edildi. "
-            "Mevcut Metrikler: 3-sınıf sınıflandırmada %84 doğruluk (non-federe baseline: %81). "
+            "Gizlilik Tasarımı: Hasta verilerini merkezileştirmeden model güncellemelerini toplama yaklaşımı. "
+            "Mevcut Metrikler: İki sınıflı güncel deneylerde %84 doğruluk. "
             "Teknolojiler: Python, PyTorch, ResNet-18, FedAvg, HAM10000."
         ),
     },
@@ -60,10 +60,8 @@ CHUNKS: list[dict] = [
         "section": "Deneyim: Turkcell Global Bilgi",
         "text": (
             "Turkcell Global Bilgi — Bilgi Teknolojileri Stajyeri (Yaz 2025). "
-            "Otomasyon & Analitik: UiPath ile tekrarlayan iş akışları otomasyona alındı; "
-            "Power BI panoları oluşturularak manuel raporlama süreçleri ortadan kaldırıldı. "
-            "Sistem Yönetimi: Active Directory ve VMware Horizon üzerinden 500+ kullanıcı hesabı yönetildi. "
-            "L1/L2 BT destek süreçleri kök neden analizi yöntemiyle işlendi."
+            "Active Directory ve VMware Horizon üzerinden 500'den fazla kullanıcıya yönelik servis masası süreçlerine destek verdi. "
+            "Power BI raporlaması ve RPA süreçlerinde görev aldı."
         ),
     },
     {
@@ -74,8 +72,8 @@ CHUNKS: list[dict] = [
             "Durum: Aktif, TÜBİTAK destekli araştırma. Rol: Proje Yürütücüsü. "
             "Açıklama: Federated Learning sistemi, HAM10000 cilt lezyon veri seti üzerinde "
             "hasta verilerini merkezi sunucuya göndermeden ResNet-18 eğitiyor. "
-            "FedAvg toplama algoritması, kayan pencere özellik çıkarımı, Bayesian hiperparametre optimizasyonu. "
-            "Mevcut doğruluk: %84 (baseline %81). KVKK/GDPR uyumlu. "
+            "FedAvg toplama algoritması. "
+            "İki sınıflı güncel deneylerde doğruluk: %84. "
             "Teknolojiler: Python, PyTorch, ResNet-18, FedAvg, HAM10000. "
             "GitHub: github.com/can-ozyasar/federe_proje"
         ),
@@ -100,7 +98,7 @@ CHUNKS: list[dict] = [
         "text": (
             "Proje: YZ Destekli Portföy — RAG Tabanlı Akıllı Asistan. "
             "Durum: Canlı üretimde, canozyasar.dev adresinde erişilebilir. "
-            "RAG Pipeline: CV ve belge içeriği üzerinde anlamsal arama için Qdrant vektör veritabanı kullanan "
+            "RAG Pipeline: portföy ve belge içeriği üzerinde anlamsal arama için Qdrant vektör veritabanı kullanan "
             "üretim kalitesinde Retrieval-Augmented Generation sistemi. "
             "LLM Entegrasyonu: Google Gemini API ile sistem-komut mühendisliği ve çok turlu bağlam yönetimi. "
             "Halüsinasyon oranı saf LLM yaklaşımına kıyasla anlamlı düzeyde azaltıldı. "
@@ -113,12 +111,12 @@ CHUNKS: list[dict] = [
         "section": "Proje: TeklifAkış",
         "text": (
             "Proje: TeklifAkış — KOBİ Teklif Yönetim Sistemi. "
-            "Durum: TÜBİTAK 1812 mentörlük programı kapsamında aktif geliştirme. "
+            "Durum: TÜBİTAK 1812 başvurusu son değerlendirme aşamasına ulaştı, destek kazanmadı; MVP çalışması sürüyor. "
             "Problem: KOBİ'lerin ihale ve teklif süreçleri; manuel takip eksikliği nedeniyle hata ve gecikmeye açık. "
             "OCR + LLM Entegrasyonu: Teklif PDF'leri ve taranan belgeler OCR katmanından geçirilmekte; "
             "ham metin LLM'e aktarılarak kritik alanlar yapılandırılmış formatta çıkarılmaktadır. "
             "Manuel veri girişi süreci ortadan kaldırılmaktadır. "
-            "Durum: Müşteri keşfi tamamlandı, MVP iterasyonu sürmektedir. "
+            "Müşteri keşfi ve MVP iterasyonları yürütüldü. "
             "Teknolojiler: Python, OCR (Tesseract/Azure OCR), LLM (Yapılandırılmış Çıktı), REST API."
         ),
     },
@@ -153,11 +151,10 @@ CHUNKS: list[dict] = [
         "section": "Proje: BSM Batarya Yönetim Sistemi",
         "text": (
             "Proje: BSM Batarya Yönetim Sistemi — Lityum-iyon SoH/SoC Tahmin. "
-            "Durum: Aktif araştırma (TÜBİTAK 2247-C STAR kapsamında). "
+            "Durum: TÜBİTAK 2247-C STAR kapsamında Şubat–Ağustos 2026 arasında yürütüldü. "
             "Açıklama: Lityum-iyon batarya sağlık durumu (SoH) ve şarj durumu (SoC) tahmini için "
             "Random Forest ve LSTM regresyon modelleri. "
             "Kayan pencere özellik çıkarımı, Bayesian hiperparametre optimizasyonu uygulandı. "
-            "YZ tabanlı radar sinyal işleme modülüne de katkı sağlandı. "
             "Teknolojiler: Python, scikit-learn, PyTorch, LSTM, Random Forest."
         ),
     },
@@ -198,7 +195,7 @@ CHUNKS: list[dict] = [
         "section": "Eğitim ve Sertifikalar",
         "text": (
             "Sakarya Üniversitesi — Bilgisayar Mühendisliği Lisans (Eylül 2023 – devam ediyor). "
-            "GNO: 3,27/4,00. 1 Yüksek Onur Belgesi, 4 Onur Belgesi. "
+            "GNO: 3,25/4,00. 1 Yüksek Onur Belgesi, 4 Onur Belgesi. "
             "Devam Eden Programlar: YÖK Yapay Zeka Akademisi (İTÜ, ODTÜ, Boğaziçi, YÖK); "
             "Milli Teknoloji Akademisi — YZ Uzmanlık Programı; "
             "HepsiBurada × SistersLab — Girişimcilik ve Mühendislik Programı. "
@@ -212,17 +209,39 @@ CHUNKS: list[dict] = [
         "id": "activities",
         "section": "Ekstra Faaliyetler ve Liderlik",
         "text": (
-            "SAÜ Synapse — Teknofest Sağlık Kategorisi, Takım Kaptanı (2026–). "
-            "İlk değerlendirme aşamasını geçmiş çok disiplinli teknik takıma liderlik. "
+            "SAÜ Synapse — TEKNOFEST Sağlıkta Yapay Zekâ, takım kaptanı ve ML mimarı (2026). "
+            "Diyarbakır finaline ulaşıldı; derece alınmadı. "
+            "Sakarya Üniversitesi İleri Sistemler ve Proje Geliştirme Kulübünde gönüllü proje organizasyon "
+            "başkan yardımcısı; etkinlikleri planlayıp düzenleyen ana ekipte görev alıyor. "
+            "DERSDEM gönüllüsü; öğrenci eşleştirmeleri ve kayıt doğrulamasına destek veriyor. "
             "SATSO Teknokent Füzyon Kuluçka — GFAST Programı, Girişimci/StarTex Finalisti (2025-2026). "
             "3 aylık girişimcilik programını tamamladı; EnerjİZeka projesiyle son 10 takım arasına girdi. "
-            "TÜBİTAK 1812 Programı — Girişimci Katılımcı (2026–). "
+            "TÜBİTAK 1812 başvurusu son değerlendirme aşamasına ulaştı; destek kazanmadı. "
             "TeklifAkış: KOBİ süreç yönetimi odaklı yazılım ürünü geliştirme. "
             "TOG Vakfı (Sakarya) — Proje Koordinatörü (2025–). "
             "'Benimle, Cumhuriyetle' projesi: paydaş iletişimi ve proje yönetimi. "
             "Sürekli Öğrenme: Obsidian graf yapısıyla güncel YZ/ML makaleleri (arXiv, Papers With Code) "
             "düzenli olarak incelenmekte; öğrenimlerin pratik uygulama senaryoları GitHub'da yayımlanmaktadır. "
-            "Obsidian Vault: github.com/can-ozyasar/MY_Paper_Library"
+            "Obsidian Vault: github.com/can-ozyasar/MY_Paper_Library. "
+            "Kamp için farklı illere gidiyor; bazen çadır kuruyor, bazen Tiny House'da kalıyor. "
+            "Arkadaşlarıyla da tek başına da doğada vakit geçirmekten keyif alıyor."
+        ),
+    },
+    {
+        "id": "exp_morexim",
+        "section": "Deneyim: Morexim",
+        "text": (
+            "Morexim — gönüllü yapay zekâ stajyeri (2026, halen devam ediyor). "
+            "Dış ticaret platformu niteliğindeki bir projede yapay zekâ tarafında ekip üyesi. "
+            "Ekipçe ürün geliştirme, ortak karar, geri bildirim ve iş devri deneyimi kazanıyor."
+        ),
+    },
+    {
+        "id": "exp_prosicht",
+        "section": "Deneyim: ProSicht",
+        "text": (
+            "ProSicht Ar-Ge stajyeri (Temmuz–Ağustos 2026). Mobil videodan Gaussian Splatting ile "
+            "3B sahne yeniden oluşturma; yangın tespiti ve simülasyon kullanım senaryosu."
         ),
     },
     {

@@ -1,0 +1,6 @@
+# Local-only material; never upload archived pages or environment files.
+archive/
+dist/
+node_modules/
+.env
+.env.*

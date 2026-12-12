@@ -14,11 +14,12 @@ from contextlib import asynccontextmanager
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from fastapi.concurrency import run_in_threadpool
+from pydantic import BaseModel, Field
 
 load_dotenv()
 
-from api.security import RateLimiter, sanitize_input, validate_output
+from api.security import ChatBodyLimit, RateLimiter, sanitize_input, validate_output
 from api.rag_service import get_service
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s │ %(message)s")
@@ -59,6 +60,7 @@ app.add_middleware(
     allow_methods=["POST", "GET"],
     allow_headers=["Content-Type"],
 )
+app.add_middleware(ChatBodyLimit)
 
 # ─── Rate limiter (Layer 4) ──────────────────────────────────────────────────
 _limiter = RateLimiter()
@@ -66,11 +68,8 @@ _limiter = RateLimiter()
 
 # ─── Schema ──────────────────────────────────────────────────────────────────
 class ChatRequest(BaseModel):
-    question: str
-    session_id: str = "anonymous"
-
-    class Config:
-        max_anystr_length = 600
+    question: str = Field(..., min_length=1, max_length=500)
+    session_id: str = Field(default="anonymous", max_length=64)
 
 
 class ChatResponse(BaseModel):
@@ -105,8 +104,7 @@ async def chat(request: Request, body: ChatRequest):
 
     # Layer 5 — Stateless: no session history stored or passed to LLM
     try:
-        svc = get_service()
-        raw_answer = svc.chat(clean_question)
+        raw_answer = await run_in_threadpool(lambda: get_service().chat(clean_question))
     except Exception as e:
         logger.error(f"RAG error: {e}")
         raise HTTPException(

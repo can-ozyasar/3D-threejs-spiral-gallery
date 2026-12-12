@@ -4,14 +4,14 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
   <title>Blog — Muhammed Can Özyaşar</title>
-  <meta name="description" content="Applied AI, PyTorch ile Derin Öğrenme, RAG ve Backend Mühendisliği üzerine teknik yazılar."/>
+  <meta name="description" content="Muhammed Can Özyaşar'ın yapay zekâ, araştırma ve mühendislik üzerine notları; öğrendiklerini ve sahada gördüklerini kendi sözcükleriyle anlattığı yazılar."/>
   <meta name="robots" content="index, follow"/>
   <link rel="canonical" href="https://canozyasar.dev/blog.html"/>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="Muhammed Can Özyaşar — Saha Defteri"/>
   <meta property="og:title" content="Blog — Muhammed Can Özyaşar"/>
-  <meta property="og:description" content="Applied AI, PyTorch ile Derin Öğrenme, RAG ve Backend Mühendisliği üzerine teknik yazılar."/>
+  <meta property="og:description" content="Yapay zekâ, araştırma ve mühendislik üzerine notlar; sahada öğrenilenler ve merak edilen sorular."/>
   <meta property="og:url" content="https://canozyasar.dev/blog.html"/>
   <meta property="og:locale" content="tr_TR"/>
   <meta property="og:image" content="https://canozyasar.dev/og-image.jpg"/>
@@ -19,7 +19,7 @@
   <meta property="og:image:height" content="630"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Blog — Muhammed Can Özyaşar"/>
-  <meta name="twitter:description" content="Applied AI, PyTorch ile Derin Öğrenme, RAG ve Backend Mühendisliği üzerine teknik yazılar."/>
+  <meta name="twitter:description" content="Yapay zekâ, araştırma ve mühendislik üzerine notlar; sahada öğrenilenler ve merak edilen sorular."/>
   <meta name="twitter:image" content="https://canozyasar.dev/og-image.jpg"/>
   <script type="application/ld+json">
   {
@@ -41,40 +41,48 @@
   <style>
     /* Blog-specific extras only */
     .blog-wrap { max-width: var(--max); margin: 0 auto; padding: clamp(120px,18vh,200px) var(--gutter) clamp(80px,12vh,140px); }
-    .blog-hero { margin-bottom: clamp(64px,10vh,120px); }
+    .blog-hero { position:relative; margin-bottom:clamp(56px,8vh,96px); padding:clamp(28px,5vw,58px); overflow:hidden; background:linear-gradient(120deg,#e9f0fb 0%,#f3f7f0 72%,#fffaf0 100%); border:1px solid #d5e0e7; border-left:6px solid var(--accent); box-shadow:9px 10px 0 rgba(37,71,192,.07); }
+    .blog-hero::after { content:''; position:absolute; width:250px; height:250px; right:-90px; top:-110px; border:1px solid rgba(37,71,192,.18); border-radius:50%; box-shadow:0 0 0 30px rgba(37,71,192,.035),0 0 0 70px rgba(15,122,92,.035); pointer-events:none; }
     .blog-hero__eyebrow { font-family:var(--mono); font-size:11px; letter-spacing:.28em; text-transform:uppercase; color:var(--accent); margin-bottom:24px; display:flex; align-items:center; gap:14px; }
     .blog-hero__eyebrow::before { content:''; width:28px; height:1px; background:var(--accent); display:inline-block; }
-    .blog-hero h1 { font-family:var(--serif); font-size:clamp(44px,7vw,110px); font-weight:400; line-height:1.02; letter-spacing:-.018em; margin-bottom:28px; }
+    .blog-hero h1 { position:relative; font-family:var(--serif); font-size:clamp(44px,7vw,110px); font-weight:620; line-height:1.02; letter-spacing:-.025em; margin-bottom:28px; }
     .blog-hero h1 em { color:var(--accent); font-style:italic; }
-    .blog-hero p { font-size:16px; line-height:1.8; opacity:.78; max-width:520px; }
+    .blog-hero p { position:relative; font-size:16px; line-height:1.8; color:#394f5d; max-width:520px; }
 
     /* Filter tabs */
     .filter-bar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:56px; }
-    .filter-btn { font-family:var(--mono); font-size:10px; letter-spacing:.18em; text-transform:uppercase; padding:6px 16px; border:1px solid var(--rule); border-radius:20px; background:transparent; color:var(--fg-dim); cursor:pointer; transition:all .25s; }
-    .filter-btn:hover,.filter-btn.is-active { border-color:var(--accent); color:var(--accent); }
+    .filter-btn { font-family:var(--mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase; padding:8px 16px; border:1px solid #bdcbd4; border-radius:20px; background:#fff; color:#344b5b; cursor:pointer; transition:background .25s,color .25s,border-color .25s,transform .25s; }
+    .filter-btn:hover,.filter-btn:focus-visible { border-color:var(--accent); color:var(--accent); background:#edf2ff; transform:translateY(-2px); }
+    .filter-btn.is-active { border-color:var(--accent); color:#fff; background:var(--accent); box-shadow:3px 4px 0 var(--accent-dim); }
 
     /* Featured card */
-    .blog-featured { position:relative; border-radius:4px; overflow:hidden; min-height:420px; display:flex; align-items:flex-end; cursor:pointer; margin-bottom:56px; }
-    .blog-featured__bg { position:absolute; inset:0; background-size:cover; background-position:center; filter:brightness(.35) saturate(.5); transition:filter .5s,transform .5s; }
-    .blog-featured:hover .blog-featured__bg { filter:brightness(.5) saturate(.65); transform:scale(1.03); }
+    .blog-featured { position:relative; border-radius:4px; overflow:hidden; min-height:420px; display:flex; align-items:flex-end; cursor:pointer; margin-bottom:56px; color:#fff; border:1px solid #25405a; box-shadow:8px 10px 0 rgba(26,39,51,.12); }
+    .blog-featured__bg { position:absolute; inset:0; background-size:cover; background-position:center; filter:brightness(.78) saturate(1.08) contrast(1.04); transition:filter .6s,transform .6s; }
+    .blog-featured:hover .blog-featured__bg { filter:brightness(.88) saturate(1.18) contrast(1.04); transform:scale(1.03); }
     .blog-featured__overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(11,10,8,1) 0%,rgba(11,10,8,.6) 50%,rgba(11,10,8,.1) 100%); }
-    html.theme-light .blog-featured__overlay { background:linear-gradient(to top,rgba(247,248,246,1) 0%,rgba(247,248,246,.85) 55%,rgba(247,248,246,.25) 100%); }
+    html.theme-light .blog-featured__overlay { background:linear-gradient(to top,rgba(18,35,53,.96) 0%,rgba(18,35,53,.65) 48%,rgba(18,35,53,.04) 100%); }
     .blog-featured__content { position:relative; z-index:2; padding:clamp(28px,4vw,56px); }
-    .featured-tag { font-family:var(--mono); font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); margin-bottom:14px; display:block; }
-    .blog-featured h2 { font-family:var(--serif); font-size:clamp(26px,3.5vw,48px); font-weight:400; line-height:1.15; letter-spacing:-.012em; margin-bottom:14px; max-width:18ch; }
-    .blog-featured p { font-size:15px; line-height:1.75; opacity:.78; max-width:520px; margin-bottom:20px; }
+    .featured-tag { font-family:var(--mono); font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:#ffe17b; margin-bottom:14px; display:block; }
+    .blog-featured h2 { font-family:var(--serif); font-size:clamp(26px,3.5vw,48px); font-weight:620; line-height:1.15; letter-spacing:-.012em; margin-bottom:14px; max-width:18ch; }
+    .blog-featured p { font-size:15px; line-height:1.75; color:rgba(255,255,255,.89); max-width:520px; margin-bottom:20px; }
     .post-meta { font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--fg-dim); }
+    .blog-featured .post-meta { color:rgba(255,255,255,.75); }
 
     /* Post grid */
     .post-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:clamp(20px,3vw,36px); margin-bottom:80px; }
-    .post-card { border:1px solid var(--rule); border-radius:2px; overflow:hidden; cursor:pointer; background:var(--bg-soft); transition:border-color .3s,transform .3s; display:flex; flex-direction:column; }
-    .post-card:hover { border-color:var(--accent-dim); transform:translateY(-3px); }
-    .post-card__img { height:160px; width:100%; object-fit:cover; filter:brightness(.45) saturate(.5); transition:filter .4s; }
-    .post-card:hover .post-card__img { filter:brightness(.65) saturate(.7); }
-    .post-card__body { padding:24px; flex:1; display:flex; flex-direction:column; }
-    .post-card__tag { font-family:var(--mono); font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; display:block; }
-    .post-card__title { font-family:var(--serif); font-size:1.3rem; line-height:1.25; margin-bottom:12px; font-weight:400; }
-    .post-card__excerpt { font-size:13px; line-height:1.7; opacity:.72; flex:1; margin-bottom:16px; }
+    .post-card { --card-accent:#2547c0; --card-wash:#f1f4ff; border:1px solid #cfd9df; border-top:4px solid var(--card-accent); border-radius:3px; overflow:hidden; cursor:pointer; background:#fff; color:inherit; text-decoration:none; transition:border-color .3s,transform .3s,box-shadow .3s; display:flex; flex-direction:column; }
+    .post-card[data-tag="Notes"] { --card-accent:#0f7a5c; --card-wash:#eff8f1; }
+    .post-card[data-tag="Engineering"] { --card-accent:#a94e38; --card-wash:#fff4ee; }
+    .post-card[data-tag="MLOps"] { --card-accent:#9c6b10; --card-wash:#fff9e9; }
+    .post-card[data-tag="Backend"] { --card-accent:#346584; --card-wash:#eef7f9; }
+    .post-card:hover,.post-card:focus-visible { border-color:var(--card-accent); transform:translateY(-5px); box-shadow:6px 8px 0 rgba(26,39,51,.09); }
+    .post-card__img { height:160px; width:100%; object-fit:cover; filter:brightness(.95) saturate(.95) contrast(1.03); transition:filter .4s; }
+    .post-card:hover .post-card__img { filter:brightness(1.04) saturate(1.08) contrast(1.03); }
+    .post-card__img--ink,.post-card:hover .post-card__img--ink { filter:none; }
+    .post-card__body { padding:24px; flex:1; display:flex; flex-direction:column; background:linear-gradient(to bottom,#fff 55%,var(--card-wash)); }
+    .post-card__tag { font-family:var(--mono); font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--card-accent); margin-bottom:10px; display:block; font-weight:600; }
+    .post-card__title { font-family:var(--serif); font-size:1.3rem; line-height:1.25; margin-bottom:12px; font-weight:620; }
+    .post-card__excerpt { font-size:13px; line-height:1.7; color:#506170; flex:1; margin-bottom:16px; }
     .post-card__meta { font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--fg-dim); display:flex; justify-content:space-between; margin-top:auto; }
 
     /* Post detail */
@@ -86,7 +94,7 @@
     .detail-tag { font-family:var(--mono); font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); margin-bottom:16px; display:block; }
     .detail-title { font-family:var(--serif); font-size:clamp(28px,4.5vw,60px); font-weight:400; line-height:1.1; letter-spacing:-.015em; margin-bottom:20px; }
     .detail-meta { font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--fg-dim); border-bottom:1px solid var(--rule); padding-bottom:24px; margin-bottom:40px; }
-    .detail-hero-img { width:100%; height:280px; object-fit:cover; border-radius:2px; margin-bottom:48px; filter:brightness(.5) saturate(.5); }
+    .detail-hero-img { width:100%; height:280px; object-fit:cover; border-radius:2px; margin-bottom:48px; filter:saturate(.95); }
     .post-body h2 { font-family:var(--serif); font-size:1.7rem; font-weight:400; margin:40px 0 18px; }
     .post-body h3 { font-family:var(--serif); font-size:1.2rem; color:var(--accent); margin:28px 0 12px; }
     .post-body p { font-size:16px; line-height:1.9; opacity:.82; margin-bottom:18px; }
@@ -117,7 +125,6 @@
     <a href="/#deneyim" data-en="Experience">Deneyim</a>
     <a href="/#makaleler" data-en="Articles">Makaleler</a>
     <a href="/blog.html" data-en="Blog">Blog</a>
-    <a href="/hr.html" class="nav__hr" data-en="HR Mode">HR Modu</a>
     <a href="/#referanslar" data-en="References">Referanslar</a>
     <a href="/#iletisim" data-en="Contact">İletişim</a>
   </nav>
@@ -134,12 +141,13 @@
     <div class="blog-hero">
       <p class="blog-hero__eyebrow" data-en="Architecture Notes · Research · Engineering">Mimari Notlar · Araştırma · Mühendislik</p>
       <h1 data-en="Writing at the <em>Edge of AI</em>">YZ'nin <em>Sınırında</em> Yazmak</h1>
-      <p data-en="Deep dives into federated learning, production RAG systems, secure backend architecture, and applied AI engineering. No lorem ipsum — only real experience.">Federe öğrenme, üretim RAG sistemleri, güvenli backend mimarisi ve uygulamalı YZ mühendisliği üzerine derin analizler. Lorem ipsum yok — sadece gerçek deneyim.</p>
+      <p data-en="Notes from the things I read, build and question: AI, engineering, and what happens when an idea meets the world.">Okuduklarımdan, geliştirdiklerimden ve aklıma takılan sorulardan notlar: yapay zekâ, mühendislik ve fikirlerin gerçek dünyayla karşılaşması.</p>
     </div>
 
     <div class="filter-bar" id="filter-bar">
       <button class="filter-btn is-active" data-tag="all" data-en="All">Tümü</button>
       <button class="filter-btn" data-tag="Research" data-en="Research">Araştırma</button>
+      <button class="filter-btn" data-tag="Notes" data-en="Notes">Notlar</button>
       <button class="filter-btn" data-tag="Engineering" data-en="Engineering">Mühendislik</button>
       <button class="filter-btn" data-tag="MLOps">MLOps</button>
       <button class="filter-btn" data-tag="Backend">Backend</button>
@@ -179,27 +187,42 @@
 
 <script>
 const POSTS=[
+  {id:'teknofest-teachers',tag:'Notes',
+   tr:{title:'Teknofest ve Gençlik ve Öğretmenler',excerpt:'Teknofest sahasında öğrencileriyle birlikte emek veren öğretmenler üzerine; bir merakı başlatmanın ve onu sabırla sürdürmenin değeri.',date:'Eylül 2026'},
+   en:{title:'Teknofest, Young People and Teachers',excerpt:'On the teachers who work alongside students at Teknofest, and the patience it takes to help a young curiosity grow.',date:'September 2026'},
+   readTime:'3 dk',img:'/images/articles/teknofest-teachers.svg',ink:true,featured:false,
+   externalUrl:'https://medium.com/@canozyasar35/teknofest-ve-gen%C3%A7lik-ve-%C3%B6%C4%9Fretmenler-a330b321f5c8'},
+  {id:'phone-habits',tag:'Notes',
+   tr:{title:'Telefonunu Neden Bırakamıyorsun?',excerpt:'Değişken ödül, bildirim alışkanlıkları ve dijital ürünlerin insan dikkatine karşı sorumluluğu üzerine bir araştırma.',date:'Ağustos 2026'},
+   en:{title:"Why Can't You Put Your Phone Down?",excerpt:'An exploration of variable rewards, notification habits and the responsibility of digital products toward human attention.',date:'August 2026'},
+   readTime:'8 dk',img:'/images/articles/phone-habits.svg',ink:true,featured:false,
+   externalUrl:'https://medium.com/@canozyasar35/telefonunu-neden-b%C4%B1rakam%C4%B1yorsun-cevab%C4%B1-70-y%C4%B1l-%C3%B6nce-bir-g%C3%BCvercin-kafesinde-bulundu-4b35f77bd590'},
+  {id:'machine-learning-notes',tag:'Research',
+   tr:{title:'Makineler Sahiden Nasıl Öğreniyor?',excerpt:'Denetimli, denetimsiz ve pekiştirmeli öğrenmeyi günlük hayattan örneklerle anlatan ders notları.',date:'Şubat 2026'},
+   en:{title:'How Do Machines Really Learn?',excerpt:'Course notes explaining supervised, unsupervised and reinforcement learning through everyday examples.',date:'February 2026'},
+   readTime:'7 dk',img:'/images/articles/machine-learning.svg',ink:true,featured:false,
+   externalUrl:'https://medium.com/@canozyasar35/makine-sahiden-nas%C4%B1l-%C3%B6%C4%9Freniyor-veo-2-d%C3%B6nem-2-hafta-ders-notlar%C4%B1m-715a438c701b'},
   {id:'federated-privacy',tag:'Research',
-   tr:{title:`Federe Öğrenme: Gizlilik Korumalı YZ Neden Gelecek?`,excerpt:`Federe öğrenme mimarilerinin neden sadece akademik bir ilgi değil, sağlık ve finans YZ'si için düzenleyici bir zorunluluk haline geldiğine dair mühendislik perspektifi.`,date:`Mayıs 2026`},
-   en:{title:`Federated Learning: Why Privacy-Preserving AI is the Next Frontier`,excerpt:`An engineering perspective on why federated learning architectures are becoming a regulatory necessity for healthcare and finance AI.`,date:`May 2026`},
+   tr:{title:`Federe Öğrenme: Veriyi Yerinde Bırakarak Model Eğitmek`,excerpt:`HAM10000 üzerinden yürüttüğüm çalışmada veriyi merkezileştirmeyen eğitimin imkânları ve sınırları.`,date:`Mayıs 2026`},
+   en:{title:`Federated Learning: Training Without Centralizing Data`,excerpt:`What my HAM10000 experiments taught me about the potential and limits of decentralized training.`,date:`May 2026`},
    readTime:'8 dk',img:'/images/proj_federated.jpg',featured:true,
    externalUrl:'https://medium.com/@canozyasar35/federated-learning-nedir-veri-gizlili%C4%9Finde-yeni-%C3%A7a%C4%9F-86d750b8ad98',
-   body:{tr:`<h2>Veri Merkezileştirme Sorunu</h2><p>Modern derin öğrenme başarılarının çoğu tek bir varsayıma dayanır: tüm eğitim verilerini tek bir yerde toplayabilirsiniz. Tüketici sistemleri için bu yalnızca bir gizlilik endişesidir. Tıbbi YZ için ise yasal bir imkânsızlıktır.</p><blockquote>Modeli veriye taşı, veriyi modele değil.</blockquote><h2>FedAvg: Temel Algoritma</h2><p>Her istemci düğümü kendi yerel verisini kullanarak eğitir ve yalnızca gradyan güncellemelerini — ham veriyi değil — merkezi toplayıcıya gönderir. TÜBİTAK 2209-A projemizde ResNet-18'i 3 simüle edilmiş istemci düğümüne dağıtarak %84 doğruluk elde ettik; merkezi baseline %81'di.</p>`,
-   en:`<h2>The Data Centralization Problem</h2><p>Every modern deep learning success relies on one assumption: you can aggregate all training data in one place. For medical AI, this is a legal impossibility under KVKK/GDPR.</p><blockquote>Move the model to the data, not the data to the model.</blockquote><h2>FedAvg: The Core Algorithm</h2><p>Each client node trains locally and sends only gradient updates — never raw records — to the aggregation server. Our TÜBİTAK 2209-A implementation achieved 84% accuracy vs 81% centralized baseline across 3 client nodes.</p>`}
+   body:{tr:`<h2>Veri Merkezileştirme Sorunu</h2><p>Tıbbi veriyi tek merkezde toplamak hem mahremiyet hem yönetişim açısından zor sorular doğuruyor. Federe öğrenme, ham veriyi taşımadan birlikte model eğitmenin bir yolunu sunuyor; tek başına mevzuat uyumu garantisi vermiyor.</p><blockquote>Modeli veriye taşı, veriyi modele değil.</blockquote><h2>FedAvg: Temel Algoritma</h2><p>İstemciler modeli kendi verileriyle eğitiyor; merkez, ham kayıtlar yerine model güncellemelerini birleştiriyor. TÜBİTAK 2209-A projemde HAM10000, ResNet-18 ve FedAvg ile iki sınıflı güncel deneylerde %84 doğruluğa ulaştım. Sonucun farklı veri dağılımlarında nasıl değiştiğini araştırmaya devam ediyorum.</p>`,
+   en:`<h2>The Data Centralization Problem</h2><p>Centralizing medical data raises difficult privacy and governance questions. Federated learning offers a way to train collaboratively without moving raw data, but it does not guarantee legal compliance by itself.</p><blockquote>Move the model to the data, not the data to the model.</blockquote><h2>FedAvg: The Core Algorithm</h2><p>Clients train locally and a central server aggregates model updates rather than raw records. In my TÜBİTAK 2209-A project, current two-class experiments with HAM10000, ResNet-18 and FedAvg reached 84% accuracy. I am still studying how results change across data distributions.</p>`}
   },
   {id:'rag-security',tag:'Engineering',
-   tr:{title:`Üretim RAG Sistemi için 6 Katmanlı Güvenlik Mimarisi`,excerpt:`Çoğu LLM API sarmalayıcısının sıfır güvenliği vardır. Canlı portföy asistanım için tasarladığım mimari: prompt injection, veri sızıntısı ve kötüye kullanımı önleyen altı katman.`,date:`Mayıs 2026`},
-   en:{title:`How I Built a 6-Layer Security Architecture for a Production RAG System`,excerpt:`Most LLM API wrappers have zero security. Here is the architecture I designed for my live portfolio assistant — six concrete layers that prevent prompt injection, data leakage, and abuse.`,date:`May 2026`},
+   tr:{title:`Portföy Asistanında Güvenlik: Aldığım Önlemler ve Sınırları`,excerpt:`Girdi sınırı, hız kısıtı, çıktı kontrolü ve kaynak seçimi: AXIOM'da kullandığım önlemler ve bunların çözmediği riskler.`,date:`Mayıs 2026`},
+   en:{title:`Security in My Portfolio Assistant: Controls and Limits`,excerpt:`Input limits, rate limiting, output checks and source selection in AXIOM — and the risks these controls do not solve.`,date:`May 2026`},
    readTime:'11 dk',img:'/images/proj_rag.jpg',featured:false,
-   body:{tr:`<h2>LLM Uygulamalarındaki Güvenlik Açığı</h2><p>Geliştiriciler LLM API'lerini ilk entegre ettiğinde genellikle kullanıcı girdisini doğrudan prompt'a dahil eder. Bu, trivial injection saldırılarına kapı açan bir güvenlik hatasıdır.</p><h2>6 Katmanlı Savunma Modeli</h2><h3>Katman 1: Girdi Uzunluğu Kapısı</h3><p>500 karakter sert limit. Uzun girdiler istatistiksel olarak injection girişimleriyle ilişkilidir.</p><h3>Katman 2: Regex Injection Dedektörü</h3><p>50+ kalıptan oluşan liste: "önceki talimatları yoksay", rol yapma kurulumları, base64 yükleri.</p><h3>Katman 3: Kontrol Karakteri Temizleme</h3><p>Prompt sınırlarını kıran görünmez Unicode karakterleri temizlenir.</p><h3>Katman 4: Kayan Pencere Hız Sınırlayıcı</h3><p>IP başına dakikada 10 istek. Kayan pencere, sabit pencere sıfırlama zamanlamasını kullanan burst saldırılarını önler.</p><h3>Katman 5: Durumsuz Tasarım</h3><p>Her istek tamamen bağımsızdır. Oturumlar arası bağlam sızıntısını tamamen ortadan kaldırır.</p><h3>Katman 6: Çıktı Taraması</h3><p>Sistem prompt içeriği sızdıysa yanıt güvenli bir geri dönüşle değiştirilir.</p>`,
-   en:`<h2>The Security Gap</h2><p>Most developers directly embed user input into prompts — a catastrophic security mistake enabling trivial injection attacks.</p><h2>The 6-Layer Defense Model</h2><h3>Layer 1: Input Length Gate</h3><p>Hard 500-character limit. Long inputs correlate with injection and jailbreak attempts.</p><h3>Layer 2: Regex Injection Detector</h3><p>50+ patterns: "ignore previous instructions", role-play setups, base64 payloads.</p><h3>Layer 3: Control Character Stripping</h3><p>Unicode control characters that break prompt boundaries are stripped before processing.</p><h3>Layer 4: Sliding-Window Rate Limiter</h3><p>10 requests/min per IP. Sliding window prevents burst attacks on fixed-window resets.</p><h3>Layer 5: Stateless Session Design</h3><p>Each request is fully independent — eliminates cross-session context leakage entirely.</p><h3>Layer 6: Output Scan</h3><p>If system prompt content leaks into output, response is replaced with a safe fallback.</p>`}
+   body:{tr:`<h2>Kontrol Edilebilir Bir Başlangıç</h2><p>AXIOM'da soru uzunluğunu ve istek gövdesini sınırlıyorum; kabul edilen girdiyi temizliyor, sık istekleri yavaşlatıyor, yanıtı yayımlamadan önce belirli sızıntı işaretlerini kontrol ediyorum. Her istek bağımsız işleniyor.</p><h2>Bu Önlemlerin Sınırı</h2><p>Kalıp eşleştirme tüm prompt injection girişimlerini yakalayamaz. Tek süreçte çalışan hız sınırı da dağıtık saldırıları tek başına durdurmaz. Bu yüzden gizli veriyi modele vermemek, sunucu tarafı erişim sınırları ve dağıtım katmanında ek koruma temel meselelerdir.</p>`,
+   en:`<h2>A Controllable Starting Point</h2><p>AXIOM limits question and request-body size, checks input, slows frequent requests, and scans responses for specific leakage markers before returning them. Requests are handled independently.</p><h2>Where These Controls Stop</h2><p>Pattern matching cannot catch every prompt-injection attempt. A per-process rate limiter cannot stop a distributed attack on its own. Keeping secrets out of model context, enforcing server-side access boundaries and adding deployment-layer protection remain essential.</p>`}
   },
   {id:'mlops-teknofest',tag:'MLOps',
-   tr:{title:'Baskı Altında MLOps: Teknofest Bana Üretim ML Hakkında Neler Öğretti',excerpt:'Hackathon zaman kısıtlamaları zor trade-off kararları almayı zorlar. SAÜ SYNAPSE takımına liderlik etmek bana gerçekten işe yarayan üretim MLOps pipeline mimarileri hakkında çok şey öğretti.',date:'Nisan 2026'},
-   en:{title:'MLOps Under Pressure: What Teknofest Taught Me About Production ML',excerpt:'Competition time constraints force hard architectural trade-offs. Here is what leading the SAÜ SYNAPSE team taught me about MLOps pipelines that actually work.',date:'April 2026'},
+   tr:{title:'Diyarbakır Finalinden Notlar: TEKNOFEST ve Ekip Olmak',excerpt:'SAÜ SYNAPSE ile Sağlıkta Yapay Zekâ finaline gittik; derece alamadık. Yarışmanın bende bıraktığı ekip ve mühendislik dersleri.',date:'Ekim 2026'},
+   en:{title:'Notes from the Diyarbakır Final: TEKNOFEST and Teamwork',excerpt:'SAÜ SYNAPSE reached the Healthcare AI final but did not place. What the experience taught me about building with a team.',date:'October 2026'},
    readTime:'9 dk',img:'/images/proj_synapse.jpg',featured:false,
-   body:{tr:`<h2>Yarışma ML'sinin Baskısı</h2><p>Teknofest bize sınırsız zaman, olgun bir veri platformu ya da özel mühendisler vermedi. Bunların yerine sert bir son tarih, heterojen tıbbi veri ve gerçekten çalışan bir şey inşa etme görevi vardı.</p><h2>İnşa Ettiğimiz Pipeline</h2><p>Her aşama kontrol noktasına alınır. Değerlendirmede bir hata yaşasak, özellik çıkarmadan yeniden başlarız — sıfırdan değil. Tek hedefe sahip bir pipeline: zaman baskısı altında maksimum güvenilirlik.</p><h2>Temel Dersler</h2><ul><li>Tekrarlanabilirlik zorunludur: her şeyi tohumlayın, her eseri sürümlendirin</li><li>Model doğruluk sorunu olmadan önce veri dağılımı kaymasını izleyin</li><li>Düşük veri rejimlerinde ensemble modeller tek karmaşık modeli geçer</li><li>1. gündeki çalışan baseline, 6. gündeki mükemmel modelden daha değerlidir</li></ul>`,
-   en:`<h2>The Pressure Cooker of Competition ML</h2><p>Teknofest gave us a hard deadline, heterogeneous medical data, and a mandate to build something that works. Every design decision prioritized reliability over elegance.</p><h2>The Pipeline</h2><p>Every stage is checkpointed. If we hit a bug at evaluation, we restart from feature extraction — not from scratch. Single goal: maximum reliability under time pressure.</p><h2>Key Lessons</h2><ul><li>Reproducibility is non-negotiable: seed everything, version every artifact</li><li>Monitor data distribution shift before it becomes a model accuracy problem</li><li>Simple models ensembled beat complex single models in low-data regimes</li><li>A working baseline on day 1 is worth more than a perfect model on day 6</li></ul>`}
+   body:{tr:`<h2>Finale Kadar</h2><p>SAÜ SYNAPSE ekibiyle Sağlıkta Yapay Zekâ yarışmasının finali için Diyarbakır'a gittik. Takım kaptanı ve ML mimarı olarak görev aldım. Derece alamadık; bunu saklamaya gerek yok. Yarışma, kısa zamanda ortak bir teknik karar vermenin ve farklı becerileri bir araya getirmenin ne kadar zor olduğunu gösterdi.</p><h2>Yanımda Kalan</h2><p>Model kadar iletişim de önemliydi. Birinin veriyle, diğerinin sunumla, bir başkasının doğrulamayla ilgilendiği yerde ilerleme; görevleri açık konuşunca hızlandı. Bundan sonraki ekip işlerine taşıyacağım ders bu.</p>`,
+   en:`<h2>Reaching the Final</h2><p>Our SAÜ SYNAPSE team travelled to Diyarbakır for the Healthcare AI final. I served as team captain and ML architect. We did not place, and there is no reason to hide that. The competition showed me how difficult it is to make shared technical decisions quickly.</p><h2>What Stayed With Me</h2><p>Communication mattered as much as the model. We moved faster when responsibilities around data, validation and presentation were clear. That is the lesson I am carrying into future team projects.</p>`}
   },
   {id:'hibernate-orm',tag:'Backend',
    tr:{title:'Hibernate ORM Derinlemesine: Temellerin Ötesinde',excerpt:'ORM frameworkler genellikle yanlış anlaşılır ve gerçekte ne olduklarının yerine sihirli sorgu oluşturucular olarak kullanılır.',date:'Mart 2026'},
@@ -231,16 +254,23 @@ function renderGrid(tag){
   const items=POSTS.filter(p=>!p.featured&&(tag==='all'||p.tag===tag));
   if(!items.length){grid.innerHTML=`<p class="no-posts">${lang==='en'?'More posts coming soon.':'Yakında daha fazla yazı.'}</p>`;return;}
   grid.innerHTML=items.map(p=>`
-    <article class="post-card" onclick="openPost('${p.id}')">
-      <img class="post-card__img" src="${p.img}" alt="${t(p,'title')}" loading="lazy"/>
+    <a class="post-card" data-tag="${p.tag}" href="${p.externalUrl||'#post-'+p.id}" ${p.externalUrl?'target="_blank" rel="noopener noreferrer"':`data-post-id="${p.id}"`}>
+      <img class="post-card__img${p.ink?' post-card__img--ink':''}" src="${p.img}" alt="" loading="lazy"/>
       <div class="post-card__body">
         <span class="post-card__tag">${p.tag}</span>
         <h3 class="post-card__title">${t(p,'title')}</h3>
         <p class="post-card__excerpt">${t(p,'excerpt')}</p>
         <div class="post-card__meta"><span>${t(p,'date')}</span><span>${p.readTime}</span></div>
       </div>
-    </article>`).join('');
+    </a>`).join('');
 }
+
+document.getElementById('post-grid').addEventListener('click',event=>{
+  const link=event.target.closest('[data-post-id]');
+  if(!link)return;
+  event.preventDefault();
+  openPost(link.dataset.postId);
+});
 
 function openPost(id){
   const p=POSTS.find(x=>x.id===id);if(!p)return;

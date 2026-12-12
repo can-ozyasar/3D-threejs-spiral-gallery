@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" role="img" aria-labelledby="title">
+  <title id="title">Two hands nurturing a young seedling</title>
+  <rect width="600" height="300" fill="#dbe6e0"/>
+  <path d="M0 260 C120 230 190 268 293 234 S477 212 600 245 L600 300 H0Z" fill="#a4bcb4"/>
+  <path d="M302 257 C297 213 305 168 313 113" fill="none" stroke="#315c55" stroke-width="6" stroke-linecap="round"/>
+  <path d="M309 185 C255 191 231 162 218 130 C254 129 290 144 309 185Z" fill="#527f70" stroke="#264e4b" stroke-width="2"/>
+  <path d="M312 145 C337 98 384 85 417 94 C397 132 359 151 312 145Z" fill="#72998b" stroke="#264e4b" stroke-width="2"/>
+  <g fill="none" stroke="#24424b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58 210 C126 197 169 220 221 245 C243 257 267 261 288 251 C259 224 231 206 204 196 M58 210 C91 184 148 184 204 196"/>
+    <path d="M542 212 C476 193 427 217 379 244 C354 258 330 260 312 252 C337 222 370 202 396 194 M542 212 C506 184 450 182 396 194"/>
+    <path d="M108 221 L89 248 M148 230 L132 260 M492 221 L510 249 M451 232 L467 258" stroke-width="2"/>
+  </g>
+  <g fill="none" stroke="#668e86" opacity=".65">
+    <path d="M116 57 C205 24 273 45 315 68 M354 67 C415 33 479 38 534 77" stroke-width="2"/>
+    <path d="M90 84 C181 52 229 69 256 87 M378 91 C434 68 480 72 520 95" stroke-width="1"/>
+  </g>
+</svg>

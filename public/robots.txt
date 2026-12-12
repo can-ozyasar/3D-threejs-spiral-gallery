@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /projects.html
+Disallow: /api/
 
 Sitemap: https://canozyasar.dev/sitemap.xml

@@ -1,7 +1,5 @@
 // rag.js — AXIOM corner FAB. Owns only the toggle button and its open/closed
-// bookkeeping; the actual chat surface (teaser → portal → sky world) lives in
-// rag-world.js. Same button id/behavior as before, now opening onto the
-// AXIOM Portal instead of a plain slide-out panel.
+// bookkeeping; the chat surface lives in rag-world.js and opens directly.
 
 import { emit, ChatEvent } from "./chat-bus.js";
 import { AXIOM_ICON, updateLabels, showWelcomeIfEmpty, wireChatForm } from "./rag-core.js";
@@ -38,11 +36,11 @@ function initRAG() {
     updateLabels(chat);
     showWelcomeIfEmpty(chat);
     emit(ChatEvent.OPENED);
-    portal.openTeaserOrWorld(toggle);
+    portal.openWorldFrom(toggle);
   }
 
   function close() {
-    portal.closeWorld();
+    portal.closePortal();
     setClosed();
   }
 
