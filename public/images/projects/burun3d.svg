@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t">
+  <title id="t">Burun3D — Çoklu Açı Fotoğraftan 3B Kafa ve Rinoplasti Simülasyonu</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf3ea"/><stop offset="1" stop-color="#f6e6d5"/></linearGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#5c3310" flood-opacity=".10"/></filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <!-- Flow arrows -->
+  <g fill="none" stroke="#d96b14" stroke-opacity=".35" stroke-width="3" stroke-linecap="round">
+    <path d="M322 337 L384 337"/>
+    <path d="M808 337 L864 337"/>
+  </g>
+
+  <!-- Left: Multi-view smartphone photos -->
+  <g filter="url(#sh)">
+    <rect x="64" y="138" width="256" height="398" rx="34" fill="#ffffff"/>
+  </g>
+  <g font-family="'Google Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+    <text x="94" y="186" font-size="15" font-weight="700" fill="#d96b14" letter-spacing=".8">3–6 AÇI FOTOĞRAF</text>
+    <g fill="#fdf7f1" stroke="#ecd6c0" stroke-width="2">
+      <rect x="94" y="210" width="196" height="84" rx="20"/>
+      <rect x="94" y="310" width="196" height="84" rx="20"/>
+      <rect x="94" y="410" width="196" height="84" rx="20"/>
+    </g>
+    <!-- Mini head angle icons -->
+    <g fill="none" stroke="#d96b14" stroke-width="2.4" stroke-linecap="round">
+      <circle cx="136" cy="252" r="18"/><path d="M126 248h6M140 248h6M136 250v7"/>
+      <circle cx="136" cy="352" r="18"/><path d="M144 348h6M148 350l5 4-4 3"/>
+      <circle cx="136" cy="452" r="18"/><path d="M122 448h6M124 450l-5 4 4 3"/>
+    </g>
+    <text x="172" y="248" font-size="18" font-weight="700" fill="#16213a">Ön · 0°</text>
+    <text x="172" y="270" font-size="13" fill="#5b6780">İris / IPD ölçek</text>
+    <text x="172" y="348" font-size="18" font-weight="700" fill="#16213a">Sağ · +45°</text>
+    <text x="172" y="370" font-size="13" fill="#5b6780">VGGT-1B kamera</text>
+    <text x="172" y="448" font-size="18" font-weight="700" fill="#16213a">Sol · −45°</text>
+    <text x="172" y="470" font-size="13" fill="#5b6780">2048² doku</text>
+  </g>
+
+  <!-- Center: 3D FLAME Head Mesh & Nasal Profile -->
+  <g filter="url(#sh)">
+    <rect x="386" y="102" width="422" height="470" rx="40" fill="#ffffff"/>
+  </g>
+  <g font-family="'Google Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+    <text x="422" y="150" font-size="14" font-weight="700" fill="#d96b14" letter-spacing=".8">FLAME 2023 · 5.023 VERTEX</text>
+    <!-- Minimalist 3D wireframe head & nose contour -->
+    <g transform="translate(596 322)">
+      <!-- Subtle coordinate ring -->
+      <ellipse cx="0" cy="126" rx="126" ry="26" fill="none" stroke="#f0d9c2" stroke-width="2" stroke-dasharray="6 6"/>
+      <!-- Head wireframe ovals -->
+      <ellipse cx="0" cy="-10" rx="92" ry="118" fill="#fffaf5" stroke="#d96b14" stroke-opacity=".35" stroke-width="2"/>
+      <ellipse cx="0" cy="-10" rx="54" ry="118" fill="none" stroke="#d96b14" stroke-opacity=".28" stroke-width="1.8"/>
+      <ellipse cx="0" cy="-10" rx="92" ry="44" fill="none" stroke="#d96b14" stroke-opacity=".25" stroke-width="1.8"/>
+      <ellipse cx="0" cy="36" rx="76" ry="26" fill="none" stroke="#d96b14" stroke-opacity=".22" stroke-width="1.6"/>
+      <!-- Highlighted nose geometry & measurement vector -->
+      <path d="M0 -42 L0 18 L24 30 L0 36 L-24 30 Z" fill="#fde3cb" fill-opacity=".8" stroke="#d96b14" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="0" cy="-42" r="5" fill="#d96b14"/>
+      <circle cx="0" cy="18" r="6" fill="#1a73e8"/>
+      <circle cx="-24" cy="30" r="4.5" fill="#d96b14"/>
+      <circle cx="24" cy="30" r="4.5" fill="#d96b14"/>
+      <!-- Metric caliper line -->
+      <line x1="60" y1="-42" x2="60" y2="36" stroke="#1a73e8" stroke-width="2" stroke-dasharray="4 4"/>
+      <rect x="70" y="-16" width="66" height="28" rx="14" fill="#e8f0fe"/>
+      <text x="84" y="3" font-size="13" font-weight="700" fill="#1a73e8">mm / °</text>
+    </g>
+    <rect x="444" y="508" width="306" height="36" rx="18" fill="#fdf1e4"/>
+    <text x="472" y="531" font-size="14" font-weight="700" fill="#b45309">2048² Gerçek Fotoğraf Doku · 60 FPS</text>
+  </g>
+
+  <!-- Right: Clinical Rhinoplasty Sliders -->
+  <g filter="url(#sh)">
+    <rect x="866" y="138" width="270" height="398" rx="34" fill="#ffffff"/>
+  </g>
+  <g font-family="'Google Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+    <text x="896" y="186" font-size="15" font-weight="700" fill="#16213a">12 Klinik Araç</text>
+    <text x="896" y="210" font-size="14" fill="#5b6780">Three.js · WebGL</text>
+
+    <text x="896" y="264" font-size="15" font-weight="600" fill="#26334f">Burun Kemeri</text>
+    <rect x="896" y="278" width="210" height="10" rx="5" fill="#f3e5d7"/>
+    <rect x="896" y="278" width="128" height="10" rx="5" fill="#d96b14"/>
+    <circle cx="1024" cy="283" r="11" fill="#ffffff" stroke="#d96b14" stroke-width="3"/>
+
+    <text x="896" y="344" font-size="15" font-weight="600" fill="#26334f">Burun Ucu</text>
+    <rect x="896" y="358" width="210" height="10" rx="5" fill="#f3e5d7"/>
+    <rect x="896" y="358" width="156" height="10" rx="5" fill="#d96b14"/>
+    <circle cx="1052" cy="363" r="11" fill="#ffffff" stroke="#d96b14" stroke-width="3"/>
+
+    <text x="896" y="424" font-size="15" font-weight="600" fill="#26334f">Nazolabial Açı</text>
+    <rect x="896" y="438" width="210" height="10" rx="5" fill="#f3e5d7"/>
+    <rect x="896" y="438" width="94" height="10" rx="5" fill="#1a73e8"/>
+    <circle cx="990" cy="443" r="11" fill="#ffffff" stroke="#1a73e8" stroke-width="3"/>
+
+    <rect x="896" y="482" width="210" height="30" rx="15" fill="#e6f4ea"/>
+    <text x="926" y="502" font-size="13" font-weight="700" fill="#188038">KVKK · Tek Tıkla İmha</text>
+  </g>
+</svg>

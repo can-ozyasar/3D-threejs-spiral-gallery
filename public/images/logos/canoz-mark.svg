@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 544" role="img" aria-label="canoz logo">
+  <!-- Part 1: C-arc flowing into Z diagonal & top bar -->
+  <path fill="currentColor" d="
+    M 402 0
+    L 272 0
+    C 121.8 0, 0 121.8, 0 272
+    C 0 422.2, 121.8 544, 272 544
+    C 350 544, 412 508, 464 430
+    L 730 0
+    L 460 0
+    L 385 122
+    L 515 122
+    L 354 384
+    C 334 412, 305 422, 272 422
+    C 189.2 422, 122 354.8, 122 272
+    C 122 189.2, 189.2 122, 272 122
+    L 327 122
+    Z
+  "/>
+  <!-- Part 2: Z bottom-right bar -->
+  <path fill="currentColor" d="
+    M 523 422
+    L 738 422
+    L 663 544
+    L 423 544
+    Z
+  "/>
+</svg>

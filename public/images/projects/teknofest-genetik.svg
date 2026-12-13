@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t">
+  <title id="t">TEKNOFEST Sağlıkta YZ — Genetik Varyant Sınıflandırma Pipeline'ı</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbeef1"/><stop offset="1" stop-color="#f6dfe5"/></linearGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#6b182a" flood-opacity=".09"/></filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <!-- Connectors -->
+  <g fill="none" stroke="#d93025" stroke-opacity=".28" stroke-width="3" stroke-linecap="round">
+    <path d="M352 337 L424 337"/>
+    <path d="M778 337 L846 337"/>
+  </g>
+
+  <!-- Left: Minimalist DNA Double Helix Card -->
+  <g filter="url(#sh)">
+    <rect x="64" y="114" width="288" height="446" rx="38" fill="#ffffff"/>
+  </g>
+  <g transform="translate(208 337)">
+    <g stroke="#d93025" stroke-opacity=".28" stroke-width="3" stroke-linecap="round">
+      <line x1="-54" y1="-130" x2="54" y2="-130"/>
+      <line x1="-38" y1="-82" x2="38" y2="-82"/>
+      <line x1="-50" y1="-34" x2="50" y2="-34"/>
+      <line x1="-50" y1="34" x2="50" y2="34"/>
+      <line x1="-38" y1="82" x2="38" y2="82"/>
+      <line x1="-54" y1="130" x2="54" y2="130"/>
+    </g>
+    <!-- Highlighted variant locus -->
+    <line x1="-60" y1="0" x2="60" y2="0" stroke="#1a73e8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-58 -164 C-58 -94, 58 -94, 58 0 C58 94, -58 94, -58 164" fill="none" stroke="#d93025" stroke-width="5" stroke-linecap="round"/>
+    <path d="M58 -164 C58 -94, -58 -94, -58 0 C-58 94, 58 94, 58 164" fill="none" stroke="#16213a" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="10" fill="#1a73e8"/>
+  </g>
+
+  <!-- Center: 4 Gene Panels + Ensemble -->
+  <g filter="url(#sh)">
+    <rect x="424" y="128" width="354" height="418" rx="38" fill="#ffffff"/>
+  </g>
+  <g font-family="'Google Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+    <rect x="458" y="160" width="224" height="34" rx="17" fill="#fde8eb"/>
+    <text x="478" y="182" font-size="14" font-weight="700" fill="#c5221f">4 GEN PANELİ · 394 FEATURE</text>
+    <text x="458" y="238" font-size="30" font-weight="800" fill="#16213a" letter-spacing="-0.6">Varyant ML Hattı</text>
+    <!-- 4 Panel pills -->
+    <g font-size="14" font-weight="700">
+      <rect x="458" y="264" width="136" height="42" rx="21" fill="#f3f6fb"/><text x="492" y="290" fill="#16213a">MASTER</text>
+      <rect x="608" y="264" width="136" height="42" rx="21" fill="#f3f6fb"/><text x="642" y="290" fill="#16213a">KANSER</text>
+      <rect x="458" y="318" width="136" height="42" rx="21" fill="#f3f6fb"/><text x="504" y="344" fill="#16213a">CFTR</text>
+      <rect x="608" y="318" width="136" height="42" rx="21" fill="#f3f6fb"/><text x="658" y="344" fill="#16213a">PAH</text>
+    </g>
+    <!-- Ensemble strip -->
+    <rect x="458" y="388" width="286" height="58" rx="22" fill="#e8f0fe"/>
+    <text x="480" y="414" font-size="15" font-weight="700" fill="#1a73e8">CatBoost · XGBoost · LGBM</text>
+    <text x="480" y="434" font-size="13" fill="#465878">Optuna + Nested CV + Class Weighting</text>
+
+    <rect x="458" y="468" width="286" height="44" rx="22" fill="#fde8eb"/>
+    <text x="518" y="495" font-size="15" font-weight="800" fill="#c5221f">F1: 0,56 → 0,68</text>
+  </g>
+
+  <!-- Right: Classification Output -->
+  <g filter="url(#sh)">
+    <rect x="846" y="176" width="290" height="322" rx="34" fill="#ffffff"/>
+  </g>
+  <g font-family="'Google Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+    <text x="878" y="226" font-size="14" font-weight="700" fill="#5b6780" letter-spacing=".8">SINIFLANDIRMA</text>
+    <rect x="878" y="252" width="226" height="68" rx="22" fill="#fde8eb"/>
+    <circle cx="910" cy="286" r="10" fill="#d93025"/>
+    <text x="934" y="282" font-size="18" font-weight="700" fill="#9b1c1c">Patojenik</text>
+    <text x="934" y="303" font-size="13" fill="#7f3b3b">Yüksek riskli varyant</text>
+
+    <rect x="878" y="338" width="226" height="68" rx="22" fill="#e6f4ea"/>
+    <circle cx="910" cy="372" r="10" fill="#188038"/>
+    <text x="934" y="368" font-size="18" font-weight="700" fill="#137333">Benign</text>
+    <text x="934" y="389" font-size="13" fill="#3b6e4c">İyi huylu varyant</text>
+
+    <rect x="878" y="428" width="226" height="36" rx="18" fill="#f3f6fb"/>
+    <text x="904" y="451" font-size="13" font-weight="700" fill="#16213a">92 Puan · 33 Finalist</text>
+  </g>
+</svg>

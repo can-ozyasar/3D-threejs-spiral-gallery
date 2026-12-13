@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t">
+  <title id="t">TÜBİTAK 2209-A — Federe Öğrenme</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8f6ef"/>
+      <stop offset="1" stop-color="#d4efe1"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#0f3d28" flood-opacity=".11"/>
+    </filter>
+    <filter id="sh2" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f3d28" flood-opacity=".09"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="1060" cy="90" r="210" fill="#188038" fill-opacity=".10"/>
+  <circle cx="140" cy="620" r="190" fill="#188038" fill-opacity=".08"/>
+  <g filter="url(#sh)">
+    <rect x="56" y="56" width="690" height="563" rx="48" fill="#ffffff"/>
+  </g>
+  <g font-family="'Google Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+    <rect x="104" y="106" width="276" height="40" rx="20" fill="#e6f4ea"/>
+    <text x="128" y="132" font-size="17" font-weight="700" letter-spacing=".8" fill="#188038">TÜBİTAK 2209-A · PROJE</text>
+    <text x="104" y="226" font-size="52" font-weight="800" fill="#16213a" letter-spacing="-1.2">Federe Öğrenme</text>
+    <text x="104" y="286" font-size="25" fill="#5b6780">Gizlilik korumalı cilt lezyonu sınıflandırma</text>
+    <text x="104" y="326" font-size="25" fill="#5b6780">HAM10000 · ResNet-18 · FedAvg</text>
+    <rect x="104" y="456" width="140" height="46" rx="23" fill="#fff" stroke="#dce8e0" stroke-width="2"/>
+    <circle cx="128" cy="479" r="7" fill="#188038"/>
+    <text x="144" y="486" font-size="19" font-weight="600" fill="#26334f">PyTorch</text>
+    <rect x="258" y="456" width="154" height="46" rx="23" fill="#fff" stroke="#dce8e0" stroke-width="2"/>
+    <circle cx="282" cy="479" r="7" fill="#188038"/>
+    <text x="298" y="486" font-size="19" font-weight="600" fill="#26334f">ResNet-18</text>
+    <rect x="426" y="456" width="134" height="46" rx="23" fill="#fff" stroke="#dce8e0" stroke-width="2"/>
+    <circle cx="450" cy="479" r="7" fill="#188038"/>
+    <text x="466" y="486" font-size="19" font-weight="600" fill="#26334f">FedAvg</text>
+    <rect x="104" y="518" width="174" height="46" rx="23" fill="#fff" stroke="#dce8e0" stroke-width="2"/>
+    <circle cx="128" cy="541" r="7" fill="#188038"/>
+    <text x="144" y="548" font-size="19" font-weight="600" fill="#26334f">HAM10000</text>
+    <rect x="292" y="518" width="194" height="46" rx="23" fill="#fff" stroke="#dce8e0" stroke-width="2"/>
+    <circle cx="316" cy="541" r="7" fill="#188038"/>
+    <text x="332" y="548" font-size="19" font-weight="600" fill="#26334f">Privacy-First</text>
+  </g>
+  <!-- Federated nodes illustration -->
+  <g filter="url(#sh2)">
+    <rect x="800" y="96" width="344" height="483" rx="44" fill="#ffffff"/>
+  </g>
+  <g stroke="#188038" stroke-width="4" stroke-opacity=".35" stroke-dasharray="8 8" fill="none">
+    <line x1="972" y1="336" x2="884" y2="210"/>
+    <line x1="972" y1="336" x2="1062" y2="210"/>
+    <line x1="972" y1="336" x2="884" y2="464"/>
+    <line x1="972" y1="336" x2="1062" y2="464"/>
+  </g>
+  <circle cx="972" cy="336" r="52" fill="#e6f4ea" stroke="#188038" stroke-width="5"/>
+  <circle cx="972" cy="336" r="22" fill="#188038"/>
+  <circle cx="884" cy="210" r="30" fill="#f3f9f5" stroke="#188038" stroke-width="4"/>
+  <circle cx="884" cy="210" r="10" fill="#188038"/>
+  <circle cx="1062" cy="210" r="30" fill="#f3f9f5" stroke="#188038" stroke-width="4"/>
+  <circle cx="1062" cy="210" r="10" fill="#188038"/>
+  <circle cx="884" cy="464" r="30" fill="#f3f9f5" stroke="#188038" stroke-width="4"/>
+  <circle cx="884" cy="464" r="10" fill="#188038"/>
+  <circle cx="1062" cy="464" r="30" fill="#f3f9f5" stroke="#188038" stroke-width="4"/>
+  <circle cx="1062" cy="464" r="10" fill="#188038"/>
+</svg>

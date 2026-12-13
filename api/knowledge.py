@@ -1,6 +1,6 @@
 """
 knowledge.py — Curated knowledge chunks for the RAG system.
-Source of truth: owner's CV (2026-10-01) and portfolio updates (2026-10-08).
+Source of truth: owner's CV (2026 edition, December 2026) and project notes.
 Each chunk has: id, section (display label), text (for embedding + retrieval).
 """
 
@@ -10,12 +10,12 @@ CHUNKS: list[dict] = [
         "section": "Kimlik / Identity",
         "text": (
             "Ad: Muhammed Can Özyaşar. "
-            "Sakarya Üniversitesi Bilgisayar Mühendisliği 4. sınıf öğrencisi; yapay zekâ alanında gelişiyor. "
-            "TÜBİTAK 2209-A proje yürütücüsü ve Morexim'de gönüllü yapay zekâ stajyeri. "
+            "Sakarya Üniversitesi Bilgisayar Mühendisliği 4. sınıf öğrencisi; AI/ML ve derin öğrenme alanında aday mühendislik ve junior pozisyonları hedefliyor. "
+            "TUSAŞ LIFT UP veri mühendisliği ekip üyesi, TÜBİTAK 2209-A proje yürütücüsü; Morexim ve ProSicht stajlarını tamamladı. "
             "E-posta: can.ozyasarr@gmail.com. "
             "Web sitesi: canozyasar.dev. GitHub: github.com/can-ozyasar. "
             "LinkedIn: linkedin.com/in/muhammed-can-ozyasar. "
-            "Konum: Sakarya / İzmir / İstanbul, Türkiye."
+            "Konum: Sakarya / İzmir / İstanbul, Türkiye. "
         ),
     },
     {
@@ -23,13 +23,11 @@ CHUNKS: list[dict] = [
         "section": "Profesyonel Özet / Summary",
         "text": (
             "Sakarya Üniversitesi Bilgisayar Mühendisliği 4. sınıf öğrencisi (GNO: 3,25/4,00). "
+            "LLM fine-tuning/distillation (DoRA, QLoRA, vLLM), 3D bilgisayarlı görü, büyük ölçekli veri pipeline'ları ve tablosal/zaman serisi ML sistemleri geliştirdi. "
+            "TUSAŞ LIFT UP (Ekim 2026–devam), Morexim (Ekim–Aralık 2026), ProSicht Ar-Ge (Temmuz–Ağustos 2026) ve TÜBİTAK 2247-C STAR (Şubat–Ağustos 2026) deneyimleri var. "
+            "TEKNOFEST Sağlıkta YZ finalisti (92 puan, 33 finalist takım arasında), Endüstriyel LLaMA projesiyle hackathon 2.'si, DataLeague Hackathonu 2.'si, Marmara Üniversitesi 24 Saatlik YZ Hackathonu 3.'sü (Burun3D) ve GFAST son 10 finalisti. "
             "TÜBİTAK 2209-A kapsamında federe öğrenme tabanlı tıbbi görüntü sınıflandırma projesini yürütüyor. "
-            "TÜBİTAK 2247-C STAR araştırmasını Şubat–Ağustos 2026 arasında tamamladı; lityum-iyon batarya SoH/SoC tahmini üzerine çalıştı. "
-            "ProSicht Ar-Ge stajında Gaussian Splatting ile mobil videodan 3B yeniden oluşturma üzerine çalıştı. "
-            "Şu anda Morexim'de dış ticaret platformunun yapay zekâ tarafında ekipçe proje geliştiriyor. "
-            "RAG mimarisi ve federe öğrenme pipeline'larında uygulamalı deneyim. "
             "Obsidian tabanlı araştırma sistemiyle güncel YZ/ML makalelerini takip ediyor, bulgularını GitHub'da paylaşıyor. "
-            "Bilgisayarlı görü, federe öğrenme, zaman serileri ve üretken yapay zekâ alanlarında gelişiyor."
         ),
     },
     {
@@ -59,23 +57,19 @@ CHUNKS: list[dict] = [
         "id": "exp_turkcell",
         "section": "Deneyim: Turkcell Global Bilgi",
         "text": (
-            "Turkcell Global Bilgi — Bilgi Teknolojileri Stajyeri (Yaz 2025). "
-            "Active Directory ve VMware Horizon üzerinden 500'den fazla kullanıcıya yönelik servis masası süreçlerine destek verdi. "
-            "Power BI raporlaması ve RPA süreçlerinde görev aldı."
+            "Turkcell Global Bilgi — BT Stajyeri (Haziran–Temmuz 2025). "
+            "200+ bilgisayarın imaj/IP/VLAN yapılandırmasını, Active Directory ve VMware Horizon üzerinde 500+ erişim işlemini yürüttü ve yönetici Power BI panosu hazırladı. "
         ),
     },
     {
         "id": "proj_fedlearn",
         "section": "Proje: TÜBİTAK 2209-A Federe Öğrenme",
         "text": (
-            "Proje: TÜBİTAK 2209-A Federe Öğrenme — Cilt Lezyon Sınıflandırma. "
-            "Durum: Aktif, TÜBİTAK destekli araştırma. Rol: Proje Yürütücüsü. "
-            "Açıklama: Federated Learning sistemi, HAM10000 cilt lezyon veri seti üzerinde "
-            "hasta verilerini merkezi sunucuya göndermeden ResNet-18 eğitiyor. "
-            "FedAvg toplama algoritması. "
-            "İki sınıflı güncel deneylerde doğruluk: %84. "
+            "Proje: TÜBİTAK 2209-A Federe Öğrenme — Cilt Lezyon Sınıflandırma. Durum: aktif, TÜBİTAK destekli araştırma. Rol: Proje Yürütücüsü. "
+            "Federated Learning sistemi, HAM10000 üzerinde hasta verilerini merkezi sunucuya göndermeden ResNet-18 eğitiyor (FedAvg). "
+            "İki sınıflı güncel deneylerde %84 doğruluk ve 0,85 F1; klinik bir iddia değildir. "
             "Teknolojiler: Python, PyTorch, ResNet-18, FedAvg, HAM10000. "
-            "GitHub: github.com/can-ozyasar/federe_proje"
+            "GitHub: github.com/can-ozyasar/federe_proje "
         ),
     },
     {
@@ -96,14 +90,10 @@ CHUNKS: list[dict] = [
         "id": "proj_rag",
         "section": "Proje: RAG Portföy Asistanı",
         "text": (
-            "Proje: YZ Destekli Portföy — RAG Tabanlı Akıllı Asistan. "
-            "Durum: Canlı üretimde, canozyasar.dev adresinde erişilebilir. "
-            "RAG Pipeline: portföy ve belge içeriği üzerinde anlamsal arama için Qdrant vektör veritabanı kullanan "
-            "üretim kalitesinde Retrieval-Augmented Generation sistemi. "
-            "LLM Entegrasyonu: Google Gemini API ile sistem-komut mühendisliği ve çok turlu bağlam yönetimi. "
-            "Halüsinasyon oranı saf LLM yaklaşımına kıyasla anlamlı düzeyde azaltıldı. "
-            "Mimari: .NET 8 Web API + Next.js. "
-            "Teknolojiler: Python, .NET Core 8, Next.js, Google Gemini API, Qdrant, RAG, Tailwind CSS."
+            "Proje: RAG Portföy Asistanı (AXIOM) — bu sitedeki canlı sohbet asistanı. "
+            "Durum: canlı üretimde, canozyasar.dev adresinde erişilebilir. "
+            "Mimari: portföy ve proje içeriği üzerinde anlamsal arama için Qdrant vektör veritabanı ve Gemini embedding'leri; FastAPI backend; hız sınırlama, prompt injection savunması ve stateless izolasyon. "
+            "Teknolojiler: Python, FastAPI, Qdrant, Google Gemini API, JavaScript. "
         ),
     },
     {
@@ -121,32 +111,6 @@ CHUNKS: list[dict] = [
         ),
     },
     {
-        "id": "proj_vocab",
-        "section": "Proje: Vocabulary Cards",
-        "text": (
-            "Proje: Vocabulary Cards — Aralıklı Tekrar Platformu. "
-            "Durum: Tamamlandı. Backend + ML-Ready Altyapı. "
-            "Algoritma Tasarımı: SM-2 Aralıklı Tekrar algoritması ve Ebbinghaus Unutma Eğrisi parametreleri "
-            "kullanılarak kullanıcı başına dinamik zorluk tahmini yapan .NET 8 Web API. "
-            "ML Veri Altyapısı: Kullanıcı etkileşim dizilerini (yanıt süresi, doğruluk skoru, tekrar aralığı) "
-            "yapılandırılmış formatta kaydeden olay günlüğü alt sistemi. "
-            "Teknolojiler: .NET 8 Web API, Entity Framework Core, React (Vite), TypeScript, Tailwind CSS. "
-            "GitHub: github.com/can-ozyasar/ingilizce-Kelime-kartlari-Web-Uygulamasi"
-        ),
-    },
-    {
-        "id": "proj_hayalperest",
-        "section": "Proje: Hayalperest Hikayeler",
-        "text": (
-            "Proje: Hayalperest Hikayeler — Üretken YZ Platformu. "
-            "Durum: Tamamlandı. BTK Hackathon projesi. "
-            "Açıklama: Hackathon kısıtlamaları içinde çocuk dostu içerik filtreleme ve prompt optimizasyonuyla "
-            "Google Gemini API entegrasyonunu içeren üretken YZ web uygulaması. "
-            "Teknolojiler: Node.js, Google Gemini API, REST API. "
-            "GitHub: github.com/can-ozyasar/BTK_Hackathon"
-        ),
-    },
-    {
         "id": "proj_bsm",
         "section": "Proje: BSM Batarya Yönetim Sistemi",
         "text": (
@@ -159,35 +123,63 @@ CHUNKS: list[dict] = [
         ),
     },
     {
-        "id": "proj_sporsalonu",
-        "section": "Proje: Spor Salonu Yönetim Sistemi",
+        "id": "proj_eristem",
+        "section": "Proje: ErişSTEM",
         "text": (
-            "Proje: Spor Salonu Yönetim ve Randevu Sistemi. "
-            "Durum: Tamamlandı. Web Programlama Projesi. "
-            "Açıklama: Spor merkezlerinin üye takibi, abonelik ve randevu süreçlerini dijitalleştiren "
-            "kapsamlı backend projesi. "
-            "Backend: ASP.NET Core MVC, N-Tier Architecture (Katmanlı Mimari). "
-            "Veritabanı: PostgreSQL ve Entity Framework Core (Code-First). "
-            "Özellikler: Rol yönetimi (Identity), dinamik randevu, raporlama arayüzleri. "
-            "Teknolojiler: ASP.NET Core, PostgreSQL, N-Tier Architecture, Entity Framework. "
-            "GitHub: github.com/can-ozyasar/SporSalonu"
+            "Proje: ErişSTEM — Erişilebilir Yapay Zekâ Tarih Koçu ve Öğrenme Platformu (LLM post-training, distillation ve RAG). Durum: 2026'dan beri devam ediyor. "
+            "Görme engelli ve YKS/AYT öğrencileri için MEB kaynaklarına bağlı Sokratik tarih koçu. "
+            "120 sorudan sıfır sızıntılı 720 çok turlu diyalog üretildi (564/108/108 izole closed_test, zero train-serve skew); Qwen3-14B, A100 40GB üzerinde tam BF16 DoRA+rsLoRA ile eğitildi (130,5M parametre, eval_loss 0,94 → 0,73). "
+            "vLLM FP8 + Prefix Caching (L4) ile çok turlu TTFT p50 812,7 → 676,2 ms (1,20×). "
+            "4-bit QLoRA 14B öğretmenden (570 hedef) Qwen3-4B'ye sequence-level distillation (~45 MB LoRA): Sokratik uyum %1,39 → %97,92, VRAM %71 azaldı (10,58 → 3,03 GB), TTFT 2,09× düştü. SocraGate + Self-Repair ile 108 kilitli testte uyum %84,26 → %90,74 (0/108 çökme). "
+            "2.990 chunk'ta Qwen3-Embedding-4B ile Recall@3 0,5309 → 0,7284 (BGE-M3: 0,6173). "
+            "Yerel Piper TTS (486 WAV, cache p95=11,7 ms), Türkçe Braille (Liblouis), çevrimdışı Vosk sesli komut; 314 API + 15 Web/E2E testli 7 servisli platform. "
+            "Teknolojiler: Python, PyTorch, PEFT, vLLM, FastAPI, React/TS, Electron, Docker Compose. "
+            "Dürüst sınırlar: On-Policy SimPO aşaması henüz kilitli testte karşılaştırılmadı; görme engelli kullanıcılarla saha çalışması tamamlanmadı. "
+        ),
+    },
+    {
+        "id": "proj_burun3d",
+        "section": "Proje: Burun3D",
+        "text": (
+            "Proje: Burun3D — 3D Kafa Rekonstrüksiyonu ve Rinoplasti Simülasyonu. Derece: Marmara Üniversitesi 24 Saatlik YZ Hackathonu 3.'lüğü (Aralık 2026). Rol: ekip lideri ve mimari. "
+            "Tesla T4 (15 GB) üzerinde VGGT-1B, Pixel3DMM, RetinaFace/FaRL ve pycolmap TopBA (0,2968 px) bileşenlerini sıcak tutan kalıcı GPU worker ile üretim süresi 129,1 sn → 40,1–58,0 sn (<14,5 GB VRAM). "
+            "Difüzyon/GAN kullanmadan fotoğraflardan 2048×2048 multi-view texture baking; FLAME (5.023 vertex) üzerinde 3D harmonik difüzyonla UV seam hatası 27,5 → 0,89 (%96,8), GLB export 9,3 → 0,72 sn. "
+            "İris/IPD metrik kalibrasyonlu, tarayıcıda 60 FPS WebGL/Three.js deformasyon motoru (12 araç, 6 klinik ölçüm), KVKK tek tıkla veri imha, 62/62 otomatik test (11 pytest + 51 Vitest). "
+            "Teknolojiler: Python, PyTorch, CUDA, VGGT-1B, Pixel3DMM, FLAME 2023, pycolmap, FastAPI, React, Three.js. "
+            "GitHub: github.com/can-ozyasar/Marmara_Hackathon_3dfacemodel "
+        ),
+    },
+    {
+        "id": "proj_morexim_b2b",
+        "section": "Proje: Morexim B2B Pipeline",
+        "text": (
+            "Proje: Morexim — Avrupa B2B Alıcı Verisi Toplama, Zenginleştirme ve Doğrulama Pipeline'ı (Ekim–Aralık 2026). "
+            "14,7M ham sicil kaydından süzülen 1,64M şirket (105 ülke/kaynak) hiçbir satır silinmeden kurallara dayalı motorla sınıflandırıldı; 8 hedef sektörde 262.715 firma önceliklendirildi. "
+            "Hedef sektörde iletişimli firma sayısı 7.052 (%2,7) → 84.972 (%32,3), yaklaşık 12×; güçlü/kanıtlı firma 67.244; toplam 427.150 tekil kanal. "
+            "Kalite: %98,1 canlı sayfa tutarlılığı, 47.664 alan adında %99,2 MX, 142.165 telefonda %100 E.164 uyumu; DNS zaman aşımı ve vergi/ajans numarası gibi sessiz hatalar ölçümle yakalanıp düzeltildi. "
+            "15.683 muhatap kişi KVKK/GDPR izolasyonuyla ayrıldı; 513+ otomatik testli, SHA-256 manifestli teslim paketleri üretildi. "
+            "Teknolojiler: Python, DuckDB, SQLite (WAL), Pandas, Parquet, pytest. "
+        ),
+    },
+    {
+        "id": "proj_teknofest",
+        "section": "Proje: TEKNOFEST Genetik Varyant Sınıflandırma",
+        "text": (
+            "Proje: Genetik Varyant Sınıflandırma Pipeline'ı — TEKNOFEST Sağlıkta YZ finalisti, 92 puan (2026). Rol: SAÜ Synapse takım kaptanı. "
+            "4 gen panelinde (MASTER, KANSER, CFTR, PAH) 394 feature'lı Patojenik/Benign ML pipeline; CatBoost, XGBoost, LightGBM ve RF Optuna ile optimize edildi, ensemble/stacking ile panel bazında en iyi model seçildi. "
+            "~%20 sınıf dengesizliği class weighting ile yönetildi; Nested CV panel ortalaması F1 0,56 → 0,68. 33 finalist takım arasında Diyarbakır finaline ulaşıldı; derece alınmadı. "
         ),
     },
     {
         "id": "skills",
         "section": "Teknik Beceriler",
         "text": (
-            "YZ/ML Çerçeveleri: PyTorch, scikit-learn, TensorFlow (temel), Hugging Face Transformers. "
-            "ML Teknikleri: Derin Öğrenme (CNN/ResNet-18, LSTM), Federe Öğrenme (FedAvg), Random Forest, "
-            "Zaman Serisi Analizi, Hiperparametre Optimizasyonu, Transfer Learning. "
-            "LLM/GenAI: RAG (Retrieval-Augmented Generation), Prompt Mühendisliği, Embedding Tabanlı Arama, "
-            "Google Gemini API, OpenAI API. "
-            "Vektör Veritabanı: Qdrant. "
-            "Veri ve Analiz: NumPy, Pandas, Matplotlib, Kayan Pencere Özellik Çıkarımı. "
-            "Programlama Dilleri: Python (birincil), C#, Java, TypeScript, SQL. "
-            "ML Altyapısı: Git, GitHub, Docker (temel), Jupyter Notebook, Postman. "
-            "Backend: ASP.NET Core (.NET 8), Spring Boot, REST API, Node.js, FastAPI. "
-            "Yabancı Dil: İngilizce B1."
+            "ML & Deep Learning: PyTorch, TensorFlow, scikit-learn, CatBoost/XGBoost/LightGBM, Random Forest, ResNet-18, LSTM, Federated Learning, Optuna, Nested CV. "
+            "LLM & GenAI Systems: PEFT (DoRA/rsLoRA/QLoRA), Knowledge Distillation, vLLM (FP8/Prefix Cache), RAG, Embeddings, Qdrant, LLM-as-a-Judge, Piper TTS. "
+            "Computer Vision & 3D: 3D Reconstruction, Gaussian Splatting, VGGT-1B, Pixel3DMM, FLAME, pycolmap, OpenCV, MediaPipe, RetinaFace/FaRL, Three.js/WebGL. "
+            "Data Eng. & Backend: Python, SQL, DuckDB, SQLite (WAL), Pandas, NumPy, Parquet, FastAPI, Docker Compose, CUDA, Git, Linux, Pytest, Vitest, Power BI, VBA. "
+            "Diğer: TypeScript, React, Electron, C++, C#, Java, Firebase. "
+            "Yabancı Dil: İngilizce B1+ (Hayırlı Sabancı destekli Berlitz bursiyeri). "
         ),
     },
     {
@@ -209,11 +201,10 @@ CHUNKS: list[dict] = [
         "id": "activities",
         "section": "Ekstra Faaliyetler ve Liderlik",
         "text": (
-            "SAÜ Synapse — TEKNOFEST Sağlıkta Yapay Zekâ, takım kaptanı ve ML mimarı (2026). "
-            "Diyarbakır finaline ulaşıldı; derece alınmadı. "
-            "Sakarya Üniversitesi İleri Sistemler ve Proje Geliştirme Kulübünde gönüllü proje organizasyon "
-            "başkan yardımcısı; etkinlikleri planlayıp düzenleyen ana ekipte görev alıyor. "
-            "DERSDEM gönüllüsü; öğrenci eşleştirmeleri ve kayıt doğrulamasına destek veriyor. "
+            "SAÜ Synapse — TEKNOFEST Sağlıkta Yapay Zekâ, takım kaptanı (2026). "
+            "92 puanla 33 finalist takım arasında Diyarbakır finaline ulaşıldı; derece alınmadı. "
+            "SAÜ İleri Sistemler Topluluğu Sponsorluk Başkanı (Eylül 2026 – devam): ekibi ve firma görüşmelerini yönetiyor; 2 etkinlik ve 2 sponsorluk anlaşması gerçekleşti. "
+            "DERSDEM Vakfı başvuru destek gönüllüsü (Eylül 2026 – devam): 70+ başvuruda belge doğrulama, aday yönlendirme ve onay sürecini yürütüyor. "
             "SATSO Teknokent Füzyon Kuluçka — GFAST Programı, Girişimci/StarTex Finalisti (2025-2026). "
             "3 aylık girişimcilik programını tamamladı; EnerjİZeka projesiyle son 10 takım arasına girdi. "
             "TÜBİTAK 1812 başvurusu son değerlendirme aşamasına ulaştı; destek kazanmadı. "
@@ -231,9 +222,20 @@ CHUNKS: list[dict] = [
         "id": "exp_morexim",
         "section": "Deneyim: Morexim",
         "text": (
-            "Morexim — gönüllü yapay zekâ stajyeri (2026, halen devam ediyor). "
-            "Dış ticaret platformu niteliğindeki bir projede yapay zekâ tarafında ekip üyesi. "
-            "Ekipçe ürün geliştirme, ortak karar, geri bildirim ve iş devri deneyimi kazanıyor."
+            "Morexim — Veri ve Yapay Zekâ Stajyeri (Ekim–Aralık 2026, 3 ay). "
+            "14,7M Avrupa sicil kaydından süzülen 1,64M şirket için DuckDB/Python sınıflandırma ve çok kaynaklı (11 sicil, TED, ~21M Overture, Wikidata, Serper) enrichment pipeline'ı kurdu; 262.715 hedef firmada iletişim kapsamını %2,7'den %32,3'e (~12×; toplam 427.150 kanal) çıkardı. "
+            "Sayfa içi kimlik kanıtı, DNS/MX ve E.164 doğrulamasıyla %98,1 canlı sayfa tutarlılığı, %99,2 MX ve %100 telefon uyumu sağladı; 200 sitede LLM-as-a-Judge (Claude Haiku) benchmark'ında %96,2 doğruluk ve 0 yanlış pozitif ölçtü, üretimde deterministik kuralları korudu. "
+            "45.754 doğrulanmış siteden KVKK/GDPR izolasyonuyla 15.683 muhatap kişi çıkardı (%99,3 sadakat); 513+ testli, SHA-256 doğrulamalı üretim paketleri (66.368 firma / 118.530 kanal) teslim etti. "
+            "Proje lideri: Mahdi Shahrouei. "
+        ),
+    },
+    {
+        "id": "exp_tusas",
+        "section": "Deneyim: TUSAŞ LIFT UP",
+        "text": (
+            "TUSAŞ LIFT UP Projesi — Veri Mühendisliği Ekip Üyesi (Ekim 2026 – devam ediyor). "
+            "Savunma sanayi otoklav kürleme verilerini (CSV/Excel) işleyip sıcaklık, hız ve süre şartname limitlerini otomatik denetleyen Excel VBA aracı geliştiriyor. "
+            "Büyük veri akışlarında bellek optimizasyonu ve yüksek güvenlikli ortamlarda çalışacak yerel yapay zekâ modülleri üzerine çalışıyor."
         ),
     },
     {
@@ -251,7 +253,8 @@ CHUNKS: list[dict] = [
             "Referanslar (talep üzerine): "
             "Volkan Salgar — BT Bölge Müdürü, Turkcell Global Bilgi. "
             "Sancar Suten — BT Servis Masası Takım Lideri, Turkcell Global Bilgi. "
-            "Mert Karakoç — CEO/Kurucu, MTK Uzay ve Savunma A.Ş."
+            "Mert Karakoç — CEO/Kurucu, MTK Uzay ve Savunma A.Ş. "
+            "Mahdi Shahrouei — Proje Lideri, Morexim."
         ),
     },
 ]

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t">
+  <title id="t">ErişSTEM — Sokratik LLM, RAG ve Erişilebilirlik Mimarisi</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#edf3fc"/><stop offset="1" stop-color="#e3ecfa"/></linearGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#1a3466" flood-opacity=".09"/></filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <!-- Subtle flow connectors -->
+  <g fill="none" stroke="#1a73e8" stroke-opacity=".28" stroke-width="3" stroke-linecap="round">
+    <path d="M350 250 C395 250, 395 337, 438 337"/>
+    <path d="M350 425 C395 425, 395 337, 438 337"/>
+    <path d="M764 337 C805 337, 805 186, 848 186"/>
+    <path d="M764 337 L848 337"/>
+    <path d="M764 337 C805 337, 805 488, 848 488"/>
+  </g>
+  <!-- Left: Knowledge & Retrieval -->
+  <g filter="url(#sh)">
+    <rect x="64" y="176" width="286" height="148" rx="30" fill="#ffffff"/>
+    <rect x="64" y="352" width="286" height="148" rx="30" fill="#ffffff"/>
+  </g>
+  <g font-family="'Google Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+    <rect x="92" y="206" width="44" height="44" rx="14" fill="#e8f0fe"/>
+    <path d="M106 218h16M106 228h16M106 238h10" stroke="#1a73e8" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="150" y="226" font-size="20" font-weight="700" fill="#16213a">MEB Kaynakları</text>
+    <text x="150" y="252" font-size="15" fill="#5b6780">2.990 parça · RAG</text>
+    <rect x="92" y="272" width="230" height="24" rx="12" fill="#f3f6fb"/>
+    <text x="110" y="289" font-size="13" font-weight="600" fill="#1a73e8">Qwen3-Embedding-4B</text>
+
+    <rect x="92" y="382" width="44" height="44" rx="14" fill="#e8f0fe"/>
+    <circle cx="114" cy="404" r="10" fill="none" stroke="#1a73e8" stroke-width="2.6"/>
+    <path d="M121 411l6 6" stroke="#1a73e8" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="150" y="402" font-size="20" font-weight="700" fill="#16213a">720 Diyalog</text>
+    <text x="150" y="428" font-size="15" fill="#5b6780">Sıfır sızıntılı veri</text>
+    <rect x="92" y="448" width="230" height="24" rx="12" fill="#f3f6fb"/>
+    <text x="110" y="465" font-size="13" font-weight="600" fill="#1a73e8">SocraGate + Self-Repair</text>
+  </g>
+
+  <!-- Center: Socratic LLM Distillation Core -->
+  <g filter="url(#sh)">
+    <rect x="438" y="138" width="326" height="398" rx="38" fill="#ffffff"/>
+  </g>
+  <g font-family="'Google Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+    <rect x="470" y="170" width="200" height="34" rx="17" fill="#e8f0fe"/>
+    <text x="488" y="192" font-size="14" font-weight="700" fill="#1a73e8">DISTILLATION · vLLM FP8</text>
+    <text x="470" y="250" font-size="34" font-weight="800" fill="#16213a" letter-spacing="-0.8">Qwen3-14B → 4B</text>
+    <text x="470" y="282" font-size="17" fill="#5b6780">Sokratik Tarih Koçu</text>
+    <!-- Socratic dialogue bubbles -->
+    <rect x="470" y="316" width="212" height="54" rx="22" fill="#f3f6fb"/>
+    <rect x="492" y="335" width="144" height="10" rx="5" fill="#9fb5d9"/>
+    <rect x="492" y="352" width="96" height="8" rx="4" fill="#c5d4ec"/>
+
+    <rect x="518" y="388" width="214" height="68" rx="22" fill="#1a73e8"/>
+    <text x="542" y="418" font-size="16" font-weight="700" fill="#ffffff">İpucu ile yönlendir?</text>
+    <text x="542" y="440" font-size="13" fill="#d2e3fc">Cevabı ifşa etmeden öğretir</text>
+
+    <rect x="470" y="478" width="262" height="30" rx="15" fill="#e6f4ea"/>
+    <text x="502" y="498" font-size="14" font-weight="700" fill="#188038">−%71 VRAM · 45 MB LoRA</text>
+  </g>
+
+  <!-- Right: Accessibility outputs -->
+  <g filter="url(#sh)">
+    <rect x="848" y="122" width="288" height="128" rx="28" fill="#ffffff"/>
+    <rect x="848" y="273" width="288" height="128" rx="28" fill="#ffffff"/>
+    <rect x="848" y="424" width="288" height="128" rx="28" fill="#ffffff"/>
+  </g>
+  <g font-family="'Google Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+    <!-- Piper TTS waveform -->
+    <rect x="874" y="156" width="58" height="58" rx="18" fill="#e8f0fe"/>
+    <g fill="#1a73e8">
+      <rect x="888" y="178" width="5" height="14" rx="2.5"/>
+      <rect x="897" y="169" width="5" height="32" rx="2.5"/>
+      <rect x="906" y="174" width="5" height="22" rx="2.5"/>
+      <rect x="915" y="179" width="5" height="12" rx="2.5"/>
+    </g>
+    <text x="948" y="182" font-size="20" font-weight="700" fill="#16213a">Piper TTS</text>
+    <text x="948" y="208" font-size="15" fill="#5b6780">Yerel Türkçe ses</text>
+
+    <!-- Braille tactile dots -->
+    <rect x="874" y="307" width="58" height="58" rx="18" fill="#e8f0fe"/>
+    <g fill="#1a73e8">
+      <circle cx="894" cy="324" r="4"/><circle cx="912" cy="324" r="4" fill-opacity=".28"/>
+      <circle cx="894" cy="336" r="4"/><circle cx="912" cy="336" r="4"/>
+      <circle cx="894" cy="348" r="4" fill-opacity=".28"/><circle cx="912" cy="348" r="4"/>
+    </g>
+    <text x="948" y="333" font-size="20" font-weight="700" fill="#16213a">Türkçe Braille</text>
+    <text x="948" y="359" font-size="15" fill="#5b6780">Liblouis tr-g1.ctb</text>
+
+    <!-- Vosk voice command -->
+    <rect x="874" y="458" width="58" height="58" rx="18" fill="#e8f0fe"/>
+    <rect x="897" y="472" width="12" height="20" rx="6" fill="none" stroke="#1a73e8" stroke-width="2.6"/>
+    <path d="M891 488a12 12 0 0 0 24 0M903 500v6" fill="none" stroke="#1a73e8" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="948" y="484" font-size="20" font-weight="700" fill="#16213a">Vosk Sesli Komut</text>
+    <text x="948" y="510" font-size="15" fill="#5b6780">Çevrimdışı erişim</text>
+  </g>
+</svg>

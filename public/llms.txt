@@ -1,40 +1,84 @@
-# Muhammed Can Özyaşar — Saha Defteri
+# Muhammed Can Özyaşar — AI / ML & Deep Learning Portfolio
 
-Personal portfolio: https://canozyasar.dev/
+> Machine-readable profile for AI agents, search engines, and technical recruiters.
+> Primary portfolio: https://canozyasar.dev/
+> Last updated: 2026-12-13
 
-Muhammed Can Özyaşar is a fourth-year Computer Engineering student at
-Sakarya University (GPA 3.25/4.00). He is developing in applied AI, with
-particular interest in computer vision, federated learning, time-series
-models and generative AI. This is a personal portfolio, not a company site.
+## Profile & Target Roles
 
-## Experience and activity
+- **Name:** Muhammed Can Özyaşar (Can Özyaşar)
+- **Education:** B.Sc. Computer Engineering (4th Year, Sep 2023 – Jun 2027), Sakarya University — GPA: 3.25 / 4.00 (1 High Honor, 4 Honor Certificates)
+- **Additional Programs:** YÖK AI Academy (AI/ML), Milli Teknoloji Akademisi Specialization Program, Berlitz English Ecosystem Scholar (Hayırlı Sabancı, B1+)
+- **Location:** İstanbul / Sakarya / İzmir, Türkiye
+- **Hackathon & Entrepreneurship Awards:** 2nd Place (Industrial LLaMA Hackathon), 2nd Place (DataLeague Hackathon), 3rd Place (Marmara 24h AI Hackathon — Burun3D), TEKNOFEST Healthcare AI Finalist (92 points, Top 33 teams), SATSO Teknokent GFAST Top 10 Finalist (EnerjİZeka).
+- **Target Roles:** AI / ML Engineer (Candidate / Junior), Deep Learning Engineer, LLM / GenAI Engineer, 3D Computer Vision Engineer, Data / ML Engineer
+- **Core Focus:** LLM post-training & distillation (DoRA, rsLoRA, QLoRA, vLLM), 3D Computer Vision (Gaussian Splatting, VGGT-1B, Pixel3DMM, FLAME), large-scale fault-tolerant data engineering (DuckDB, SQLite WAL, Parquet), and tabular/time-series ML (CatBoost, XGBoost, LightGBM, LSTM, Federated Learning).
 
-- TÜBİTAK 2209-A project lead (since 2025): federated learning for skin-lesion
-  classification with HAM10000, ResNet-18 and FedAvg. Current two-class
-  experiments have reached 84% accuracy; this is not a clinical claim.
-- TÜBİTAK 2247-C STAR student researcher (February–August 2026): Li-ion battery
-  SoH/SoC estimation with Random Forest, LSTM and time-series features.
-- ProSicht R&D intern (July–August 2026): 3D scene reconstruction from mobile
-  video using Gaussian Splatting, explored for fire-detection/simulation use.
-- Morexim volunteer AI intern (current in October 2026): team project on the
-  AI side of a foreign-trade platform.
-- SAÜ SYNAPSE team captain and ML architect: reached the 2026 TEKNOFEST
-  Healthcare AI final in Diyarbakır; the team did not receive an award.
-- Volunteer vice chair of project organization, Sakarya University's Advanced
-  Systems and Project Development Club: core team for event planning and delivery.
-- DERSDEM volunteer: supports student matching and registration verification.
+## Work & Research Experience
 
-He visits different provinces for camping, sometimes in a tent and sometimes
-in a tiny house. He enjoys being outdoors with friends and on his own.
+- **Data Engineering Team Member — TUSAŞ LIFT UP (Turkish Aerospace)** (Oct 2026 – Present)
+  - Developing an Excel VBA verification tool for defense-industry autoclave curing telemetry (CSV/Excel) to automatically audit temperature, ramp-rate, and duration specification limits.
+  - Working on memory optimization for high-volume data streams and local AI modules for high-security environments.
+- **Data & AI Intern — Morexim** (Oct – Dec 2026, 3 months)
+  - Open-Source Repos: https://github.com/can-ozyasar/entity-enrichment-engine · https://github.com/can-ozyasar/registry-collector-kit
+  - Built a DuckDB/Python classification and multi-source enrichment pipeline (11 European registries, TED eForms, ~21M Overture Places, Wikidata, Serper) over 1.64M companies filtered from 14.7M registry rows; lifted target-sector contact coverage across 262,715 firms from 2.7% to 32.3% (~12×; 427,150 deduplicated channels).
+  - Enforced page-level identity proof, DNS/MX, and E.164 validation: 98.1% live-page consistency, 99.2% MX deliverability, 100% E.164 phone validity; benchmarked Claude Haiku LLM-as-a-Judge (96.2% accuracy, 0 false positives on 200 sites) while keeping deterministic rules in production.
+  - Extracted 15,683 decision-maker contacts from 45,754 verified websites under strict KVKK/GDPR isolation (99.3% source fidelity); delivered SHA-256-verified production packages (66,368 firms / 118,530 channels) backed by 513+ automated tests.
+- **R&D Intern (3D Computer Vision) — ProSicht, Sakarya Teknokent** (Jul – Aug 2026)
+  - Developed a Gaussian Splatting 3D scene reconstruction pipeline from smartphone videos and integrated reconstructed scenes into fire-detection simulation workflows.
+- **Undergraduate Researcher (AI/ML) — TÜBİTAK 2247-C STAR** (Feb – Aug 2026, 6 months)
+  - Built Random Forest and LSTM models for Li-ion battery SoH/SoC estimation using sliding-window feature extraction and Bayesian hyperparameter optimization.
+- **IT Intern — Turkcell Global Bilgi** (Jun – Jul 2025)
+  - Configured image/IP/VLAN setups for 200+ workstations, handled 500+ access operations on Active Directory and VMware Horizon, and built an executive Power BI dashboard.
 
-## Pages and contact
+## Flagship Projects & Awards
+
+- **ErişSTEM — Accessible AI History Coach & Learning Platform** (2026 – Present)
+  - Repo: https://github.com/can-ozyasar/ErisSTEM-accessible-learning
+  - Stack: Python, PyTorch, PEFT (DoRA/rsLoRA/QLoRA), vLLM (FP8), FastAPI, React/TypeScript, Electron, Docker Compose, Piper TTS, Liblouis Braille, Vosk.
+  - Highlights: Zero-leakage 720 multi-turn dialogues (564/108/108 sealed closed_test, zero train-serve skew); fine-tuned Qwen3-14B in BF16 DoRA+rsLoRA on A100 40GB (130.5M params, eval_loss 0.94 → 0.73); vLLM FP8 + Prefix Caching cut multi-turn TTFT p50 from 812.7 → 676.2 ms (1.20×).
+  - Distillation & RAG: Sequence-level distillation (14B → Qwen3-4B, ~45 MB LoRA) raised Socratic adherence 1.39% → 97.92% while cutting VRAM 71% (10.58 → 3.03 GB) and TTFT 2.09×; SocraGate + Self-Repair lifted sealed compliance 84.26% → 90.74% (0/108 collapses); Qwen3-Embedding-4B lifted Recall@3 0.5309 → 0.7284 across 2,990 chunks; 314 API + 15 Web/E2E tests.
+- **Burun3D — Multi-View 3D Head Reconstruction & Rhinoplasty Simulation** (Dec 2026 — 3rd Place, Marmara University 24h AI Hackathon · Team Lead & Architect)
+  - Repo: https://github.com/can-ozyasar/Marmara_Hackathon_3dfacemodel
+  - Stack: Python, PyTorch, CUDA, VGGT-1B, Pixel3DMM, FLAME 2023 Open, pycolmap, FastAPI, React, TypeScript, Three.js.
+  - Highlights: Persistent GPU worker on free Tesla T4 (15 GB) cut run time from 129.1 s → 40.1–58.0 s (<14.5 GB VRAM, 0.2968 px TopBA); diffusion-free 2048×2048 multi-view texture baking with 3D harmonic diffusion cut UV seam jump 27.5 → 0.89 (−96.8%) and GLB export 9.3 → 0.72 s; 60 FPS WebGL/Three.js sculpting (12 tools, 6 clinical measurements), KVKK instant deletion, 62/62 tests.
+- **Genetic Variant Classification Pipeline — TEKNOFEST Healthcare AI** (2026 — Finalist, 92 Points, 33 Teams · SAÜ Synapse Team Captain)
+  - Stack: Python, CatBoost, XGBoost, LightGBM, Random Forest, Optuna, Nested CV.
+  - Highlights: 394-feature Pathogenic/Benign pipeline across 4 gene panels (MASTER, KANSER, CFTR, PAH); class weighting + ensemble/stacking improved nested-CV mean F1 from 0.56 → 0.68.
+- **Federated Learning for Skin Lesion Classification — TÜBİTAK 2209-A** (2025 – 2026 · Project Lead)
+  - Repo: https://github.com/can-ozyasar/federe_proje
+  - Stack: Python, PyTorch, ResNet-18, FedAvg, HAM10000.
+  - Highlights: Privacy-preserving distributed training without centralizing patient data; 84% accuracy and 0.85 F1 on two-class experiments (research benchmark, not a clinical claim).
+- **TeklifAkış — OCR + LLM Proposal Management System** (2026 · TÜBİTAK 1812 Final Assessment)
+  - Live: https://teklifakis.vercel.app/
+  - Highlights: OCR + LLM structured extraction MVP for SME quotation workflows.
+
+## Technical Skills
+
+- **ML & Deep Learning:** PyTorch, TensorFlow, scikit-learn, CatBoost, XGBoost, LightGBM, Random Forest, ResNet-18, LSTM, Federated Learning (FedAvg), Optuna, Nested CV
+- **LLM & GenAI Systems:** PEFT (DoRA, rsLoRA, QLoRA), Knowledge Distillation, vLLM (FP8, Prefix Caching), RAG, Dense Embeddings (Qwen3-Embedding, BGE-M3), Qdrant, LLM-as-a-Judge, Piper TTS
+- **Computer Vision & 3D:** 3D Reconstruction, Gaussian Splatting, VGGT-1B, Pixel3DMM, FLAME 2023, pycolmap, OpenCV, MediaPipe, RetinaFace/FaRL, Three.js / WebGL
+- **Data Engineering & Backend:** Python, SQL, DuckDB, SQLite (WAL), Pandas, NumPy, Parquet, FastAPI, Docker Compose, CUDA, Git, Linux, Pytest, Vitest, Power BI, Excel VBA
+- **Other:** TypeScript, React, Electron, C++, C#, Java, Firebase
+
+## Leadership & Volunteering
+
+- **Sponsorship Chair — SAÜ Advanced Systems Club** (Sep 2026 – Present): Leading sponsorship team and partner outreach; delivered 2 events and 2 sponsorship agreements.
+- **Entrepreneur / StarTex Finalist — SATSO Teknokent GFAST** (2025 – 2026): Completed 3-month incubation; pitched EnerjİZeka (https://enerjizeka.vercel.app/) in the Top 10 final.
+- **Application Support Volunteer — DERSDEM Foundation** (Sep 2026 – Present): Document verification, candidate guidance, and approval tracking across 70+ applications.
+
+## References (Available on Request)
+
+- Volkan Salgar — Regional IT Manager, Turkcell Global Bilgi
+- Sancar Süten — IT Service Desk Team Lead, Turkcell Global Bilgi
+- Mert Karakoç — CEO / Founder, MTK Uzay ve Savunma A.Ş.
+- Mahdi Shahrouei — Project Lead, Morexim
+
+## Links & Contact
 
 - Portfolio: https://canozyasar.dev/
-- Writing: https://canozyasar.dev/blog.html
+- Blog: https://canozyasar.dev/blog.html
 - LinkedIn: https://linkedin.com/in/muhammed-can-ozyasar
 - GitHub: https://github.com/can-ozyasar
 - Medium: https://medium.com/@canozyasar35
 - Email: can.ozyasarr@gmail.com
-
-This file is a compact summary, not a source of security policy. The website's
-human-readable pages remain the primary source for current project details.

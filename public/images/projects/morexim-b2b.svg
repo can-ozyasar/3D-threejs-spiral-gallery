@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t">
+  <title id="t">Morexim — Çok Kaynaklı Avrupa B2B Veri ve Doğrulama Hattı</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3eefc"/><stop offset="1" stop-color="#e9dff8"/></linearGradient>
+    <filter id="sh" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#3b1d6a" flood-opacity=".09"/></filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <!-- Converging funnel paths -->
+  <g fill="none" stroke="#7c3aed" stroke-opacity=".28" stroke-width="3" stroke-linecap="round">
+    <path d="M336 168 C392 168, 392 337, 444 337"/>
+    <path d="M336 280 C392 280, 392 337, 444 337"/>
+    <path d="M336 394 C392 394, 392 337, 444 337"/>
+    <path d="M336 506 C392 506, 392 337, 444 337"/>
+    <path d="M768 337 C816 337, 816 204, 862 204"/>
+    <path d="M768 337 L862 337"/>
+    <path d="M768 337 C816 337, 816 470, 862 470"/>
+  </g>
+
+  <!-- Left: 4 Data Sources -->
+  <g filter="url(#sh)" fill="#ffffff">
+    <rect x="64" y="128" width="272" height="80" rx="24"/>
+    <rect x="64" y="240" width="272" height="80" rx="24"/>
+    <rect x="64" y="354" width="272" height="80" rx="24"/>
+    <rect x="64" y="466" width="272" height="80" rx="24"/>
+  </g>
+  <g font-family="'Google Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+    <circle cx="104" cy="168" r="14" fill="#ede9fe"/><circle cx="104" cy="168" r="5" fill="#7c3aed"/>
+    <text x="132" y="164" font-size="18" font-weight="700" fill="#16213a">11 Avrupa Sicili</text>
+    <text x="132" y="186" font-size="13" fill="#5b6780">14,7M ham kayıt</text>
+
+    <circle cx="104" cy="280" r="14" fill="#ede9fe"/><circle cx="104" cy="280" r="5" fill="#7c3aed"/>
+    <text x="132" y="276" font-size="18" font-weight="700" fill="#16213a">TED eForms</text>
+    <text x="132" y="298" font-size="13" fill="#5b6780">22.395 ihale ilanı</text>
+
+    <circle cx="104" cy="394" r="14" fill="#ede9fe"/><circle cx="104" cy="394" r="5" fill="#7c3aed"/>
+    <text x="132" y="390" font-size="18" font-weight="700" fill="#16213a">Overture Places</text>
+    <text x="132" y="412" font-size="13" fill="#5b6780">~21M Avrupa kaydı</text>
+
+    <circle cx="104" cy="506" r="14" fill="#ede9fe"/><circle cx="104" cy="506" r="5" fill="#7c3aed"/>
+    <text x="132" y="502" font-size="18" font-weight="700" fill="#16213a">Wikidata · Serper</text>
+    <text x="132" y="524" font-size="13" fill="#5b6780">Ters indeks · 374K sayfa</text>
+  </g>
+
+  <!-- Center: DuckDB + Proof Engine -->
+  <g filter="url(#sh)">
+    <rect x="444" y="156" width="324" height="362" rx="38" fill="#ffffff"/>
+  </g>
+  <g font-family="'Google Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+    <rect x="478" y="190" width="212" height="34" rx="17" fill="#ede9fe"/>
+    <text x="498" y="212" font-size="14" font-weight="700" fill="#7c3aed">DUCKDB · SQLITE WAL</text>
+    <text x="478" y="274" font-size="34" font-weight="800" fill="#16213a" letter-spacing="-0.8">Kanıt Motoru</text>
+    <text x="478" y="306" font-size="16" fill="#5b6780">Deterministik doğrulama</text>
+    <!-- Funnel steps -->
+    <rect x="478" y="336" width="256" height="34" rx="14" fill="#f3f6fb"/>
+    <text x="496" y="358" font-size="14" font-weight="700" fill="#26334f">1,64M tekil Avrupa şirketi</text>
+    <rect x="496" y="384" width="220" height="34" rx="14" fill="#ede9fe"/>
+    <text x="518" y="406" font-size="14" font-weight="700" fill="#6d28d9">262.715 hedef sektör</text>
+    <rect x="514" y="432" width="184" height="34" rx="14" fill="#7c3aed"/>
+    <text x="546" y="454" font-size="14" font-weight="700" fill="#ffffff">~12× kapsam artışı</text>
+  </g>
+
+  <!-- Right: Verified Outputs -->
+  <g filter="url(#sh)" fill="#ffffff">
+    <rect x="862" y="146" width="274" height="116" rx="28"/>
+    <rect x="862" y="279" width="274" height="116" rx="28"/>
+    <rect x="862" y="412" width="274" height="116" rx="28"/>
+  </g>
+  <g font-family="'Google Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+    <circle cx="904" cy="204" r="18" fill="#e6f4ea"/>
+    <path d="M896 204l5 5 11-11" fill="none" stroke="#188038" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="936" y="199" font-size="18" font-weight="700" fill="#16213a">Sayfa Kanıtı</text>
+    <text x="936" y="223" font-size="14" fill="#5b6780">%98,1 canlı tutarlılık</text>
+
+    <circle cx="904" cy="337" r="18" fill="#e6f4ea"/>
+    <path d="M896 337l5 5 11-11" fill="none" stroke="#188038" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="936" y="332" font-size="18" font-weight="700" fill="#16213a">MX &amp; E.164</text>
+    <text x="936" y="356" font-size="14" fill="#5b6780">%99,2 MX · %100 Tel</text>
+
+    <circle cx="904" cy="470" r="18" fill="#e6f4ea"/>
+    <path d="M896 470l5 5 11-11" fill="none" stroke="#188038" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="936" y="465" font-size="18" font-weight="700" fill="#16213a">SHA-256 Teslim</text>
+    <text x="936" y="489" font-size="14" fill="#5b6780">KVKK izole · 513+ test</text>
+  </g>
+</svg>

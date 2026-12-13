@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f7f8f6" />
   <title>Muhammed Can Özyaşar | Bilgisayar Mühendisliği</title>
   <meta name="description"
-    content="Muhammed Can Özyaşar, Sakarya Üniversitesi Bilgisayar Mühendisliği 4. sınıf öğrencisi. Federe öğrenme, bilgisayarlı görü ve üretken yapay zekâ üzerine projeler geliştiriyor; TÜBİTAK 2209-A proje yürütücüsü." />
+    content="Muhammed Can Özyaşar, Sakarya Üniversitesi Bilgisayar Mühendisliği 4. sınıf öğrencisi. LLM ince ayarı ve distillation, 3B bilgisayarlı görü, büyük ölçekli veri pipeline'ları ve federe öğrenme üzerine projeler geliştiriyor; TEKNOFEST finalisti, 24 saatlik YZ hackathonu 3.'sü." />
   <meta name="author" content="Muhammed Can Özyaşar" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://canozyasar.dev/" />
@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="Muhammed Can Özyaşar — Saha Defteri" />
   <meta property="og:title" content="Muhammed Can Özyaşar | Bilgisayar Mühendisliği" />
   <meta property="og:description"
-    content="Araştırma, ekip çalışması ve sahadan notlar: federe öğrenme, bilgisayarlı görü ve yapay zekâ projeleri." />
+    content="Araştırma, ekip çalışması ve sahadan notlar: LLM, 3B bilgisayarlı görü, veri mühendisliği ve federe öğrenme projeleri." />
   <meta property="og:url" content="https://canozyasar.dev/" />
   <meta property="og:locale" content="tr_TR" />
   <meta property="og:locale:alternate" content="en_US" />
@@ -33,7 +33,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Muhammed Can Özyaşar | Bilgisayar Mühendisliği" />
   <meta name="twitter:description"
-    content="Federe öğrenme, bilgisayarlı görü ve yapay zekâ projeleri üzerine çalışıyor; öğrendiklerini sahada deniyor." />
+    content="LLM ince ayarı, 3B bilgisayarlı görü ve veri pipeline projeleri üzerine çalışıyor; öğrendiklerini sahada deniyor." />
   <meta name="twitter:image" content="https://canozyasar.dev/og-image.jpg" />
   <meta name="twitter:image:alt" content="Muhammed Can Özyaşar — kişisel portföyü" />
 
@@ -44,60 +44,168 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="/src/styles.css" />
   <link rel="stylesheet" href="/src/overrides.css" />
+  <link rel="stylesheet" href="/src/soft.css" />
 
-  <!-- Structured data — arama motorları ve YZ arama/answer engine'leri (AEO) için:
-       kim olduğu, ne bildiği, hangi kurumlarla bağlantılı olduğu net bir şekilde. -->
+  <!-- Structured data — arama motorları, ATS ayrıştırıcıları ve YZ ajanları (AEO/GEO) için -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": "https://canozyasar.dev/#person",
-    "name": "Muhammed Can Özyaşar",
-    "alternateName": "Can Özyaşar",
-    "url": "https://canozyasar.dev/",
-    "image": "https://canozyasar.dev/og-image.jpg",
-    "jobTitle": "Bilgisayar Mühendisliği Öğrencisi ve YZ/ML Proje Geliştiricisi",
-    "description": "Sakarya Üniversitesi Bilgisayar Mühendisliği 4. sınıf öğrencisi ve TÜBİTAK 2209-A proje yürütücüsü. Federe öğrenme, bilgisayarlı görü, 3B yeniden oluşturma ve üretken yapay zekâ üzerine çalışıyor.",
-    "email": "mailto:can.ozyasarr@gmail.com",
-    "sameAs": [
-      "https://github.com/can-ozyasar",
-      "https://linkedin.com/in/muhammed-can-ozyasar",
-      "https://medium.com/@canozyasar35"
-    ],
-    "affiliation": [{
-      "@type": "CollegeOrUniversity",
-      "name": "Sakarya Üniversitesi",
-      "sameAs": "https://www.sakarya.edu.tr"
-    }],
-    "knowsAbout": [
-      "Artificial Intelligence", "Deep Learning", "PyTorch", "scikit-learn",
-      "Federated Learning", "Computer Vision", "Gaussian Splatting",
-      "Retrieval-Augmented Generation (RAG)", "Time Series Analysis",
-      "Large Language Models", "FastAPI", "Python"
-    ],
-    "knowsLanguage": ["tr", "en"],
-    "homeLocation": {
-      "@type": "Place",
-      "name": "Sakarya, Türkiye"
-    },
-    "workLocation": [
-      { "@type": "Place", "name": "Sakarya" },
-      { "@type": "Place", "name": "İzmir" },
-      { "@type": "Place", "name": "İstanbul" }
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://canozyasar.dev/#person",
+        "name": "Muhammed Can Özyaşar",
+        "alternateName": "Can Özyaşar",
+        "url": "https://canozyasar.dev/",
+        "image": "https://canozyasar.dev/og-image.jpg",
+        "jobTitle": "AI / ML & Deep Learning Engineer (4th-Year Computer Engineering Student)",
+        "description": "Sakarya Üniversitesi Bilgisayar Mühendisliği 4. sınıf öğrencisi (GNO: 3,25/4,00). LLM post-training ve distillation (DoRA, QLoRA, vLLM), 3D bilgisayarlı görü (Gaussian Splatting, VGGT-1B, FLAME), büyük ölçekli veri pipeline'ları (DuckDB, Parquet) ve tablosal/zaman serisi ML sistemleri geliştiriyor. TUSAŞ LIFT UP, Morexim, ProSicht Ar-Ge ve TÜBİTAK 2247-C STAR deneyimli; TEKNOFEST finalisti ve 24s YZ Hackathonu 3.'sü.",
+        "email": "mailto:can.ozyasarr@gmail.com",
+        "sameAs": [
+          "https://github.com/can-ozyasar",
+          "https://linkedin.com/in/muhammed-can-ozyasar",
+          "https://medium.com/@canozyasar35"
+        ],
+        "affiliation": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Sakarya Üniversitesi",
+            "sameAs": "https://www.sakarya.edu.tr"
+          },
+          {
+            "@type": "Organization",
+            "name": "TUSAŞ — Türk Havacılık ve Uzay Sanayii (LIFT UP)"
+          },
+          {
+            "@type": "Organization",
+            "name": "Morexim"
+          }
+        ],
+        "award": [
+          "2nd Place — Industrial LLaMA Hackathon Project",
+          "2nd Place — DataLeague Hackathon",
+          "3rd Place — Marmara University 24-Hour AI Hackathon (Burun3D, Dec 2026)",
+          "Finalist (92 Points, Top 33 Teams) — TEKNOFEST Healthcare AI (SAÜ Synapse, 2026)",
+          "Top 10 Finalist (StarTex) — SATSO Teknokent GFAST Entrepreneurship Program (EnerjİZeka)",
+          "TÜBİTAK 2209-A Project Lead (Federated Learning)",
+          "TÜBİTAK 2247-C STAR Undergraduate Researcher",
+          "1 High Honor & 4 Honor Certificates — Sakarya University (GPA 3.25/4.00)",
+          "Berlitz English Ecosystem Scholar (Hayırlı Sabancı Foundation)"
+        ],
+        "knowsAbout": [
+          "Artificial Intelligence", "Machine Learning", "Deep Learning", "PyTorch",
+          "LLM Fine-tuning", "PEFT", "DoRA", "QLoRA", "Knowledge Distillation", "vLLM",
+          "Retrieval-Augmented Generation (RAG)", "Qdrant", "LLM-as-a-Judge",
+          "3D Computer Vision", "3D Reconstruction", "Gaussian Splatting", "VGGT-1B",
+          "FLAME 3DMM", "Three.js", "Federated Learning", "CatBoost", "XGBoost",
+          "LightGBM", "Optuna", "Time Series Analysis", "Data Engineering",
+          "DuckDB", "SQLite", "Parquet", "FastAPI", "Docker Compose", "Python", "CUDA"
+        ],
+        "knowsLanguage": ["tr", "en"],
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Sakarya, Türkiye"
+        },
+        "workLocation": [
+          { "@type": "Place", "name": "İstanbul" },
+          { "@type": "Place", "name": "Sakarya" },
+          { "@type": "Place", "name": "İzmir" }
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://canozyasar.dev/#website",
+        "url": "https://canozyasar.dev/",
+        "name": "Muhammed Can Özyaşar — AI/ML Portfolio",
+        "description": "Muhammed Can Özyaşar'ın LLM, 3B bilgisayarlı görü, veri mühendisliği ve yapay zekâ projeleri, deneyimleri ve yazıları.",
+        "inLanguage": ["tr-TR", "en-US"],
+        "author": { "@id": "https://canozyasar.dev/#person" },
+        "publisher": { "@id": "https://canozyasar.dev/#person" }
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://canozyasar.dev/#profilepage",
+        "url": "https://canozyasar.dev/",
+        "name": "Muhammed Can Özyaşar — AI / ML & Deep Learning Portfolio",
+        "dateModified": "2026-12-13",
+        "mainEntity": { "@id": "https://canozyasar.dev/#person" }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://canozyasar.dev/#projects",
+        "name": "Selected AI, ML & Data Engineering Projects",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "ErişSTEM — Accessible AI History Coach & Learning Platform",
+              "codeRepository": "https://github.com/can-ozyasar/ErisSTEM-accessible-learning",
+              "applicationCategory": "EducationalApplication",
+              "description": "Zero-leakage 720-dialogue Socratic AI tutor: Qwen3-14B fine-tuned with BF16 DoRA+rsLoRA, distilled to Qwen3-4B (97.92% adherence, -71% VRAM), served on vLLM FP8 with Qwen3-Embedding-4B RAG (Recall@3 0.7284), Piper TTS and Turkish Braille.",
+              "author": { "@id": "https://canozyasar.dev/#person" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "Burun3D — 3D Head Reconstruction & Rhinoplasty Simulation",
+              "codeRepository": "https://github.com/can-ozyasar/Marmara_Hackathon_3dfacemodel",
+              "programmingLanguage": ["Python", "TypeScript"],
+              "description": "3rd Place at Marmara 24h AI Hackathon. Persistent Tesla T4 GPU worker (VGGT-1B, Pixel3DMM, FLAME 2023, pycolmap) generating 2048x2048 multi-view textured 3D heads in 40-58s (-96.8% UV seam error) with 60 FPS Three.js sculpting and 62/62 tests.",
+              "author": { "@id": "https://canozyasar.dev/#person" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "CreativeWork",
+              "name": "Morexim — European B2B Buyer-Data & Enrichment Pipeline",
+              "url": "https://github.com/can-ozyasar/entity-enrichment-engine",
+              "description": "DuckDB/Python classification and multi-source enrichment pipeline over 1.64M European companies (from 14.7M registry rows); lifted target contact coverage 2.7% to 32.3% (~12x, 427,150 channels) with 98.1% live-page consistency and 513+ tests.",
+              "author": { "@id": "https://canozyasar.dev/#person" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "TÜBİTAK 2209-A — Federated Learning Skin Lesion Classification",
+              "codeRepository": "https://github.com/can-ozyasar/federe_proje",
+              "programmingLanguage": "Python",
+              "description": "Privacy-preserving federated learning with PyTorch, ResNet-18 and FedAvg on HAM10000 reaching 84% accuracy and 0.85 F1 on two-class benchmarks.",
+              "author": { "@id": "https://canozyasar.dev/#person" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "item": {
+              "@type": "CreativeWork",
+              "name": "Genetic Variant Classification Pipeline — TEKNOFEST Healthcare AI Finalist",
+              "description": "394-feature ML pipeline across 4 gene panels (CatBoost, XGBoost, LightGBM, RF + Optuna); nested-CV F1 improved 0.56 to 0.68; 92 points finalist among 33 teams.",
+              "author": { "@id": "https://canozyasar.dev/#person" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "item": {
+              "@type": "WebApplication",
+              "name": "TeklifAkış — OCR + LLM Proposal Management System",
+              "url": "https://teklifakis.vercel.app/",
+              "description": "OCR + LLM structured extraction MVP for SME quotation workflows; reached TÜBİTAK 1812 final assessment.",
+              "author": { "@id": "https://canozyasar.dev/#person" }
+            }
+          }
+        ]
+      }
     ]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": "https://canozyasar.dev/#website",
-    "url": "https://canozyasar.dev/",
-    "name": "Muhammed Can Özyaşar — Saha Defteri",
-    "description": "Muhammed Can Özyaşar'ın yapay zekâ çalışmaları, projeleri, deneyimleri ve yazıları için kişisel portföyü.",
-    "inLanguage": "tr-TR",
-    "author": { "@id": "https://canozyasar.dev/#person" },
-    "publisher": { "@id": "https://canozyasar.dev/#person" }
   }
   </script>
 </head>
@@ -106,9 +214,12 @@
   <div class="grain" aria-hidden="true"></div>
 
   <header class="nav">
-    <a href="#hero" class="nav__brand" aria-label="Ana sayfa">
-      <span class="nav__mark" aria-hidden="true"></span>
-      <span>Özyaşar, M. C.</span>
+    <a href="#hero" class="nav__brand" aria-label="canoz — Ana sayfa">
+      <svg class="nav__logo-svg" viewBox="0 0 740 544" aria-hidden="true">
+        <path fill="currentColor" d="M 402 0 L 272 0 C 121.8 0, 0 121.8, 0 272 C 0 422.2, 121.8 544, 272 544 C 350 544, 412 508, 464 430 L 730 0 L 460 0 L 385 122 L 515 122 L 354 384 C 334 412, 305 422, 272 422 C 189.2 422, 122 354.8, 122 272 C 122 189.2, 189.2 122, 272 122 L 327 122 Z"/>
+        <path fill="currentColor" d="M 523 422 L 738 422 L 663 544 L 423 544 Z"/>
+      </svg>
+      <span class="nav__wordmark">canoz</span>
     </a>
     <nav class="nav__links" aria-label="Ana menü">
       <a href="#hakkimda" data-en="About">Hakkımda</a>
@@ -162,12 +273,39 @@
 
       <div class="hero__meta">
         <p class="hero__tagline"
-          data-en="Learning AI by building, testing and working with people.">Yapay zekâyı üreterek, deneyerek ve birlikte çalışarak öğreniyorum.</p>
+          data-en="AI / ML &amp; Deep Learning — building LLM post-training, 3D computer vision and large-scale data systems.">AI / ML &amp; Deep Learning — LLM post-training, 3B bilgisayarlı görü ve büyük ölçekli veri sistemleri geliştiriyorum.</p>
         <nav class="hero__profiles" aria-label="Sosyal profiller">
           <a class="hero__profile hero__profile--linkedin" href="https://linkedin.com/in/muhammed-can-ozyasar" target="_blank" rel="noopener noreferrer"><span class="hero__profile-mark" aria-hidden="true">in</span><span>LinkedIn</span><span class="hero__profile-arrow" aria-hidden="true">↗</span></a>
           <a class="hero__profile hero__profile--github" href="https://github.com/can-ozyasar" target="_blank" rel="noopener noreferrer"><span class="hero__profile-mark" aria-hidden="true">&lt;/&gt;</span><span>GitHub</span><span class="hero__profile-arrow" aria-hidden="true">↗</span></a>
           <a class="hero__profile hero__profile--medium" href="https://medium.com/@canozyasar35" target="_blank" rel="noopener noreferrer"><span class="hero__profile-mark" aria-hidden="true">M</span><span>Medium</span><span class="hero__profile-arrow" aria-hidden="true">↗</span></a>
         </nav>
+      </div>
+
+      <div class="hero-logos" aria-label="Deneyim ve kurumlar">
+        <span class="hero-logos__label" data-en="Experience &amp; Institutions">Deneyim &amp; Kurumlar</span>
+        <div class="hero-logos__track">
+          <a class="hero-logo-pill hero-logo-pill--key" href="#deneyim" aria-label="TUSAŞ LIFT UP">
+            <img class="hero-logo-img--tusas" src="/images/logos/tusas.svg" alt="TUSAŞ" />
+            <span>LIFT UP</span>
+          </a>
+          <a class="hero-logo-pill" href="#deneyim" aria-label="Turkcell Global Bilgi">
+            <img class="hero-logo-img--turkcell" src="/images/logos/turkcell.png" alt="Turkcell Global Bilgi" />
+          </a>
+          <a class="hero-logo-pill" href="#deneyim" aria-label="TEKNOFEST">
+            <img class="hero-logo-img--teknofest" src="/images/logos/teknofest.png" alt="TEKNOFEST" />
+            <span data-en="Finalist">Finalist</span>
+          </a>
+          <a class="hero-logo-pill" href="#deneyim" aria-label="TÜBİTAK 2247-C STAR">
+            <img class="hero-logo-img--tubitak" src="/images/logos/tubitak.png" alt="TÜBİTAK" />
+            <span>2247-C STAR</span>
+          </a>
+          <a class="hero-logo-pill" href="#deneyim" aria-label="ProSicht">
+            <img class="hero-logo-img--prosicht" src="/images/logos/prosicht-official.webp" alt="ProSicht" />
+          </a>
+          <a class="hero-logo-pill hero-logo-pill--key" href="#deneyim" aria-label="Morexim">
+            <span class="hero-logo-wordmark">morexim<em>.</em></span>
+          </a>
+        </div>
       </div>
 
       <div class="hero__bottom">
@@ -186,6 +324,40 @@
         <p class="manifesto__lede reveal-text ink-swipe"
           data-en="To really understand something, &lt;em&gt;I need to try it myself.&lt;/em&gt;">
           Bir şeyi gerçekten anlamak için <em>kendim denemem gerekiyor.</em></p>
+        <div class="summary-strip reveal-text" aria-label="Öne çıkan deneyimler ve dereceler">
+          <div class="summary-tile summary-tile--tusas">
+            <div class="summary-tile__head">
+              <img class="summary-tile__logo summary-tile__logo--tusas" src="/images/logos/tusas.svg" alt="TUSAŞ" loading="lazy" />
+              <span class="summary-tile__kicker" data-en="Defense · Ongoing">Savunma · Devam</span>
+            </div>
+            <strong>TUSAŞ LIFT UP</strong>
+            <span class="summary-tile__sub" data-en="Data Engineering Team · Autoclave curing telemetry &amp; secure local AI">Veri Mühendisliği Ekip Üyesi · Otoklav kürleme verisi denetimi ve yüksek güvenlikli yerel YZ</span>
+          </div>
+          <div class="summary-tile">
+            <div class="summary-tile__head">
+              <span class="summary-tile__wordmark">morexim<em>.</em></span>
+              <span class="summary-tile__kicker" data-en="Data &amp; AI · 3 mo">Veri &amp; YZ · 3 Ay</span>
+            </div>
+            <strong data-en="1.64M EU Companies">1,64M Avrupa Şirketi</strong>
+            <span class="summary-tile__sub" data-en="Multi-source B2B enrichment pipeline · ~12× target coverage · 513+ tests">Çok kaynaklı B2B veri pipeline'ı · ~12× hedef kapsam artışı · 513+ otomatik test</span>
+          </div>
+          <div class="summary-tile">
+            <div class="summary-tile__head">
+              <img class="summary-tile__logo summary-tile__logo--teknofest" src="/images/logos/teknofest.png" alt="TEKNOFEST" loading="lazy" />
+              <span class="summary-tile__kicker" data-en="Healthcare AI · 2026">Sağlıkta YZ · 2026</span>
+            </div>
+            <strong data-en="Finalist · 92 Points">Finalist · 92 Puan</strong>
+            <span class="summary-tile__sub" data-en="SAÜ Synapse Captain · Top 33 teams in Diyarbakır finals (394-feature genetic variant ML)">SAÜ Synapse Kaptanı · 394 feature'lı genetik varyant ML modeliyle 33 finalist takım arasında</span>
+          </div>
+          <div class="summary-tile">
+            <div class="summary-tile__head">
+              <span class="summary-tile__award-mark" aria-hidden="true">★</span>
+              <span class="summary-tile__kicker" data-en="Hackathons &amp; Incubation">Hackathon &amp; Girişim</span>
+            </div>
+            <strong data-en="3 Podiums · GFAST Top 10">3 Derece · GFAST Son 10</strong>
+            <span class="summary-tile__sub" data-en="2nd Industrial LLaMA · 2nd DataLeague · 3rd Burun3D (24h AI) · GFAST Top 10">Endüstriyel LLaMA 2.'lik · DataLeague 2.'lik · Burun3D 3.'lük · GFAST Son 10</span>
+          </div>
+        </div>
         <div class="manifesto__grid manifesto__grid--with-img">
           <div class="manifesto__img-col reveal-text">
             <figure class="about-snap">
@@ -196,24 +368,29 @@
           <div class="manifesto__col reveal-text">
             <h3 data-en="Who I am">Ben Kimim</h3>
             <p
-              data-en="I am a fourth-year Computer Engineering student at Sakarya University. I am growing in AI through a TÜBİTAK-supported federated learning project, research internships and projects built with teams.">
-              Sakarya Üniversitesi Bilgisayar Mühendisliği 4. sınıf öğrencisiyim. Yapay zekâ alanında kendimi;
-              TÜBİTAK destekli federe öğrenme projem, araştırma stajlarım ve ekipçe geliştirdiğimiz işler üzerinden yetiştiriyorum.</p>
+              data-en="I am a senior Computer Engineering student at Sakarya University working on LLM fine-tuning and distillation, 3D computer vision, large-scale data pipelines, and tabular/time-series machine learning.">
+              Sakarya Üniversitesi Bilgisayar Mühendisliği son sınıf öğrencisiyim. LLM ince ayarı ve bilgi damıtma,
+              3B bilgisayarlı görü, büyük ölçekli veri pipeline'ları ve tablosal/zaman serisi makine öğrenmesi
+              üzerine çalışıyorum.</p>
             <p
-              data-en="I work on computer vision, time-series data and generative AI. I care about understanding the problem before choosing a model, then testing the result honestly.">
-              Bilgisayarlı görü, zaman serileri ve üretken yapay zekâ üzerinde çalışıyorum. Bir model seçmeden önce
-              problemi anlamaya, sonuç çıktıktan sonra da onu dürüstçe sınamaya önem veriyorum.</p>
+              data-en="My recent builds include an accessible Socratic AI history tutor (ErişSTEM), a smartphone-to-3D-head rhinoplasty simulator (Burun3D), a 1.64M-company European B2B data pipeline (Morexim), and a TÜBİTAK-backed federated learning study.">
+              Görme engelli öğrenciler için geliştirdiğim Sokratik tarih koçu (ErişSTEM), telefon fotoğraflarından
+              3B kafa ve rinoplasti simülasyonu (Burun3D), 1,64 milyon Avrupa şirketini işleyen B2B veri hattı
+              (Morexim) ve TÜBİTAK destekli federe öğrenme çalışmam bu alandaki somut işlerim.</p>
           </div>
           <div class="manifesto__col reveal-text">
             <h3 data-en="How I work">Nasıl Çalışırım</h3>
             <p
-              data-en="I take notes while reading research and test promising ideas in small experiments. Working with the Morexim team has also taught me how different building one project together is from building it alone.">
-              Okuduğum araştırmalardan not çıkarıyor, ilgimi çeken fikirleri küçük deneylerle yokluyorum. Morexim'de
-              bir projeyi ekipçe geliştirmenin, tek başına üretmekten ne kadar farklı olduğunu da öğreniyorum.</p>
+              data-en="When digging into a new topic, I read papers, take structured notes, and test promising ideas directly in code. Alongside leading the SAÜ Synapse team, I have worked in high-security defense data engineering at TUSAŞ LIFT UP, fast-paced startup delivery at Morexim and ProSicht, and corporate/research environments at Turkcell Global Bilgi and TÜBİTAK STAR.">
+              Yeni bir konuya girerken makaleleri okuyup not çıkarıyor, ilgimi çeken fikirleri küçük deneylerle
+              doğrudan kodda deniyorum. SAÜ Synapse ekibinin liderliğini yürütürken; TUSAŞ LIFT UP'ta yüksek
+              güvenlik gerektiren işlerde, Morexim ve ProSicht'te startup temposunda, Turkcell Global Bilgi ve
+              TÜBİTAK STAR'da ise kurumsal ve akademik Ar-Ge düzeninde çalışma deneyimi edindim.</p>
             <p
-              data-en="I travel to different provinces to camp. Sometimes I pitch a tent, sometimes I stay in a tiny house; I enjoy being in nature with friends and on my own.">
-              Kamp için farklı illere gidiyorum; bazen çadır kuruyor, bazen Tiny House'da kalıyorum. Arkadaşlarımla da
-              tek başıma da doğada vakit geçirmekten çok keyif alıyorum.</p>
+              data-en="Working across these different team cultures taught me how to take technical ownership and ship together. Away from the keyboard, I travel to different provinces to camp — sometimes in a tent, sometimes in a tiny house — enjoying nature with friends or on my own.">
+              Farklı ölçeklerdeki bu ekipler bana sorumluluk almayı ve birlikte üretmeyi öğretti. Bilgisayar başından
+              kalktığımda ise kamp için farklı illere gidiyorum; bazen çadırda, bazen Tiny House'da arkadaşlarımla ya
+              da tek başıma doğada vakit geçirmek bana iyi geliyor.</p>
           </div>
         </div>
       </section>
@@ -222,7 +399,7 @@
         <div class="community__head reveal-text">
           <p class="section-tag"><span data-en="Community &amp; volunteering">Topluluk &amp; gönüllülük</span></p>
           <h2 data-en="I feel good being part of this work.">İşi sahiplenmek bana iyi geliyor.</h2>
-          <p data-en="Not everything in my life is technical. I volunteer with the club and DERSDEM because I enjoy working alongside people.">Hayatımın tamamı teknik işlerden ibaret değil. Kulüpte ve DERSDEM'de insanlarla yan yana emek vermeyi seviyorum.</p>
+          <p data-en="Alongside coding and research, I enjoy taking hands-on responsibility in student communities and at DERSDEM.">Kod yazmanın ve araştırmanın yanında, öğrenci topluluklarında ve DERSDEM'de doğrudan sorumluluk alıp işin mutfağında olmayı seviyorum.</p>
         </div>
         <div class="community__grid">
           <article class="community__card community__card--club reveal-text">
@@ -230,8 +407,8 @@
             <div class="community__copy">
               <span class="community__eyebrow" data-en="VOLUNTEER · CLUB WORK">GÖNÜLLÜ · KULÜP ÇALIŞMALARI</span>
               <h3 data-en="Advanced Systems and Project Development Club">İleri Sistemler ve Proje Geliştirme Kulübü</h3>
-              <p class="community__role" data-en="Vice chair of project organization">Proje organizasyon başkan yardımcısı</p>
-              <p data-en="I am part of the core team that plans and runs events at Sakarya University.">Sakarya Üniversitesi'nde etkinlikleri planlayan ve düzenleyen ana ekibin içindeyim.</p>
+              <p class="community__role" data-en="Sponsorship chair">Sponsorluk başkanı</p>
+              <p data-en="Since September 2026 I lead the sponsorship team and company conversations; so far this has produced 2 events and 2 sponsorship agreements.">Eylül 2026'dan beri sponsorluk ekibini ve firma görüşmelerini yönetiyorum; şimdiye kadar 2 etkinlik ve 2 sponsorluk anlaşması gerçekleşti.</p>
             </div>
           </article>
           <article class="community__card community__card--dersdem reveal-text">
@@ -239,8 +416,8 @@
             <div class="community__copy">
               <span class="community__eyebrow" data-en="VOLUNTEER · STUDENT SUPPORT">GÖNÜLLÜ · ÖĞRENCİ DESTEĞİ</span>
               <h3>DERSDEM</h3>
-              <p class="community__role" data-en="Student matching and registration volunteer">Eşleştirme ve kayıt doğrulama gönüllüsü</p>
-              <p data-en="I help students join the program by checking registrations and matching details.">Öğrencilerin programa doğru dâhil olması için kayıtları ve eşleştirmeleri kontrol ediyorum.</p>
+              <p class="community__role" data-en="Application support volunteer">Başvuru destek gönüllüsü</p>
+              <p data-en="Since September 2026 I have verified documents, guided candidates and followed the approval process across 70+ applications.">Eylül 2026'dan beri 70+ başvuruda belge doğrulama, aday yönlendirme ve onay sürecini yürütüyorum.</p>
             </div>
           </article>
         </div>
@@ -298,61 +475,77 @@
             </svg>
             <div class="exp-carousel-track" id="exp-track">
             <!-- CARDS -->
-            <div class="exp-card" data-index="0">
-              <div class="exp-card__logo exp-card__logo--wordmark" aria-label="Morexim">morexim<span class="exp-card__logo-dot">.</span></div>
-              <h4 class="exp-card__title">Morexim · Gönüllü YZ Stajı</h4>
-              <p class="exp-card__body" data-en="Current volunteer internship. I contribute to the AI side of a foreign-trade platform. Building it with a team is teaching me how shared decisions, feedback and handoffs change a project.">Dış ticaret platformunun yapay zekâ tarafında gönüllü staj yapıyorum. Ekipçe karar almak, geri bildirimle ilerlemek ve işi devretmek; tek başıma geliştirmekten farklı bir okul.</p>
+            <div class="exp-card exp-card--key" data-index="0">
+              <span class="exp-badge" data-en="Ongoing · Defense industry">Devam ediyor · Savunma sanayi</span>
+              <div class="exp-card__logo exp-card__logo--key"><img src="/images/logos/tusas.svg" alt="TUSAŞ — Türk Havacılık ve Uzay Sanayii" loading="lazy" /></div>
+              <h4 class="exp-card__title">TUSAŞ LIFT UP · Veri Mühendisliği</h4>
+              <p class="exp-card__body" data-en="Data engineering team member (October 2026–). I am building an Excel VBA tool that checks defense-industry autoclave curing data against temperature, rate and duration limits, and working on memory-efficient pipelines and local AI modules for secure environments.">Veri mühendisliği ekip üyesi (Ekim 2026–). Otoklav kürleme verilerini sıcaklık, hız ve süre limitlerine göre denetleyen bir Excel VBA aracı geliştiriyor; büyük veri akışlarında bellek optimizasyonu ve güvenli ortamlar için yerel yapay zekâ modülleri üzerinde çalışıyorum.</p>
+              <div class="stat-chips"><span class="stat-chip"><strong data-en="Defense industry">Savunma sanayi</strong></span><span class="stat-chip"><strong>Excel VBA</strong></span><span class="stat-chip"><strong>Yerel YZ</strong></span></div>
+              
               <div class="exp-card__line"></div>
             </div>
             <div class="exp-card" data-index="1">
-              <div class="exp-card__logo"><img src="/images/logos/prosicht-official.webp" alt="ProSicht" loading="lazy" /></div>
-              <h4 class="exp-card__title">ProSicht · Ar-Ge Stajı</h4>
-              <p class="exp-card__body" data-en="R&amp;D intern (July–August 2026). I worked on reconstructing 3D scenes from mobile video with Gaussian Splatting and explored their use in fire-detection and simulation workflows.">Ar-Ge stajyeri (Temmuz–Ağustos 2026). Mobil videodan Gaussian Splatting ile 3B sahne oluşturma ve bu sahnelerin yangın tespiti/simülasyon akışında kullanımı üzerine çalıştım.</p>
+              <div class="exp-card__logo"><img src="/images/logos/turkcell.png" alt="Turkcell" onerror="this.style.display='none'"></div>
+              <h4 class="exp-card__title">Turkcell Global Bilgi</h4>
+              <p class="exp-card__body" data-en="IT intern (June–July 2025). Handled image, IP and VLAN setup for 200+ computers and 500+ access operations on Active Directory and VMware Horizon, and prepared an executive Power BI dashboard.">BT stajyeri (Haziran–Temmuz 2025). 200+ bilgisayarın imaj/IP/VLAN yapılandırmasını, Active Directory ve VMware Horizon üzerinde 500+ erişim işlemini yürüttüm ve yönetici Power BI panosu hazırladım.</p>
+              <div class="stat-chips"><span class="stat-chip"><strong>200+</strong><span data-en="computers">bilgisayar</span></span><span class="stat-chip"><strong>500+</strong><span data-en="access ops">erişim işlemi</span></span></div>
               <div class="exp-card__line"></div>
             </div>
             <div class="exp-card" data-index="2">
-              <div class="exp-card__logo"><img src="/images/logos/turkcell.png" alt="Turkcell" onerror="this.style.display='none'"></div>
-              <h4 class="exp-card__title">Turkcell Global Bilgi</h4>
-              <p class="exp-card__body" data-en="IT intern (June–July 2025). Supported service-desk work for 500+ users through Active Directory and VMware Horizon; took part in Power BI reporting and RPA process work.">BT stajyeri (Haziran–Temmuz 2025). Active Directory ve VMware Horizon üzerinden 500+ kullanıcıya yönelik servis masası işlerine, Power BI raporlamasına ve RPA süreçlerine destek verdim.</p>
-              <div class="exp-card__line"></div>
-            </div>
-            <div class="exp-card" data-index="3">
               <div class="exp-card__logo"><img src="/images/logos/tubitak.png" alt="TÜBİTAK" onerror="this.style.display='none'"></div>
               <h4 class="exp-card__title">TÜBİTAK STAR</h4>
               <p class="exp-card__body" data-en="Student researcher (February–August 2026). I tested Random Forest and LSTM models for Li-ion battery SoH/SoC estimation using sliding windows and Bayesian optimization.">Öğrenci araştırmacı (Şubat–Ağustos 2026). Lityum-iyon batarya SoH/SoC tahmini için Random Forest ve LSTM modellerini kayan pencereler ve Bayesian optimizasyonla sınadım.</p>
+              <div class="stat-chips"><span class="stat-chip"><strong>RF · LSTM</strong><span data-en="SoH/SoC">SoH/SoC</span></span></div>
               <div class="exp-card__line"></div>
             </div>
-            <div class="exp-card" data-index="4">
-              <div class="exp-card__logo"><img src="/images/logos/tubitak.png" alt="TÜBİTAK" onerror="this.style.display='none'"></div>
-              <h4 class="exp-card__title">TÜBİTAK 2209-A</h4>
-              <p class="exp-card__body" data-en="Project lead (2025–). Exploring federated learning for skin-lesion classification on HAM10000 with ResNet-18 and FedAvg. Current two-class experiments have reached 84% accuracy.">Proje yürütücüsü (2025–). HAM10000 verisiyle cilt lezyonu sınıflandırmasında ResNet-18 ve FedAvg kullanıyorum. İki sınıflı güncel deneylerde %84 doğruluğa ulaştım.</p>
+            <div class="exp-card" data-index="3">
+              <div class="exp-card__logo logo-container-xl"><img src="/images/logos/teknofest.png" alt="Teknofest" class="logo-xl" onerror="this.style.display='none'"></div>
+              <h4 class="exp-card__title">SAÜ SYNAPSE · Teknofest</h4>
+              <p class="exp-card__body" data-en="Team captain and ML architect (2026). With SAÜ SYNAPSE we reached the TEKNOFEST Healthcare AI final in Diyarbakır with 92 points among 33 finalist teams, using a 394-feature genetic-variant pipeline (nested-CV F1 0.56 → 0.68). We did not place; I came away with a stronger sense of how to build under pressure as a team.">Takım kaptanı ve ML mimarı (2026). SAÜ SYNAPSE ile 394 feature'lı bir genetik varyant pipeline'ıyla (Nested CV F1 0,56 → 0,68) TEKNOFEST Sağlıkta Yapay Zekâ finaline ulaştık; 33 finalist takım arasında 92 puan aldık. Derece alamadık; baskı altında ekipçe üretmeyi öğrendik.</p>
+              <div class="stat-chips"><span class="stat-chip"><strong>92</strong><span data-en="points">puan</span></span><span class="stat-chip"><strong>Finalist</strong><span data-en="33 teams">33 takım</span></span></div>
+              <div class="exp-card__line"></div>
+            </div>
+            <div class="exp-card exp-card--key" data-index="4">
+              <span class="exp-badge" data-en="Data &amp; AI · 3 months">Veri &amp; YZ · 3 ay</span>
+              <div class="exp-card__logo exp-card__logo--wordmark" aria-label="Morexim">morexim<span class="exp-card__logo-dot">.</span></div>
+              <h4 class="exp-card__title">Morexim · Veri ve YZ Stajı</h4>
+              <p class="exp-card__body" data-en="Data and AI intern (October–December 2026). I built a multi-source enrichment pipeline over 1.64M European companies that lifted target-sector contact coverage from 2.7% to 32.3% (~12×), validated with proof rules, MX/E.164 checks and 513+ tests.">Veri ve yapay zekâ stajyeri (Ekim–Aralık 2026). 1,64M Avrupa şirketi üzerinde çok kaynaklı bir zenginleştirme pipeline'ı kurdum; hedef sektörde iletişim kapsamını %2,7'den %32,3'e (~12×) çıkardım ve sonucu kanıt kuralları, MX/E.164 doğrulaması ile 513+ test üzerinden doğruladım.</p>
+              <div class="stat-chips"><span class="stat-chip"><strong>~12×</strong><span data-en="target coverage">hedef kapsam</span></span><span class="stat-chip"><strong>427K</strong><span data-en="channels">kanal</span></span><span class="stat-chip"><strong>513+</strong><span data-en="tests">test</span></span></div>
               <div class="exp-card__line"></div>
             </div>
             <div class="exp-card" data-index="5">
+              <div class="exp-card__logo"><img src="/images/logos/prosicht-official.webp" alt="ProSicht" loading="lazy" /></div>
+              <h4 class="exp-card__title">ProSicht · Ar-Ge Stajı</h4>
+              <p class="exp-card__body" data-en="R&amp;D intern (July–August 2026). I worked on reconstructing 3D scenes from mobile video with Gaussian Splatting and explored their use in fire-detection and simulation workflows.">Ar-Ge stajyeri (Temmuz–Ağustos 2026). Mobil videodan Gaussian Splatting ile 3B sahne oluşturma ve bu sahnelerin yangın tespiti/simülasyon akışında kullanımı üzerine çalıştım.</p>
+              <div class="stat-chips"><span class="stat-chip"><strong>3B</strong><span data-en="Gaussian Splatting">Gaussian Splatting</span></span></div>
+              <div class="exp-card__line"></div>
+            </div>
+            <div class="exp-card" data-index="6">
+              <div class="exp-card__logo"><img src="/images/logos/tubitak.png" alt="TÜBİTAK" onerror="this.style.display='none'"></div>
+              <h4 class="exp-card__title">TÜBİTAK 2209-A</h4>
+              <p class="exp-card__body" data-en="Project lead (2025–). Exploring federated learning for skin-lesion classification on HAM10000 with ResNet-18 and FedAvg. Current two-class experiments have reached 84% accuracy and 0.85 F1.">Proje yürütücüsü (2025–). HAM10000 verisiyle cilt lezyonu sınıflandırmasında ResNet-18 ve FedAvg kullanıyorum. İki sınıflı güncel deneylerde %84 doğruluk ve 0,85 F1 elde ettim.</p>
+              <div class="stat-chips"><span class="stat-chip"><strong>%84</strong><span data-en="accuracy">doğruluk</span></span><span class="stat-chip"><strong>0,85</strong><span data-en="F1">F1</span></span></div>
+              <div class="exp-card__line"></div>
+            </div>
+            <div class="exp-card" data-index="7">
               <div class="exp-card__logo"><img src="/images/logos/tubitak.png" alt="TÜBİTAK" onerror="this.style.display='none'"></div>
               <h4 class="exp-card__title">TÜBİTAK 1812 · TeklifAkış</h4>
               <p class="exp-card__body" data-en="TeklifAkış combines OCR and LLMs for SME proposal workflows. Our TÜBİTAK 1812 application reached the final assessment stage; it did not receive an award.">TeklifAkış, KOBİ teklif süreçlerinde OCR ve LLM'i bir araya getiriyor. TÜBİTAK 1812 başvurumuz son değerlendirme aşamasına ulaştı; destek kazanmadı.</p>
               <div class="exp-card__line"></div>
             </div>
-            <div class="exp-card" data-index="6">
+            <div class="exp-card" data-index="8">
               <div class="exp-card__logo" style="font-weight:800;font-size:22px;color:var(--accent);letter-spacing:0.05em;">GFAST</div>
               <h4 class="exp-card__title">GFAST · EnerjiZeka</h4>
               <p class="exp-card__body" data-en="Entrepreneurship finalist. EnerjiZeka concept at GFAST program (SAÜ Teknokent, SATSO, FikirSepeti). Pitch prep, market framing, product positioning, early-stage validation.">Girişimcilik finalisti. EnerjiZeka konsepti, GFAST programı (SAÜ Teknokent, SATSO, FikirSepeti). Pitch, pazar çerçevesi, ürün konumlandırma ve erken aşama doğrulama.</p>
               <div class="exp-card__line"></div>
             </div>
-            <div class="exp-card" data-index="7">
-              <div class="exp-card__logo logo-container-xl"><img src="/images/logos/teknofest.png" alt="Teknofest" class="logo-xl" onerror="this.style.display='none'"></div>
-              <h4 class="exp-card__title">SAÜ SYNAPSE · Teknofest</h4>
-              <p class="exp-card__body" data-en="Team captain and ML architect (2026). With SAÜ SYNAPSE we reached the TEKNOFEST Healthcare AI final in Diyarbakır. We did not place; I came away with a stronger sense of how to build under pressure as a team.">Takım kaptanı ve ML mimarı (2026). SAÜ SYNAPSE ile TEKNOFEST Sağlıkta Yapay Zekâ finali için Diyarbakır'a gittik. Derece alamadık; baskı altında ekipçe üretmeyi öğrendik.</p>
-              <div class="exp-card__line"></div>
-            </div>
-            <div class="exp-card exp-card--berlitz" data-index="8">
+            <div class="exp-card exp-card--berlitz" data-index="9">
               <div class="exp-card__logo" style="font-weight:800;font-size:20px;color:var(--green);letter-spacing:0.12em;">BERLITZ</div>
               <h4 class="exp-card__title">Hayırlı Sabancı &amp; Berlitz</h4>
               <p class="exp-card__body" data-en="English Ecosystem (12 Months). Selected among 5000+ candidates. Berlitz — a globally established institution. Bridging AI engineering with international communication.">İngilizce Ekosistemi (12 Ay). 5000 aday arasından seçildi. Berlitz — köklü global kurum. Teknik YZ mühendisliğini uluslararası iletişim vizyonuyla birleştiriyor.</p>
               <div class="exp-card__line"></div>
             </div>
-            <div class="exp-card" data-index="9">
+            <div class="exp-card" data-index="10">
               <div class="exp-card__logo"><img src="/images/logos/sauLogo.png" alt="SAÜ" class="logo-highlight" onerror="this.style.display='none'"></div>
               <h4 class="exp-card__title">Sakarya Üniversitesi</h4>
               <p class="exp-card__body" data-en="Fourth-year Computer Engineering student (2023–2027). GPA 3.25/4.00; one High Honor and four Honor certificates. Also studied in YÖK AI Academy and Milli Teknoloji Akademisi.">Bilgisayar Mühendisliği 4. sınıf (2023–2027). GNO 3,25/4,00; bir Yüksek Onur ve dört Onur belgesi. YÖK Yapay Zekâ Akademisi ile Millî Teknoloji Akademisi'nde de eğitim aldım.</p>
@@ -391,7 +584,7 @@
                 <span data-en="Diyarbakır, 2026. We reached the Healthcare AI final but did not place; leading the team taught me as much as the model work did.">Diyarbakır, 2026. Sağlıkta Yapay Zekâ finaline ulaştık; derece alamadık. Takımı yönetmek en az model üzerinde çalışmak kadar öğreticiydi.</span>
               </figcaption>
             </figure>
-            <figure class="exp-fieldnote" data-fieldnote="1" data-peek-label="TURKCELL" hidden>
+            <figure class="exp-fieldnote" data-fieldnote="1" data-peek-label="TURKCELL">
               <div class="exp-fieldnote__image">
                 <img src="/images/pic/pic9.jpeg" alt="Muhammed Can Özyaşar, Turkcell Global Bilgi çalışma alanında" width="1312" height="984" loading="lazy" draggable="false" />
               </div>
@@ -400,7 +593,7 @@
                 <span data-en="A summer in IT operations: automation, dashboards and support processes at production scale.">BT operasyonlarında bir yaz: otomasyon, veri panoları ve üretim ölçeğinde destek süreçleri.</span>
               </figcaption>
             </figure>
-            <figure class="exp-fieldnote" data-fieldnote="2" data-peek-label="GFAST" hidden>
+            <figure class="exp-fieldnote" data-fieldnote="2" data-peek-label="GFAST">
               <div class="exp-fieldnote__image">
                 <img src="/images/pic/pic4.jpeg" alt="Muhammed Can Özyaşar, GFAST girişimcilik sunumunda" width="1500" height="1000" loading="lazy" draggable="false" />
               </div>
@@ -438,7 +631,7 @@
             track.insertBefore(clone, track.firstChild);
           });
 
-          let current = N; // Start at middle set
+          let current = N + 1; // TUSAŞ, Turkcell, TÜBİTAK STAR yan yana görünsün
           let isAnimating = false;
           let isDragging = false;
           let dragStartX = 0;
@@ -586,43 +779,35 @@
         <ol class="practice__list">
           <li class="practice__row reveal-text">
             <span class="practice__num">3.1</span>
-            <span class="practice__title" data-en="AI / ML Engineering">YZ / ML Mühendisliği</span>
+            <span class="practice__title" data-en="ML &amp; Deep Learning">ML &amp; Derin Öğrenme</span>
             <p class="practice__body"
-              data-en="I build practical ML systems with PyTorch and scikit-learn: CNN/ResNet-18 classifiers, LSTM and Random Forest regressors, FedAvg-based federated learning pipelines, time-series feature extraction and Bayesian hyperparameter optimization.">
-              PyTorch ve scikit-learn ile pratik ML sistemleri geliştiriyorum: CNN/ResNet-18 sınıflandırıcılar, LSTM ve
-              Random Forest regresyon modelleri, FedAvg tabanlı federe öğrenme pipeline'ları, zaman serisi özellik
-              çıkarımı ve Bayesian hiperparametre optimizasyonu.</p>
-            <div class="practice__tags"><span>PyTorch</span><span>scikit-learn</span><span>ResNet · LSTM</span></div>
+              data-en="I build practical ML systems with PyTorch and scikit-learn: ResNet-18 and LSTM models, FedAvg-based federated learning, CatBoost/XGBoost/LightGBM tabular pipelines tuned with Optuna and nested cross-validation, and time-series feature extraction.">
+              PyTorch ve scikit-learn ile pratik ML sistemleri geliştiriyorum: ResNet-18 ve LSTM modelleri, FedAvg tabanlı federe öğrenme, Optuna ve nested CV ile ayarlanmış CatBoost/XGBoost/LightGBM tablosal pipeline'lar ve zaman serisi özellik çıkarımı.</p>
+            <div class="practice__tags"><span>PyTorch</span><span>CatBoost · XGBoost</span><span>Optuna · Nested CV</span></div>
           </li>
           <li class="practice__row reveal-text">
             <span class="practice__num">3.2</span>
-            <span class="practice__title" data-en="LLM &amp; RAG Systems">LLM &amp; RAG Sistemleri</span>
+            <span class="practice__title" data-en="LLM &amp; GenAI Systems">LLM &amp; GenAI Sistemleri</span>
             <p class="practice__body"
-              data-en="I design RAG pipelines that connect documents, embeddings and vector search to reliable answers. I have hands-on experience with Gemini API, OpenAI API, Qdrant, prompt engineering, semantic retrieval and structured LLM output workflows.">
-              Dokümanları, embedding'leri ve vektör aramayı güvenilir cevaplara bağlayan RAG pipeline'ları
-              tasarlıyorum. Gemini API, OpenAI API, Qdrant, prompt mühendisliği, anlamsal arama ve yapılandırılmış LLM
-              çıktı akışlarında uygulamalı deneyime sahibim.</p>
-            <div class="practice__tags"><span>Gemini API</span><span>Qdrant</span><span>RAG · Embedding</span></div>
+              data-en="I fine-tune and distill LLMs with PEFT (DoRA, rsLoRA, QLoRA), serve them with vLLM (FP8, prefix caching), and build RAG systems with dense embeddings, Qdrant and LLM-as-a-Judge evaluation.">
+              LLM'leri PEFT (DoRA, rsLoRA, QLoRA) ile ince ayarlıyor ve distill ediyor, vLLM (FP8, prefix caching) ile sunuyor; yoğun embedding, Qdrant ve LLM-as-a-Judge değerlendirmesiyle RAG sistemleri kuruyorum.</p>
+            <div class="practice__tags"><span>PEFT · DoRA · QLoRA</span><span>vLLM · RAG</span><span>Qdrant</span></div>
           </li>
           <li class="practice__row reveal-text">
             <span class="practice__num">3.3</span>
-            <span class="practice__title" data-en="Backend Engineering">Backend Mühendisliği</span>
+            <span class="practice__title" data-en="Computer Vision &amp; 3D">Bilgisayarlı Görü &amp; 3B</span>
             <p class="practice__body"
-              data-en="I develop REST APIs and ML-serving backends with ASP.NET Core (.NET 8), Spring Boot, Node.js and FastAPI. I focus on clean service boundaries, database-backed workflows, Entity Framework, API security and maintainable deployment habits.">
-              ASP.NET Core (.NET 8), Spring Boot, Node.js ve FastAPI ile REST API'ler ve ML servis eden backend'ler
-              geliştiriyorum. Temiz servis sınırları, veritabanı destekli iş akışları, Entity Framework, API güvenliği ve
-              sürdürülebilir dağıtım alışkanlıklarına odaklanıyorum.</p>
-            <div class="practice__tags"><span>.NET 8</span><span>Spring Boot</span><span>Node.js · FastAPI</span></div>
+              data-en="I work on 3D reconstruction from photos and video: Gaussian Splatting, VGGT-1B, Pixel3DMM, FLAME and pycolmap pipelines, plus real-time Three.js/WebGL front ends.">
+              Fotoğraf ve videodan 3B yeniden oluşturma üzerine çalışıyorum: Gaussian Splatting, VGGT-1B, Pixel3DMM, FLAME ve pycolmap pipeline'ları ile gerçek zamanlı Three.js/WebGL arayüzleri.</p>
+            <div class="practice__tags"><span>Gaussian Splatting</span><span>VGGT · FLAME</span><span>Three.js · OpenCV</span></div>
           </li>
           <li class="practice__row reveal-text">
             <span class="practice__num">3.4</span>
-            <span class="practice__title" data-en="Data &amp; Research">Veri &amp; Araştırma</span>
+            <span class="practice__title" data-en="Data Engineering &amp; Backend">Veri Mühendisliği &amp; Backend</span>
             <p class="practice__body"
-              data-en="I use Python as my primary language for data preprocessing, NumPy/Pandas analysis, Matplotlib visualization, sliding-window feature extraction and academic literature synthesis. I also work with TypeScript, Java, C# and SQL when the product layer needs them.">
-              Python'u veri ön işleme, NumPy/Pandas analizi, Matplotlib görselleştirme, kayan pencere özellik çıkarımı ve
-              akademik literatür sentezi için birincil dil olarak kullanıyorum. Ürün katmanı gerektirdiğinde TypeScript,
-              Java, C# ve SQL ile de çalışıyorum.</p>
-            <div class="practice__tags"><span>Python</span><span>NumPy · Pandas</span><span>SQL · TypeScript</span></div>
+              data-en="I build fault-tolerant data pipelines and APIs with Python, DuckDB, SQLite (WAL), Parquet, FastAPI and Docker Compose, and verify them with pytest and Vitest. I also work with SQL, TypeScript, C#, Java and Linux/CUDA when the product needs them.">
+              Python, DuckDB, SQLite (WAL), Parquet, FastAPI ve Docker Compose ile hataya dayanıklı veri pipeline'ları ve API'ler geliştiriyor, pytest ve Vitest ile doğruluyorum. Ürün gerektirdiğinde SQL, TypeScript, C#, Java ve Linux/CUDA ile de çalışıyorum.</p>
+            <div class="practice__tags"><span>Python · DuckDB</span><span>FastAPI · Docker</span><span>pytest · Vitest</span></div>
           </li>
         </ol>
       </section>
@@ -648,6 +833,108 @@
         </div>
         <div class="field__grid" data-project-view="featured">
           <article class="field__card field__card--lg" data-project-card="featured" data-project-disabled data-domain="ml">
+            <img src="/images/projects/eristem.svg" alt="ErişSTEM — erişilebilir yapay zekâ tarih koçu" loading="lazy" />
+            <div class="field__caption">
+              <div class="field__caption-top">
+                <span data-en="ErişSTEM — Accessible AI History Coach · LLM Post-Training">ErişSTEM — Erişilebilir YZ Tarih Koçu · LLM Post-Training</span>
+                <span>2026–</span>
+              </div>
+              <div class="field__metrics"><div class="field__metric"><strong>0,7284</strong><span data-en="Recall@3">Recall@3</span></div><div class="field__metric"><strong>%97,92</strong><span data-en="Socratic adherence">Sokratik uyum</span></div><div class="field__metric"><strong>1,20×</strong><span data-en="TTFT speed-up">TTFT hızlanma</span></div></div>
+              <div class="field__desc">
+                <ul class="field__bullets">
+                  <li data-en="Socratic history tutor for visually impaired and YKS/AYT students: 720 zero-leakage multi-turn dialogues; Qwen3-14B fine-tuned in BF16 DoRA+rsLoRA on A100 (130.5M trainable params, eval_loss 0.94 → 0.73).">Görme engelli ve YKS/AYT öğrencileri için Sokratik tarih koçu: sıfır sızıntılı 720 çok turlu diyalogla Qwen3-14B, A100 üzerinde BF16 DoRA+rsLoRA ile eğitildi (130,5M param, eval_loss 0,94 → 0,73).</li>
+                  <li data-en="Sequence-level distillation into Qwen3-4B (~45 MB LoRA) lifted Socratic adherence from 1.39% to 97.92% (−71% VRAM); SocraGate + Self-Repair lifted sealed compliance 84.26% → 90.74% (0/108 collapses) and vLLM FP8 cut multi-turn TTFT 1.20×.">Qwen3-4B'ye sequence-level distillation (~45 MB LoRA) ile Sokratik uyum %1,39'dan %97,92'ye çıktı (−%71 VRAM); SocraGate + Self-Repair kilitli uyumu %84,26 → %90,74 (0/108 çökme), vLLM FP8 çok turlu TTFT'yi 1,20× iyileştirdi.</li>
+                  <li data-en="Qwen3-Embedding-4B raised Recall@3 from 0.5309 to 0.7284 across 2,990 chunks; local Piper TTS (486 WAV, cache p95=11.7 ms), Turkish Braille, offline Vosk commands and 314 API + 15 web/E2E tests.">Qwen3-Embedding-4B ile 2.990 parçada Recall@3 0,5309'dan 0,7284'e yükseldi; yerel Piper TTS (486 WAV, cache p95=11,7 ms), Türkçe Braille, çevrimdışı Vosk ve 314 API + 15 Web/E2E testli 7 servisli platform.</li>
+                </ul>
+                <p class="field__tags"><span>PyTorch</span><span>PEFT (DoRA/QLoRA)</span><span>vLLM FP8</span><span>FastAPI</span><span>React/TS</span><span>Electron</span><span>Docker Compose</span></p>
+                <div class="field__actions"><a class="field__link" href="https://github.com/can-ozyasar/ErisSTEM-accessible-learning" target="_blank" rel="noopener noreferrer" data-en="GitHub Repo ↗">GitHub Deposu ↗</a></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="field__card field__card--sm" data-project-card="featured" data-project-disabled data-domain="ml">
+            <span class="field__badge" data-en="★ 3rd place · 24h Hackathon">★ 24s Hackathon 3.'sü</span>
+            <img src="/images/projects/burun3d.svg" alt="Burun3D — 3B kafa rekonstrüksiyonu ve rinoplasti simülasyonu" loading="lazy" />
+            <div class="field__caption">
+              <div class="field__caption-top">
+                <span data-en="Burun3D — 3D Head Reconstruction · 3rd Place, 24h AI Hackathon">Burun3D — 3B Kafa Rekonstrüksiyonu · 24s YZ Hackathonu 3.'lüğü</span>
+                <span>2026</span>
+              </div>
+              <div class="field__metrics"><div class="field__metric"><strong>40–58 sn</strong><span data-en="run time (was 129 s)">üretim (önce 129 sn)</span></div><div class="field__metric"><strong>−%96,8</strong><span data-en="UV seam error">UV dikiş hatası</span></div><div class="field__metric"><strong>62/62</strong><span data-en="tests">test</span></div></div>
+              <div class="field__desc">
+                <ul class="field__bullets">
+                  <li data-en="Led the team and architecture: a persistent GPU worker (VGGT-1B, Pixel3DMM, pycolmap TopBA 0.2968 px) cut smartphone-photo-to-3D-head runs from 129.1 s to 40.1–58.0 s on a free Tesla T4 (&lt;14.5 GB VRAM).">Ekip liderliği ve mimari: kalıcı GPU worker (VGGT-1B, Pixel3DMM, pycolmap TopBA 0,2968 px) telefon fotoğrafından 3B kafa üretimini ücretsiz Tesla T4'te 129,1 sn'den 40,1–58,0 sn'ye (&lt;14,5 GB VRAM) indirdi.</li>
+                  <li data-en="Diffusion-free 2048² multi-view texture baking on FLAME reduced UV seam error from 27.5 to 0.89 (−96.8%) and sped up GLB export from 9.3 s to 0.72 s.">FLAME üzerinde difüzyonsuz 2048² multi-view doku pişirme UV dikiş hatasını 27,5'ten 0,89'a (−%96,8) düşürdü, GLB dışa aktarımını 9,3 → 0,72 sn'ye indirdi.</li>
+                  <li data-en="Iris/IPD metric scaling with a browser-side 60 FPS Three.js engine (12 tools, 6 clinical measurements), one-click KVKK deletion, and 62/62 automated tests.">İris/IPD metrik kalibrasyonlu 60 FPS Three.js motoru (12 araç, 6 klinik ölçüm), KVKK tek tıkla veri imha ve 62/62 otomatik test.</li>
+                </ul>
+                <p class="field__tags"><span>PyTorch</span><span>CUDA</span><span>VGGT-1B</span><span>FLAME</span><span>FastAPI</span><span>React</span><span>Three.js</span></p>
+                <div class="field__actions"><a class="field__link" href="https://github.com/can-ozyasar/Marmara_Hackathon_3dfacemodel" target="_blank" rel="noopener noreferrer" data-en="GitHub Repo ↗">GitHub Deposu ↗</a></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="field__card field__card--wide" data-project-card="featured" data-project-disabled data-domain="ml">
+            <img src="/images/projects/morexim-b2b.svg" alt="Morexim — Avrupa B2B alıcı verisi pipeline'ı" loading="lazy" />
+            <div class="field__caption">
+              <div class="field__caption-top">
+                <span data-en="Morexim — European B2B Buyer-Data Pipeline">Morexim — Avrupa B2B Alıcı Verisi Pipeline'ı</span>
+                <span>2026</span>
+              </div>
+              <div class="field__metrics"><div class="field__metric"><strong>%2,7→%32,3</strong><span data-en="target coverage">hedef kapsam</span></div><div class="field__metric"><strong>427.150</strong><span data-en="channels">kanal</span></div><div class="field__metric"><strong>%98,1</strong><span data-en="live consistency">canlı tutarlılık</span></div></div>
+              <div class="field__desc">
+                <ul class="field__bullets">
+                  <li data-en="Classified 1.64M companies (from 14.7M registry rows) with DuckDB/Python and enriched 262,715 target firms from 11 registries, TED, Overture, Wikidata and Serper.">14,7M sicil kaydından süzülen 1,64M şirketi DuckDB/Python ile sınıflandırdım; 11 sicil, TED, Overture, Wikidata ve Serper ile 262.715 hedef firmayı zenginleştirdim.</li>
+                  <li data-en="Target-sector contact coverage rose from 2.7% to 32.3% (~12×; 427,150 channels across all pools), with 98.1% live-page consistency, 99.2% MX, 100% E.164 validity, and a 200-site Claude Haiku LLM-as-a-Judge benchmark (96.2% accuracy, 0 false positives) while keeping deterministic rules in production.">Hedef sektörde iletişim kapsamı %2,7'den %32,3'e (~12×; toplam 427.150 kanal) çıktı; %98,1 canlı sayfa tutarlılığı, %99,2 MX ve %100 E.164 uyumu sağlandı; 200 sitede LLM-as-a-Judge (Claude Haiku) kıyaslamasında %96,2 doğruluk / 0 yanlış pozitif ölçülüp üretimde deterministik kurallar korundu.</li>
+                  <li data-en="KVKK/GDPR-isolated extraction of 15,683 contacts and SHA-256-verified delivery packages backed by 513+ automated tests.">KVKK/GDPR izolasyonuyla 15.683 muhatap kişi çıkarıldı; 513+ otomatik testli, SHA-256 doğrulamalı teslim paketleri üretildi.</li>
+                </ul>
+                <p class="field__tags"><span>Python</span><span>DuckDB</span><span>SQLite (WAL)</span><span>Parquet</span><span>pytest</span><span>LLM-as-a-Judge</span></p>
+                <div class="field__actions"><a class="field__link" href="https://github.com/can-ozyasar/entity-enrichment-engine" target="_blank" rel="noopener noreferrer" data-en="Enrichment Engine ↗">Enrichment Engine ↗</a><a class="field__link" href="https://github.com/can-ozyasar/registry-collector-kit" target="_blank" rel="noopener noreferrer" data-en="Collector SDK ↗">Collector SDK ↗</a></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="field__card field__card--tall" data-project-card="featured" data-project-disabled data-domain="ml">
+            <span class="field__badge" data-en="★ TEKNOFEST Finalist">★ TEKNOFEST Finalisti</span>
+            <img src="/images/projects/teknofest-genetik.svg" alt="Genetik varyant sınıflandırma — TEKNOFEST finalisti" loading="lazy" />
+            <div class="field__caption">
+              <div class="field__caption-top">
+                <span data-en="Genetic Variant Classification — TEKNOFEST Finalist (92 pts)">Genetik Varyant Sınıflandırma — TEKNOFEST Finalisti (92 Puan)</span>
+                <span>2026</span>
+              </div>
+              <div class="field__metrics"><div class="field__metric"><strong>92</strong><span data-en="points">puan</span></div><div class="field__metric"><strong>394</strong><span data-en="features">feature</span></div><div class="field__metric"><strong>0,68</strong><span data-en="F1">F1</span></div></div>
+              <div class="field__desc">
+                <ul class="field__bullets">
+                  <li data-en="Pathogenic/benign ML pipeline over 4 gene panels (MASTER, KANSER, CFTR, PAH) with 394 features; CatBoost, XGBoost, LightGBM and RF tuned with Optuna.">4 gen panelinde (MASTER, KANSER, CFTR, PAH) 394 feature'lı Patojenik/Benign ML pipeline; CatBoost, XGBoost, LightGBM ve RF Optuna ile optimize edildi.</li>
+                  <li data-en="Handled ~20% class imbalance; nested-CV mean F1 improved from 0.56 to 0.68.">~%20 sınıf dengesizliği yönetildi; Nested CV ortalama F1 0,56'dan 0,68'e çıktı.</li>
+                  <li data-en="Reached the Diyarbakır final among 33 teams with 92 points, as SAÜ Synapse team captain.">SAÜ Synapse takım kaptanı olarak 92 puanla 33 takım arasında Diyarbakır finaline ulaştı.</li>
+                </ul>
+                <p class="field__tags"><span>Python</span><span>CatBoost</span><span>XGBoost</span><span>LightGBM</span><span>Optuna</span><span>Nested CV</span></p>
+              </div>
+            </div>
+          </article>
+
+          <article class="field__card field__card--med" data-project-card="archive" data-project-disabled data-domain="ml">
+            <img src="/images/projects/federated-soft.svg" alt="TÜBİTAK 2209-A — Federe Öğrenme ile Cilt Lezyonu Sınıflandırma" loading="lazy" />
+            <div class="field__caption">
+              <div class="field__caption-top">
+                <span data-en="TÜBİTAK 2209-A — Federated Learning">TÜBİTAK 2209-A — Federe Öğrenme</span>
+                <span>2025–</span>
+              </div>
+              <div class="field__metrics"><div class="field__metric"><strong>%84</strong><span data-en="accuracy">doğruluk</span></div><div class="field__metric"><strong>0,85</strong><span data-en="F1">F1</span></div></div>
+              <div class="field__desc">
+                <ul class="field__bullets">
+                  <li data-en="Privacy-preserving medical image classification without centralizing raw patient data.">Hasta verilerini merkezileştirmeden tıbbi görüntü sınıflandırma.</li>
+                  <li data-en="ResNet-18 and FedAvg training flow on HAM10000 across multiple client nodes.">HAM10000 üzerinde ResNet-18 ve FedAvg tabanlı çoklu istemci eğitim akışı.</li>
+                  <li data-en="Current two-class experiments reached 84% accuracy and 0.85 F1; research continues.">İki sınıflı güncel deneylerde %84 doğruluk ve 0,85 F1 elde edildi; araştırma sürüyor.</li>
+                </ul>
+                <p class="field__tags"><span>Python</span><span>PyTorch</span><span>ResNet-18</span><span>FedAvg</span><span>HAM10000</span></p>
+                <div class="field__actions"><a class="field__link" href="https://github.com/can-ozyasar/federe_proje" target="_blank" rel="noopener noreferrer" data-en="GitHub Repo ↗">GitHub Deposu ↗</a></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="field__card field__card--med" data-project-card="archive" data-project-disabled data-domain="ml">
+            <span class="field__badge" data-en="★ 2nd place · Hackathon">★ Hackathon 2.'liği</span>
             <img src="/images/projects/bios.png" alt="Endüstriyel İstihbarat — RSS + LLaMA3" loading="lazy" />
             <div class="field__caption">
               <div class="field__caption-top">
@@ -660,12 +947,13 @@
                   <li data-en="Keyword filtering reduces LLM token usage before structured extraction with LLaMA3.">LLaMA3 öncesi anahtar kelime filtreleme ile token maliyetini azaltan pipeline.</li>
                   <li data-en="Company, location and event relations are mapped in an Obsidian-style knowledge graph.">Şirket, konum ve olay ilişkilerini Obsidian mantığında bilgi grafına bağlar.</li>
                 </ul>
-                <p class="field__tags">Python · LLaMA3 · RSS Parser · Obsidian Graph</p>
+                <p class="field__tags"><span>Python</span><span>LLaMA3</span><span>RSS Parser</span><span>Obsidian Graph</span></p>
+                <div class="field__actions"><a class="field__link" href="https://github.com/can-ozyasar/BSMT_HACKATHON_RSS" target="_blank" rel="noopener noreferrer" data-en="GitHub Repo ↗">GitHub Deposu ↗</a></div>
               </div>
             </div>
           </article>
 
-          <article class="field__card field__card--sm" data-project-card="featured" data-project-disabled data-domain="ml">
+          <article class="field__card field__card--med" data-project-card="archive" data-project-disabled data-domain="ml">
             <img src="/images/projects/ajanpazar-fitai.svg" alt="AjanPazar × FitAI — AI agent commerce analiz platformu" loading="lazy" />
             <div class="field__caption">
               <div class="field__caption-top">
@@ -678,12 +966,14 @@
                   <li data-en="A real browsing agent navigates the product page live and tests whether the page is usable for future AI shopping agents.">Gerçek bir ajan siteyi ajan modunda gezerek ürün sayfasının AI alışveriş ajanlarına uygunluğunu canlı test eder.</li>
                   <li data-en="Scores conversion, trust, return risk, AI Agent Readiness and produces a ready-to-use fix package.">Dönüşüm, güven, iade riski ve AI Agent Readiness skorlayıp hazır düzeltme paketi üretir.</li>
                 </ul>
-                <p class="field__tags">Next.js · Gemini API · Claude API · 10 Persona Agents · Live Agent Test</p>
+                <p class="field__tags"><span>Next.js</span><span>Gemini API</span><span>Claude API</span><span>10 Persona Agents</span><span>Live Agent Test</span></p>
+                <div class="field__actions"><a class="field__link" href="https://github.com/can-ozyasar/btk-hackathon-2026-synapse-" target="_blank" rel="noopener noreferrer" data-en="GitHub Repo ↗">GitHub Deposu ↗</a></div>
               </div>
             </div>
           </article>
 
-          <article class="field__card field__card--wide" data-project-card="featured" data-project-disabled data-domain="venture">
+          <article class="field__card field__card--med" data-project-card="archive" data-project-disabled data-domain="venture">
+            <span class="field__badge" data-en="TÜBİTAK 1812 · Final assessment">TÜBİTAK 1812 · Son değerlendirme</span>
             <img src="/images/proj_teklifakis.jpg" alt="TeklifAkış — OCR + LLM belge pipeline" loading="lazy" />
             <div class="field__caption">
               <div class="field__caption-top">
@@ -696,60 +986,8 @@
                   <li data-en="OCR and LLM pipeline extracts structured fields from scanned offer documents.">OCR ve LLM pipeline'ı taranmış teklif belgelerinden yapılandırılmış alanları çıkarır.</li>
                   <li data-en="The TÜBİTAK 1812 application reached the final assessment stage; the MVP work continues.">TÜBİTAK 1812 başvurusu son değerlendirme aşamasına ulaştı; MVP çalışması sürüyor.</li>
                 </ul>
-                <p class="field__tags">Python · OCR · LLM Structured Output · REST API</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="field__card field__card--tall" data-project-card="featured" data-project-disabled data-domain="ml">
-            <img src="/images/projects/federated.png" alt="Federe Öğrenme — dağıtık sinir ağı düğümleri" loading="lazy" />
-            <div class="field__caption">
-              <div class="field__caption-top">
-                <span data-en="TÜBİTAK 2209-A — Federated Learning">TÜBİTAK 2209-A — Federe Öğrenme</span>
-                <span>2025–</span>
-              </div>
-              <div class="field__desc">
-                <ul class="field__bullets">
-                  <li data-en="Privacy-preserving medical image classification without centralizing raw patient data.">Hasta verilerini merkezileştirmeden tıbbi görüntü sınıflandırma.</li>
-                  <li data-en="ResNet-18 and FedAvg training flow on HAM10000 across multiple client nodes.">HAM10000 üzerinde ResNet-18 ve FedAvg tabanlı çoklu istemci eğitim akışı.</li>
-                  <li data-en="Current two-class experiments reached 84% accuracy; research continues.">İki sınıflı güncel deneylerde %84 doğruluğa ulaştı; araştırma sürüyor.</li>
-                </ul>
-                <p class="field__tags">Python · PyTorch · Flower Framework · FedAvg</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="field__card field__card--wide" data-project-card="archive" data-project-disabled data-domain="backend">
-            <img src="/images/projects/vocab.png" alt="Vocabulary Cards — SM-2 aralıklı tekrar" loading="lazy" />
-            <div class="field__caption">
-              <div class="field__caption-top">
-                <span data-en="Vocabulary Cards — SM-2 Spaced Repetition">Vocabulary Cards — SM-2 Aralıklı Tekrar</span>
-                <span>2025</span>
-              </div>
-              <div class="field__desc">
-                <ul class="field__bullets">
-                  <li data-en=".NET 8 Web API implementing SM-2 spaced repetition for adaptive vocabulary learning.">SM-2 algoritması ile uyarlanabilir kelime öğrenimi sağlayan .NET 8 Web API.</li>
-                  <li data-en="ML-ready event log captures response time, accuracy and review interval sequences.">Yanıt süresi, doğruluk ve tekrar aralığı dizilerini kaydeden ML-ready olay günlüğü.</li>
-                  <li data-en="Built as a backend foundation for future personalization models.">Gelecekteki kişiselleştirme modelleri için backend veri zemini oluşturur.</li>
-                </ul>
-                <p class="field__tags">.NET 8 · Entity Framework · React · TypeScript</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="field__card field__card--tall" data-project-card="archive" data-project-disabled data-domain="ml">
-            <img src="/images/projects/hayalperest.png" alt="Hayalperest Hikayeler — Üretken YZ" loading="lazy" />
-            <div class="field__caption">
-              <div class="field__caption-top">
-                <span data-en="Hayalperest Hikayeler — GenAI · BTK Hackathon">Hayalperest Hikayeler — GenAI</span>
-                <span>2024</span>
-              </div>
-              <div class="field__desc">
-                <ul class="field__bullets">
-                  <li data-en="Generative AI web application developed under BTK Hackathon constraints.">BTK Hackathon kısıtlamaları içinde geliştirilen üretken YZ web uygulaması.</li>
-                  <li data-en="Child-friendly content filtering and prompt optimization for safe story generation.">Güvenli hikaye üretimi için çocuk dostu filtreleme ve prompt optimizasyonu.</li>
-                </ul>
-                <p class="field__tags">Node.js · Google Gemini API · REST API</p>
+                <p class="field__tags"><span>Python</span><span>OCR</span><span>LLM Structured Output</span><span>REST API</span></p>
+                <div class="field__actions"><a class="field__link" href="https://teklifakis.vercel.app/" target="_blank" rel="noopener noreferrer" data-en="Live Site ↗">Canlı Site ↗</a></div>
               </div>
             </div>
           </article>
@@ -767,7 +1005,8 @@
                   <li data-en="Qdrant vector database and Gemini embeddings connect questions to grounded answers.">Qdrant vektör veritabanı ve Gemini embedding'leriyle bağlama dayalı cevap üretimi.</li>
                   <li data-en="FastAPI backend with rate limiting, prompt injection defenses and stateless isolation.">Hız sınırlama, prompt injection savunması ve stateless izolasyonlu FastAPI backend.</li>
                 </ul>
-                <p class="field__tags">FastAPI · Qdrant · Gemini API · JavaScript</p>
+                <p class="field__tags"><span>FastAPI</span><span>Qdrant</span><span>Gemini API</span><span>JavaScript</span></p>
+                <div class="field__actions"><a class="field__link" href="https://github.com/can-ozyasar/3D-threejs-spiral-gallery" target="_blank" rel="noopener noreferrer" data-en="GitHub Repo ↗">GitHub Deposu ↗</a></div>
               </div>
             </div>
           </article>
@@ -777,7 +1016,7 @@
             <div class="field__caption">
               <div class="field__caption-top">
                 <span data-en="BSM Battery Management — LSTM · Random Forest">BSM Batarya Yönetim — LSTM</span>
-                <span>2026–</span>
+                <span>2026</span>
               </div>
               <div class="field__desc">
                 <ul class="field__bullets">
@@ -785,58 +1024,36 @@
                   <li data-en="LSTM and Random Forest models trained on large-scale time-series data.">Büyük ölçekli zaman serilerinde eğitilmiş LSTM ve Random Forest modelleri.</li>
                   <li data-en="Bayesian hyperparameter optimization for more reliable predictions.">Daha güvenilir tahmin için Bayesian hiperparametre optimizasyonu.</li>
                 </ul>
-                <p class="field__tags">Python · TensorFlow/Keras · Scikit-Learn · Pandas</p>
-              </div>
-            </div>
-          </article>
-
-          <article class="field__card field__card--med" data-project-card="archive" data-project-disabled data-domain="backend">
-            <img src="/images/projects/gym.png" alt="Spor Salonu Yönetim Sistemi — ASP.NET Core" loading="lazy" />
-            <div class="field__caption">
-              <div class="field__caption-top">
-                <span data-en="Gym Management System — ASP.NET Core · PostgreSQL">Spor Salonu Yönetim — ASP.NET Core</span>
-                <span>2024</span>
-              </div>
-              <div class="field__desc">
-                <ul class="field__bullets">
-                  <li data-en="Full-stack management system for gym memberships and operations.">Spor salonu üyelik ve operasyon süreçleri için full-stack yönetim sistemi.</li>
-                  <li data-en="Handles scheduling, billing and reporting modules.">Takvim planlama, faturalandırma ve raporlama modüllerini yönetir.</li>
-                  <li data-en="Built with .NET architecture and PostgreSQL-backed relational data model.">.NET mimarisi ve PostgreSQL destekli ilişkisel veri modeliyle geliştirildi.</li>
-                </ul>
-                <p class="field__tags">C# · .NET MVC · PostgreSQL · Entity Framework</p>
+                <p class="field__tags"><span>Python</span><span>TensorFlow/Keras</span><span>Scikit-Learn</span><span>Pandas</span></p>
               </div>
             </div>
           </article>
         </div>
       </section>
 
-      <!-- 5 — İLGİLİ ÇALIŞMALAR -->
-      <section class="manifesto reading" id="makaleler" aria-label="Makaleler ve notlar">
-        <p class="section-tag reveal-text"><span data-en="5 — Selected writing">5 — İlgili Çalışmalar</span><svg class="ink-draw section-tag__stroke" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M2,8 C50,3 95,10 145,6 C195,2 245,9 298,5" /></svg></p>
-        <div class="reading__intro reveal-text">
-          <h2 class="manifesto__lede ink-swipe" data-en="I write about what I am curious about &lt;em&gt;and what I learn.&lt;/em&gt;">Merak ettiklerimi ve öğrendiklerimi <em>yazıyorum.</em></h2>
-          <p data-en="From artificial intelligence to attention and education: selected essays from my Medium page. The rest stays in the compact archive below.">Yapay zekâdan dikkat alışkanlıklarına ve eğitime uzanan yazılarımdan bir seçki. Diğerleri aşağıdaki kısa arşivde.</p>
-        </div>
-        <div class="reading__masthead reveal-text">
-          <span data-en="FROM MY MEDIUM PAGE">MEDIUM'DAN SEÇKİ</span>
-          <a href="https://medium.com/@canozyasar35" target="_blank" rel="noopener noreferrer" data-en="All writing on Medium ↗">Medium'daki tüm yazılar ↗</a>
+      <!-- 5 — YAZILAR & MAKALELER -->
+      <section class="manifesto reading" id="makaleler" aria-label="Yazılar ve makaleler">
+        <p class="section-tag reveal-text"><span data-en="5 — Writing &amp; Articles">5 — Yazılar &amp; Makaleler</span><svg class="ink-draw section-tag__stroke" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M2,8 C50,3 95,10 145,6 C195,2 245,9 298,5" /></svg></p>
+        <div class="reading__intro reading__intro--compact reveal-text">
+          <h2 class="manifesto__lede ink-swipe" data-en="Selected &lt;em&gt;Medium articles.&lt;/em&gt;">Medium'dan <em>seçilmiş yazılar.</em></h2>
+          <a class="field__link" href="https://medium.com/@canozyasar35" target="_blank" rel="noopener noreferrer" data-en="All articles on Medium ↗">Tüm yazılar (Medium) ↗</a>
         </div>
         <div class="reading__grid">
           <a class="reading__card reading__card--lead reveal-text" href="https://medium.com/@canozyasar35/teknofest-ve-gen%C3%A7lik-ve-%C3%B6%C4%9Fretmenler-a330b321f5c8" target="_blank" rel="noopener noreferrer">
             <img src="/images/articles/teknofest-teachers.svg" alt="Bir filizi büyüten ellerin çizimi" loading="lazy" />
-            <span class="reading__card-copy"><span class="reading__topic" data-en="FIELD NOTES / EDUCATION">SAHA NOTU / EĞİTİM</span><strong data-en="Teknofest, Young People and Teachers">Teknofest, Gençlik ve Öğretmenler</strong><span class="reading__excerpt" data-en="The teachers who stand beside students, and the patience it takes to keep curiosity growing.">Öğrencilerinin yanında duran öğretmenler ve merakı büyütmek için gereken sabır.</span><span class="reading__open" data-en="Read on Medium ↗">Medium'da oku ↗</span></span>
+            <span class="reading__card-copy"><span class="reading__topic" data-en="TEKNOFEST · EDUCATION">TEKNOFEST · EĞİTİM</span><strong data-en="Teknofest, Young People and Teachers">Teknofest, Gençlik ve Öğretmenler</strong><span class="reading__excerpt" data-en="Field note on students and the teachers who guide them.">Sahadan not: öğrencilerin yanında duran öğretmenler.</span><span class="reading__open" data-en="Read article ↗">Yazıyı oku ↗</span></span>
           </a>
           <a class="reading__card reveal-text" href="https://medium.com/@canozyasar35/telefonunu-neden-b%C4%B1rakam%C4%B1yorsun-cevab%C4%B1-70-y%C4%B1l-%C3%B6nce-bir-g%C3%BCvercin-kafesinde-bulundu-4b35f77bd590" target="_blank" rel="noopener noreferrer">
             <img src="/images/articles/phone-habits.svg" alt="Telefon çevresinde tekrar eden sinyalleri gösteren çizim" loading="lazy" />
-            <span class="reading__card-copy"><span class="reading__topic" data-en="ATTENTION / BEHAVIOUR">DİKKAT / DAVRANIŞ</span><strong data-en="Why Can't You Put Your Phone Down?">Telefonunu Neden Bırakamıyorsun?</strong><span class="reading__excerpt" data-en="Variable rewards, notifications, and the responsibility of the products that ask for our attention.">Bildirimler, değişken ödüller ve dikkatimizi isteyen ürünlerin sorumluluğu üzerine.</span><span class="reading__open" data-en="Read on Medium ↗">Medium'da oku ↗</span></span>
+            <span class="reading__card-copy"><span class="reading__topic" data-en="ATTENTION · PRODUCT">DİKKAT · ÜRÜN</span><strong data-en="Why Can't You Put Your Phone Down?">Telefonunu Neden Bırakamıyorsun?</strong><span class="reading__excerpt" data-en="Variable rewards and how apps compete for attention.">Değişken ödüller ve bildirim ekonomisi.</span><span class="reading__open" data-en="Read article ↗">Yazıyı oku ↗</span></span>
           </a>
           <a class="reading__card reveal-text" href="https://medium.com/@canozyasar35/makine-sahiden-nas%C4%B1l-%C3%B6%C4%9Freniyor-veo-2-d%C3%B6nem-2-hafta-ders-notlar%C4%B1m-715a438c701b" target="_blank" rel="noopener noreferrer">
             <img src="/images/articles/machine-learning.svg" alt="Kareli kâğıt üzerinde farklı öğrenme yolları" loading="lazy" />
-            <span class="reading__card-copy"><span class="reading__topic" data-en="ARTIFICIAL INTELLIGENCE / NOTES">YAPAY ZEKÂ / NOTLAR</span><strong data-en="How Do Machines Really Learn?">Makineler Sahiden Nasıl Öğreniyor?</strong><span class="reading__excerpt" data-en="Supervised, unsupervised and reinforcement learning through everyday examples.">Denetimli, denetimsiz ve pekiştirmeli öğrenmeyi gündelik örneklerle düşünmek.</span><span class="reading__open" data-en="Read on Medium ↗">Medium'da oku ↗</span></span>
+            <span class="reading__card-copy"><span class="reading__topic" data-en="MACHINE LEARNING">MAKİNE ÖĞRENMESİ</span><strong data-en="How Do Machines Really Learn?">Makineler Sahiden Nasıl Öğreniyor?</strong><span class="reading__excerpt" data-en="Supervised, unsupervised and RL in plain examples.">Denetimli, denetimsiz ve pekiştirmeli öğrenme.</span><span class="reading__open" data-en="Read article ↗">Yazıyı oku ↗</span></span>
           </a>
         </div>
         <details class="reading__archive reveal-text">
-          <summary><span data-en="More from the archive">Arşivden diğer yazılar</span><span class="reading__archive-mark" aria-hidden="true">+</span></summary>
+          <summary><span data-en="More articles (3)">Diğer yazılar (3)</span><span class="reading__archive-mark" aria-hidden="true">+</span></summary>
           <ol>
             <li><a href="https://medium.com/@canozyasar35/federated-learning-nedir-veri-gizlili%C4%9Finde-yeni-%C3%A7a%C4%9F-86d750b8ad98" target="_blank" rel="noopener noreferrer"><span data-en="Federated Learning: A New Era for Data Privacy">Federated Learning Nedir? Veri Gizliliğinde Yeni Çağ</span><span aria-hidden="true">↗</span></a></li>
             <li><a href="https://medium.com/@canozyasar35/hibernate-orm-object-relational-mapping-nedir-temel-%C3%B6zellikler-f07aba72407c" target="_blank" rel="noopener noreferrer"><span data-en="Hibernate ORM: The Basics">Hibernate ORM Nedir? Temel Özellikler</span><span aria-hidden="true">↗</span></a></li>
@@ -845,8 +1062,8 @@
         </details>
         <aside class="reading__notes reveal-text" aria-label="Araştırma notları">
           <span class="reading__notes-index" aria-hidden="true">↳</span>
-          <div><h3 data-en="From reading to experimenting">Okumadan denemeye</h3><p data-en="I keep the papers I read and the ideas I test in a public research library. It is less a finished collection than a record of how I learn.">Okuduğum makaleleri ve denediğim fikirleri açık bir araştırma arşivinde tutuyorum. Bitmiş bir koleksiyondan çok, nasıl öğrendiğimin kaydı.</p></div>
-          <a href="https://github.com/can-ozyasar/MY_Paper_Library" target="_blank" rel="noopener noreferrer" data-en="Research archive ↗">Araştırma arşivi ↗</a>
+          <div><h3 data-en="Research archive">Araştırma arşivi</h3><p data-en="Papers I read and experiments I run, kept open on GitHub.">Okuduğum makaleler ve küçük deney notlarım açık GitHub arşivinde.</p></div>
+          <a href="https://github.com/can-ozyasar/MY_Paper_Library" target="_blank" rel="noopener noreferrer" data-en="MY_Paper_Library ↗">MY_Paper_Library ↗</a>
         </aside>
       </section>
 
@@ -872,12 +1089,8 @@
             <p data-en="CEO / Founder, MTK Uzay ve Savunma A.Ş.">CEO / Kurucu, MTK Uzay ve Savunma A.Ş.</p>
           </div>
           <div class="reference-card reveal-text">
-            <h4>Burak YILMAZ</h4>
-            <p data-en="IT Specialist, Turkcell Global Bilgi">BT Uzmanı, Turkcell Global Bilgi</p>
-          </div>
-          <div class="reference-card reveal-text">
-            <h4>Yalçın YAYLA</h4>
-            <p data-en="Faculty Secretary, SAÜ Faculty of Business">Fakülte Sekreteri, SAÜ İşletme Fakültesi</p>
+            <h4>Mahdi SHAHROUEI</h4>
+            <p data-en="Project Lead, Morexim">Proje Lideri, Morexim</p>
           </div>
         </div>
       </section>
@@ -890,10 +1103,8 @@
           araştırmayı üretime taşıyan biriyse: <em>yazın.</em></h2>
         <div class="conversation__row">
           <div class="conversation__contact reveal-text">
-            <svg class="ink-arrow ink-draw" viewBox="0 0 140 96" aria-hidden="true">
-              <path pathLength="100" d="M128,6 C126,42 96,66 40,68" />
-              <path pathLength="100" d="M58,52 L36,68 L60,82" />
-            </svg>
+            
+            <span class="conversation__kicker" data-en="Email">E-posta</span>
             <a href="mailto:can.ozyasarr@gmail.com" class="conversation__email" aria-label="E-posta gönder">
               can.ozyasarr@gmail.com
               <span aria-hidden="true">↗</span>
@@ -943,9 +1154,14 @@
 
       <footer class="footer">
         <div class="footer__row">
-          <span
-            data-en="Özyaşar, M. C. (2026). &lt;em&gt;Field Notebook&lt;/em&gt; — personal research portfolio. canozyasar.dev">Özyaşar,
-            M. C. (2026). <em>...</em> canozyasar.dev</span>
+          <span class="footer__brand">
+            <svg class="footer__logo-svg" viewBox="0 0 740 544" aria-hidden="true">
+              <path fill="currentColor" d="M 402 0 L 272 0 C 121.8 0, 0 121.8, 0 272 C 0 422.2, 121.8 544, 272 544 C 350 544, 412 508, 464 430 L 730 0 L 460 0 L 385 122 L 515 122 L 354 384 C 334 412, 305 422, 272 422 C 189.2 422, 122 354.8, 122 272 C 122 189.2, 189.2 122, 272 122 L 327 122 Z"/>
+              <path fill="currentColor" d="M 523 422 L 738 422 L 663 544 L 423 544 Z"/>
+            </svg>
+            <strong class="footer__wordmark">canoz</strong>
+            <span data-en="· Muhammed Can Özyaşar (2026) · canozyasar.dev">· Muhammed Can Özyaşar (2026) · canozyasar.dev</span>
+          </span>
           <span><a href="#" onclick="event.preventDefault(); window.scrollTo({top: 0, behavior: 'smooth'});"
               data-en="Back to top ↑">Yukarı çık ↑</a></span>
         </div>

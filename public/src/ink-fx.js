@@ -129,6 +129,7 @@ function wireCircle() {
 /* --- postal ink currents: two banks of hand-drawn lines meet at the address --- */
 
 function wireInkCurrent() {
+  return; // sadeleştirme: iletişim bölümündeki mürekkep akışı kaldırıldı
   const section = document.querySelector('.conversation');
   const emailEl = section?.querySelector('.conversation__email');
   if (!section || !emailEl) return;
