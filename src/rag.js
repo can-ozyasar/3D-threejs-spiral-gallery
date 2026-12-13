@@ -2,16 +2,22 @@
 // bookkeeping; the chat surface lives in rag-world.js and opens directly.
 
 import { emit, ChatEvent } from "./chat-bus.js";
-import { AXIOM_ICON, updateLabels, showWelcomeIfEmpty, wireChatForm } from "./rag-core.js";
+import { AXIOM_ICON, t, updateLabels, showWelcomeIfEmpty, wireChatForm } from "./rag-core.js";
 import { buildAxiomPortal } from "./rag-world.js";
 
 function buildToggle() {
   const toggle = document.createElement("button");
   toggle.id = "rag-toggle";
-  toggle.setAttribute("aria-label", "AXIOM asistanını aç");
+  toggle.setAttribute("aria-label", "Can'ın Defteri'ni aç");
   toggle.setAttribute("aria-expanded", "false");
-  toggle.innerHTML = AXIOM_ICON;
+  toggle.innerHTML = `<span class="rag-fab__orb"><span class="rag-fab__icon">${AXIOM_ICON}</span></span><span class="rag-fab__label">${t("fabLabel")}</span><kbd class="rag-fab__kbd">⌘K</kbd>`;
   document.body.appendChild(toggle);
+  document.getElementById("lang-toggle")?.addEventListener("click", () => {
+    requestAnimationFrame(() => {
+      const lbl = toggle.querySelector(".rag-fab__label");
+      if (lbl) lbl.textContent = t("fabLabel");
+    });
+  });
   return toggle;
 }
 

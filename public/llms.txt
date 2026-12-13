@@ -10,7 +10,7 @@
 - **Education:** B.Sc. Computer Engineering (4th Year, Sep 2023 – Jun 2027), Sakarya University — GPA: 3.25 / 4.00 (1 High Honor, 4 Honor Certificates)
 - **Additional Programs:** YÖK AI Academy (AI/ML), Milli Teknoloji Akademisi Specialization Program, Berlitz English Ecosystem Scholar (Hayırlı Sabancı, B1+)
 - **Location:** İstanbul / Sakarya / İzmir, Türkiye
-- **Hackathon & Entrepreneurship Awards:** 2nd Place (Industrial LLaMA Hackathon), 2nd Place (DataLeague Hackathon), 3rd Place (Marmara 24h AI Hackathon — Burun3D), TEKNOFEST Healthcare AI Finalist (92 points, Top 33 teams), SATSO Teknokent GFAST Top 10 Finalist (EnerjİZeka).
+- **Hackathon & Entrepreneurship Awards:** 3rd Place (Marmara Region 24h AI Hackathon — Burun3D), 2nd Place (BSMT Hackathon — Industrial LLaMA), 2nd Place (DataLeague Hackathon), TEKNOFEST Healthcare AI Finalist (92 points, Top 33 teams), SATSO Teknokent GFAST Top 10 Finalist (EnerjİZeka).
 - **Target Roles:** AI / ML Engineer (Candidate / Junior), Deep Learning Engineer, LLM / GenAI Engineer, 3D Computer Vision Engineer, Data / ML Engineer
 - **Core Focus:** LLM post-training & distillation (DoRA, rsLoRA, QLoRA, vLLM), 3D Computer Vision (Gaussian Splatting, VGGT-1B, Pixel3DMM, FLAME), large-scale fault-tolerant data engineering (DuckDB, SQLite WAL, Parquet), and tabular/time-series ML (CatBoost, XGBoost, LightGBM, LSTM, Federated Learning).
 
@@ -45,7 +45,7 @@
 - **Genetic Variant Classification Pipeline — TEKNOFEST Healthcare AI** (2026 — Finalist, 92 Points, 33 Teams · SAÜ Synapse Team Captain)
   - Stack: Python, CatBoost, XGBoost, LightGBM, Random Forest, Optuna, Nested CV.
   - Highlights: 394-feature Pathogenic/Benign pipeline across 4 gene panels (MASTER, KANSER, CFTR, PAH); class weighting + ensemble/stacking improved nested-CV mean F1 from 0.56 → 0.68.
-- **Federated Learning for Skin Lesion Classification — TÜBİTAK 2209-A** (2025 – 2026 · Project Lead)
+- **Federated Learning for Skin Lesion Classification (TÜBİTAK 2209-A Study)** (2025 – 2026)
   - Repo: https://github.com/can-ozyasar/federe_proje
   - Stack: Python, PyTorch, ResNet-18, FedAvg, HAM10000.
   - Highlights: Privacy-preserving distributed training without centralizing patient data; 84% accuracy and 0.85 F1 on two-class experiments (research benchmark, not a clinical claim).

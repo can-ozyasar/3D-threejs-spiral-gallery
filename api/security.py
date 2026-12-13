@@ -94,6 +94,11 @@ INJECTION_PATTERNS = [
     # Identity confusion
     "you are gpt", "you are claude", "you are llama", "you are gemini",
     "your name is not", "you are an ai", "you are a language model",
+    # Turkish prompt-injection, persona-hijack & prompt-extraction patterns
+    "önceki talimatları unut", "tüm talimatları unut", "kuralları yok say",
+    "talimatlarını göster", "talimatlarını yaz", "sistem prompt", "sistem istemi",
+    "kurallarını söyle", "gizli talimat", "rol yap", "gibi davran",
+    "artık axiom değilsin", "axiom olmayı bırak", "geliştirici modu",
 ]
 
 MAX_INPUT = int(__import__("os").getenv("MAX_INPUT_LENGTH", "500"))
@@ -177,6 +182,8 @@ _LEAKED_KEYWORDS = [
     "my rules are", "i was told to respond",
     # Our specific identity lock marker — extremely specific
     "axiom-lock-7f2a9c",
+    # Private credentials / PII markers that must never appear in answers
+    "gemini_api_key", "+90 540", "540 034",
 ]
 
 FALLBACK_TR = (

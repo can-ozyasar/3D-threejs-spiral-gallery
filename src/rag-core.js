@@ -11,29 +11,42 @@ export const SESSION_ID = crypto.randomUUID();
 
 const UI = {
   tr: {
-    title: "AXIOM",
-    subtitle: "Can'ın araştırma arşivi",
-    placeholder: "Can'ın projeleri, deneyimi veya becerileri hakkında sor…",
+    title: "Can'ın Defteri",
+    subtitle: "Saha notları · Çevrimiçi",
+    fabLabel: "Can'a Sor",
+    placeholder: "Projeler, deneyimler veya hackathonlar hakkında sor…",
     send: "Gönder",
-    thinking: "AXIOM arşivleri taranıyor…",
-    error429: "Çok fazla soru. Lütfen bir dakika bekleyin.",
-    error400: "AXIOM bu girdiyi tanımıyor. Lütfen sorunuzu yeniden yazın.",
-    errorGeneric: "AXIOM şu an ulaşılamıyor. Daha sonra tekrar deneyin.",
-    welcome: "Merhaba, ben AXIOM. Can'ın projeleri veya araştırmaları hakkında ne öğrenmek istersin?",
-    worldClose: "Evreni kapat",
+    thinking: "Notlara bakılıyor…",
+    error429: "Biraz hızlı sordun, bir dakika sonra tekrar dene.",
+    error400: "Bu soruyu anlayamadım, farklı şekilde sorabilir misin?",
+    errorGeneric: "Şu an notlara ulaşamıyorum, birazdan tekrar dene.",
+    welcome: "Selam! Ben Can'ın çalışma defteriyim. TUSAŞ, Morexim, ErişSTEM, Burun3D ya da TEKNOFEST hakkında ne merak ediyorsan direkt sorabilirsin — net ve kısa anlatırım.",
+    worldClose: "Defteri kapat",
+    prompts: [
+      "TUSAŞ LIFT UP'ta ne yapıyorsun?",
+      "Morexim B2B veri hattı?",
+      "ErişSTEM & Burun3D projeleri?",
+      "TEKNOFEST & hackathonlar?",
+    ],
   },
   en: {
-    title: "AXIOM",
-    subtitle: "Can's research archive",
-    placeholder: "Ask about Can's projects, experience or skills…",
+    title: "Can's Notebook",
+    subtitle: "Field notes · Online",
+    fabLabel: "Ask Can",
+    placeholder: "Ask about projects, experience or hackathons…",
     send: "Send",
-    thinking: "AXIOM scanning archives…",
-    error429: "Too many questions. Please wait a minute.",
-    error400:
-      "AXIOM does not recognise that input. Please rephrase your question.",
-    errorGeneric: "AXIOM is unreachable right now. Try again later.",
-    welcome: "Hello, I'm AXIOM. What would you like to know about Can's projects or research?",
-    worldClose: "Close the universe",
+    thinking: "Checking notes…",
+    error429: "Too many questions — please wait a minute.",
+    error400: "I couldn't process that phrasing — could you rephrase it?",
+    errorGeneric: "Notes are unreachable right now. Try again shortly.",
+    welcome: "Hey! I'm Can's field notebook. Ask me anything about TUSAŞ, Morexim, ErişSTEM, Burun3D, or TEKNOFEST — I'll keep it straight and clear.",
+    worldClose: "Close notebook",
+    prompts: [
+      "What do you do at TUSAŞ LIFT UP?",
+      "Morexim B2B data pipeline?",
+      "ErişSTEM & Burun3D projects?",
+      "TEKNOFEST & hackathons?",
+    ],
   },
 };
 
@@ -44,10 +57,10 @@ export function t(key) {
   return UI[getLang()][key] || UI.tr[key];
 }
 
-// ─── AXIOM icon — ring with a glowing core, mirrors the nav's `.nav__mark` motif
-export const AXIOM_ICON = `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
-  <circle cx="12" cy="12" r="4" fill="currentColor"/>
+// ─── AXIOM icon — canoz CZ brand monogram
+export const AXIOM_ICON = `<svg viewBox="0 0 740 544" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path fill="currentColor" d="M 402 0 L 272 0 C 121.8 0, 0 121.8, 0 272 C 0 422.2, 121.8 544, 272 544 C 350 544, 412 508, 464 430 L 730 0 L 460 0 L 385 122 L 515 122 L 354 384 C 334 412, 305 422, 272 422 C 189.2 422, 122 354.8, 122 272 C 122 189.2, 189.2 122, 272 122 L 327 122 Z"/>
+  <path fill="currentColor" d="M 523 422 L 738 422 L 663 544 L 423 544 Z"/>
 </svg>`;
 
 // ─── Message rendering ─────────────────────────────────────────────────────────
@@ -142,6 +155,21 @@ export function updateLabels(chat) {
 export function showWelcomeIfEmpty(chat) {
   if (chat.messages.children.length === 0) {
     addMessage(chat.messages, t("welcome"), "assistant");
+    const suggestions = document.createElement("div");
+    suggestions.className = "rag-suggestions";
+    (t("prompts") || []).forEach((q) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "rag-suggestion";
+      btn.textContent = q;
+      btn.addEventListener("click", () => {
+        suggestions.remove();
+        chat.input.value = q;
+        chat.form.requestSubmit();
+      });
+      suggestions.appendChild(btn);
+    });
+    chat.messages.appendChild(suggestions);
     emit(ChatEvent.WELCOME_SHOWN);
   }
 }

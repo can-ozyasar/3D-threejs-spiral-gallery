@@ -5,7 +5,7 @@ function initFieldnoteGallery() {
 
   const slides = [...root.querySelectorAll('[data-fieldnote]')];
   const meta = root.querySelector('.exp-fieldnote-slider__meta');
-  const names = ['TEKNOFEST', 'Turkcell', 'GFAST'];
+  const names = ['TEKNOFEST', 'Burun3D · 3.\'lük', 'BSMT · 2.\'lik', 'Turkcell', 'GFAST'];
   if (!slides.length) return;
 
   // Build crisp pill selector buttons

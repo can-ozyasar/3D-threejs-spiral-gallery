@@ -11,7 +11,7 @@ CHUNKS: list[dict] = [
         "text": (
             "Ad: Muhammed Can Özyaşar. "
             "Sakarya Üniversitesi Bilgisayar Mühendisliği 4. sınıf öğrencisi; AI/ML ve derin öğrenme alanında aday mühendislik ve junior pozisyonları hedefliyor. "
-            "TUSAŞ LIFT UP veri mühendisliği ekip üyesi, TÜBİTAK 2209-A proje yürütücüsü; Morexim ve ProSicht stajlarını tamamladı. "
+            "TUSAŞ LIFT UP veri mühendisliği ekip üyesi; Morexim, ProSicht ve Turkcell Global Bilgi stajları ile TÜBİTAK 2247-C STAR araştırmasını tamamladı. "
             "E-posta: can.ozyasarr@gmail.com. "
             "Web sitesi: canozyasar.dev. GitHub: github.com/can-ozyasar. "
             "LinkedIn: linkedin.com/in/muhammed-can-ozyasar. "
@@ -25,8 +25,8 @@ CHUNKS: list[dict] = [
             "Sakarya Üniversitesi Bilgisayar Mühendisliği 4. sınıf öğrencisi (GNO: 3,25/4,00). "
             "LLM fine-tuning/distillation (DoRA, QLoRA, vLLM), 3D bilgisayarlı görü, büyük ölçekli veri pipeline'ları ve tablosal/zaman serisi ML sistemleri geliştirdi. "
             "TUSAŞ LIFT UP (Ekim 2026–devam), Morexim (Ekim–Aralık 2026), ProSicht Ar-Ge (Temmuz–Ağustos 2026) ve TÜBİTAK 2247-C STAR (Şubat–Ağustos 2026) deneyimleri var. "
-            "TEKNOFEST Sağlıkta YZ finalisti (92 puan, 33 finalist takım arasında), Endüstriyel LLaMA projesiyle hackathon 2.'si, DataLeague Hackathonu 2.'si, Marmara Üniversitesi 24 Saatlik YZ Hackathonu 3.'sü (Burun3D) ve GFAST son 10 finalisti. "
-            "TÜBİTAK 2209-A kapsamında federe öğrenme tabanlı tıbbi görüntü sınıflandırma projesini yürütüyor. "
+            "TEKNOFEST Sağlıkta YZ finalisti (92 puan, 33 finalist takım arasında), Marmara Bölgesi 24 Saatlik YZ Hackathonu 3.'sü (Burun3D), BSMT Hackathon 2.'si (Endüstriyel LLaMA), DataLeague Hackathonu 2.'si ve GFAST son 10 finalisti. "
+            "TÜBİTAK 2209-A için geliştirdiği federe öğrenme tabanlı tıbbi görüntü sınıflandırma çalışması bulunuyor. "
             "Obsidian tabanlı araştırma sistemiyle güncel YZ/ML makalelerini takip ediyor, bulgularını GitHub'da paylaşıyor. "
         ),
     },
@@ -45,7 +45,7 @@ CHUNKS: list[dict] = [
         "id": "exp_2209a",
         "section": "Deneyim: TÜBİTAK 2209-A",
         "text": (
-            "TÜBİTAK 2209-A Üniversite Öğrencileri Araştırma Projeleri — Proje Yürütücüsü (2025 – devam ediyor). "
+            "TÜBİTAK 2209-A İçin Geliştirilen Araştırma Çalışması (2025 – 2026). "
             "Federe Öğrenme Sistemi: Hasta verilerini merkezi sunucuya göndermeden HAM10000 veri kümesiyle "
             "ResNet-18 tabanlı cilt lezyon sınıflandırıcı eğitmek için FedAvg algoritması uygulandı. "
             "Gizlilik Tasarımı: Hasta verilerini merkezileştirmeden model güncellemelerini toplama yaklaşımı. "
@@ -65,7 +65,7 @@ CHUNKS: list[dict] = [
         "id": "proj_fedlearn",
         "section": "Proje: TÜBİTAK 2209-A Federe Öğrenme",
         "text": (
-            "Proje: TÜBİTAK 2209-A Federe Öğrenme — Cilt Lezyon Sınıflandırma. Durum: aktif, TÜBİTAK destekli araştırma. Rol: Proje Yürütücüsü. "
+            "Proje: Federe Öğrenme ile Cilt Lezyonu Sınıflandırma (TÜBİTAK 2209-A çalışması). "
             "Federated Learning sistemi, HAM10000 üzerinde hasta verilerini merkezi sunucuya göndermeden ResNet-18 eğitiyor (FedAvg). "
             "İki sınıflı güncel deneylerde %84 doğruluk ve 0,85 F1; klinik bir iddia değildir. "
             "Teknolojiler: Python, PyTorch, ResNet-18, FedAvg, HAM10000. "
@@ -77,20 +77,21 @@ CHUNKS: list[dict] = [
         "section": "Proje: Endüstriyel İstihbarat Sistemi",
         "text": (
             "Proje: Endüstriyel İstihbarat Sistemi — RSS + LLaMA3 + Graf. "
-            "Durum: Tamamlandı, sektörel YZ ürünü. "
+            "Durum: Tamamlandı, Hackathon 2.'lik ödüllü sektörel YZ ürünü. "
             "Problem: Fabrika taşıma hizmetleri veren şirketin iş fırsatlarını manuel takip etmesi verimsizdi. "
             "Çözüm: Kamuya açık kaynaklardan hangi fabrikanın taşınacağını, kapandığını veya genişlediğini "
             "otomatik tespit eden RSS + LLM pipeline. "
             "Pipeline: RSS → anahtar kelime filtresi (fabrika, taşınma, kapasite) → LLaMA3 yapılandırılmış çıktı → Obsidian graf. "
             "Her tespite taşınma olasılığı skoru atanıyor. "
-            "Teknolojiler: Python, LLaMA3 (Ollama), RSS Parser, Obsidian Graf."
+            "Teknolojiler: Python, LLaMA3 (Ollama), RSS Parser, Obsidian Graf. "
+            "GitHub: github.com/can-ozyasar/BSMT_HACKATHON_RSS"
         ),
     },
     {
         "id": "proj_rag",
         "section": "Proje: RAG Portföy Asistanı",
         "text": (
-            "Proje: RAG Portföy Asistanı (AXIOM) — bu sitedeki canlı sohbet asistanı. "
+            "Proje: RAG Portföy Asistanı (Can'ın Defteri) — bu sitedeki canlı sohbet asistanı. "
             "Durum: canlı üretimde, canozyasar.dev adresinde erişilebilir. "
             "Mimari: portföy ve proje içeriği üzerinde anlamsal arama için Qdrant vektör veritabanı ve Gemini embedding'leri; FastAPI backend; hız sınırlama, prompt injection savunması ve stateless izolasyon. "
             "Teknolojiler: Python, FastAPI, Qdrant, Google Gemini API, JavaScript. "
@@ -107,19 +108,8 @@ CHUNKS: list[dict] = [
             "ham metin LLM'e aktarılarak kritik alanlar yapılandırılmış formatta çıkarılmaktadır. "
             "Manuel veri girişi süreci ortadan kaldırılmaktadır. "
             "Müşteri keşfi ve MVP iterasyonları yürütüldü. "
-            "Teknolojiler: Python, OCR (Tesseract/Azure OCR), LLM (Yapılandırılmış Çıktı), REST API."
-        ),
-    },
-    {
-        "id": "proj_bsm",
-        "section": "Proje: BSM Batarya Yönetim Sistemi",
-        "text": (
-            "Proje: BSM Batarya Yönetim Sistemi — Lityum-iyon SoH/SoC Tahmin. "
-            "Durum: TÜBİTAK 2247-C STAR kapsamında Şubat–Ağustos 2026 arasında yürütüldü. "
-            "Açıklama: Lityum-iyon batarya sağlık durumu (SoH) ve şarj durumu (SoC) tahmini için "
-            "Random Forest ve LSTM regresyon modelleri. "
-            "Kayan pencere özellik çıkarımı, Bayesian hiperparametre optimizasyonu uygulandı. "
-            "Teknolojiler: Python, scikit-learn, PyTorch, LSTM, Random Forest."
+            "Teknolojiler: Python, OCR (Tesseract/Azure OCR), LLM (Yapılandırılmış Çıktı), REST API. "
+            "Canlı Site: teklifakis.vercel.app"
         ),
     },
     {
@@ -134,6 +124,7 @@ CHUNKS: list[dict] = [
             "2.990 chunk'ta Qwen3-Embedding-4B ile Recall@3 0,5309 → 0,7284 (BGE-M3: 0,6173). "
             "Yerel Piper TTS (486 WAV, cache p95=11,7 ms), Türkçe Braille (Liblouis), çevrimdışı Vosk sesli komut; 314 API + 15 Web/E2E testli 7 servisli platform. "
             "Teknolojiler: Python, PyTorch, PEFT, vLLM, FastAPI, React/TS, Electron, Docker Compose. "
+            "GitHub: github.com/can-ozyasar/ErisSTEM-accessible-learning "
             "Dürüst sınırlar: On-Policy SimPO aşaması henüz kilitli testte karşılaştırılmadı; görme engelli kullanıcılarla saha çalışması tamamlanmadı. "
         ),
     },
@@ -159,6 +150,7 @@ CHUNKS: list[dict] = [
             "Kalite: %98,1 canlı sayfa tutarlılığı, 47.664 alan adında %99,2 MX, 142.165 telefonda %100 E.164 uyumu; DNS zaman aşımı ve vergi/ajans numarası gibi sessiz hatalar ölçümle yakalanıp düzeltildi. "
             "15.683 muhatap kişi KVKK/GDPR izolasyonuyla ayrıldı; 513+ otomatik testli, SHA-256 manifestli teslim paketleri üretildi. "
             "Teknolojiler: Python, DuckDB, SQLite (WAL), Pandas, Parquet, pytest. "
+            "GitHub: github.com/can-ozyasar/entity-enrichment-engine ve github.com/can-ozyasar/registry-collector-kit "
         ),
     },
     {
