@@ -9,9 +9,21 @@
   },
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "canozyasar.dev" }],
+      "destination": "https://canozyasar.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "www.canozyasar.dev" }],
+      "destination": "https://canozyasar.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "www.canozyasar.com" }],
-      "destination": "https://canozyasar.com/:path*",
+      "destination": "https://canozyasar.com/$1",
       "permanent": true
     }
   ],
