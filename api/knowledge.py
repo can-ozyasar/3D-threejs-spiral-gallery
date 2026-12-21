@@ -195,7 +195,7 @@ CHUNKS: list[dict] = [
         "text": (
             "SAÜ Synapse — TEKNOFEST Sağlıkta Yapay Zekâ, takım kaptanı (2026). "
             "92 puanla 33 finalist takım arasında Diyarbakır finaline ulaşıldı; derece alınmadı. "
-            "SAÜ İleri Sistemler Topluluğu Sponsorluk Başkanı (Eylül 2026 – devam): ekibi ve firma görüşmelerini yönetiyor; 2 etkinlik ve 2 sponsorluk anlaşması gerçekleşti. "
+            "SAÜ İleri Sistemler ve Proje Geliştirme Topluluğu — Organizasyon Başkan Yardımcılığı ve ardından Sponsorluk Birim Başkanı (Eylül 2026 – devam): organizasyon süreçlerinin ardından sponsorluk ekibini ve firma görüşmelerini yönetiyor; 2 etkinlik ve 2 sponsorluk anlaşması gerçekleşti. "
             "DERSDEM Vakfı başvuru destek gönüllüsü (Eylül 2026 – devam): 70+ başvuruda belge doğrulama, aday yönlendirme ve onay sürecini yürütüyor. "
             "SATSO Teknokent Füzyon Kuluçka — GFAST Programı, Girişimci/StarTex Finalisti (2025-2026). "
             "3 aylık girişimcilik programını tamamladı; EnerjİZeka projesiyle son 10 takım arasına girdi. "
