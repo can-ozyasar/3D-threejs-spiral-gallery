@@ -9,8 +9,8 @@ CHUNKS: list[dict] = [
         "id": "identity",
         "section": "Kimlik / Identity",
         "text": (
-            "Ad: Muhammed Can Özyaşar. "
-            "Sakarya Üniversitesi Bilgisayar Mühendisliği 4. sınıf öğrencisi; AI/ML ve derin öğrenme alanında aday mühendislik ve junior pozisyonları hedefliyor. "
+            "Ad: Muhammed Can Özyaşar (Can Özyaşar / canoz). "
+            "Sakarya Üniversitesi Bilgisayar Mühendisliği 4. sınıf öğrencisi ve SAÜ Synapse (Synapse) takımlarının kaptanı; AI/ML ve derin öğrenme alanında aday mühendislik ve junior pozisyonları hedefliyor. "
             "TUSAŞ LIFT UP veri mühendisliği ekip üyesi; Morexim, ProSicht ve Turkcell Global Bilgi stajları ile TÜBİTAK 2247-C STAR araştırmasını tamamladı. "
             "E-posta: can.ozyasarr@gmail.com. "
             "Web sitesi: canozyasar.com. GitHub: github.com/can-ozyasar. "

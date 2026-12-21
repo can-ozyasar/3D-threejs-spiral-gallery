@@ -6,7 +6,8 @@
 
 ## Profile & Target Roles
 
-- **Name:** Muhammed Can Özyaşar (Can Özyaşar)
+- **Name:** Muhammed Can Özyaşar (Can Özyaşar / canoz)
+- **Team Leadership:** Team Captain of **SAÜ Synapse** (Synapse AI & Engineering Teams — TEKNOFEST Healthcare AI Finalist & multi-hackathon competition teams)
 - **Education:** B.Sc. Computer Engineering (4th Year, Sep 2023 – Jun 2027), Sakarya University — GPA: 3.25 / 4.00 (1 High Honor, 4 Honor Certificates)
 - **Additional Programs:** YÖK AI Academy (AI/ML), Milli Teknoloji Akademisi Specialization Program, Berlitz English Ecosystem Scholar (Hayırlı Sabancı, B1+)
 - **Location:** İstanbul / Sakarya / İzmir, Türkiye
@@ -62,6 +63,8 @@
 - **Other:** TypeScript, React, Electron, C++, C#, Java, Firebase
 
 ## Leadership & Volunteering
+
+- **Team Captain — SAÜ Synapse (Synapse Teams)** (2025 – Present): Captain and technical lead of SAÜ Synapse / Synapse competition teams across TEKNOFEST Healthcare AI (92 pts, Finalist) and national AI hackathons.
 
 - **Sponsorship Chair — SAÜ Advanced Systems Club** (Sep 2026 – Present): Leading sponsorship team and partner outreach; delivered 2 events and 2 sponsorship agreements.
 - **Entrepreneur / StarTex Finalist — SATSO Teknokent GFAST** (2025 – 2026): Completed 3-month incubation; pitched EnerjİZeka (https://enerjizeka.vercel.app/) in the Top 10 final.
