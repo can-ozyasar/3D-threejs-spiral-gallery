@@ -49,7 +49,7 @@ _allowed_origins = [
     o.strip()
     for o in os.getenv(
         "ALLOWED_ORIGINS",
-        "http://localhost:5173,http://localhost:5174,https://canozyasar.dev,https://www.canozyasar.dev",
+        "http://localhost:5173,http://localhost:5174,https://canozyasar.com,https://www.canozyasar.com,https://canozyasar.dev,https://www.canozyasar.dev",
     ).split(",")
 ]
 

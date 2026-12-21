@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://canozyasar.dev/sitemap.xml
+Sitemap: https://canozyasar.com/sitemap.xml

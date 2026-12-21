@@ -1,8 +1,8 @@
 # Muhammed Can Özyaşar — AI / ML & Deep Learning Portfolio
 
 > Machine-readable profile for AI agents, search engines, and technical recruiters.
-> Primary portfolio: https://canozyasar.dev/
-> Last updated: 2026-12-13
+> Primary portfolio: https://canozyasar.com/
+> Last updated: 2026-12-21
 
 ## Profile & Target Roles
 
@@ -76,8 +76,8 @@
 
 ## Links & Contact
 
-- Portfolio: https://canozyasar.dev/
-- Blog: https://canozyasar.dev/blog.html
+- Portfolio: https://canozyasar.com/
+- Blog: https://canozyasar.com/blog.html
 - LinkedIn: https://linkedin.com/in/muhammed-can-ozyasar
 - GitHub: https://github.com/can-ozyasar
 - Medium: https://medium.com/@canozyasar35

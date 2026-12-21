@@ -13,7 +13,7 @@ CHUNKS: list[dict] = [
             "Sakarya Üniversitesi Bilgisayar Mühendisliği 4. sınıf öğrencisi; AI/ML ve derin öğrenme alanında aday mühendislik ve junior pozisyonları hedefliyor. "
             "TUSAŞ LIFT UP veri mühendisliği ekip üyesi; Morexim, ProSicht ve Turkcell Global Bilgi stajları ile TÜBİTAK 2247-C STAR araştırmasını tamamladı. "
             "E-posta: can.ozyasarr@gmail.com. "
-            "Web sitesi: canozyasar.dev. GitHub: github.com/can-ozyasar. "
+            "Web sitesi: canozyasar.com. GitHub: github.com/can-ozyasar. "
             "LinkedIn: linkedin.com/in/muhammed-can-ozyasar. "
             "Konum: Sakarya / İzmir / İstanbul, Türkiye. "
         ),
@@ -92,7 +92,7 @@ CHUNKS: list[dict] = [
         "section": "Proje: RAG Portföy Asistanı",
         "text": (
             "Proje: RAG Portföy Asistanı (Can'ın Defteri) — bu sitedeki canlı sohbet asistanı. "
-            "Durum: canlı üretimde, canozyasar.dev adresinde erişilebilir. "
+            "Durum: canlı üretimde, canozyasar.com adresinde erişilebilir. "
             "Mimari: portföy ve proje içeriği üzerinde anlamsal arama için Qdrant vektör veritabanı ve Gemini embedding'leri; FastAPI backend; hız sınırlama, prompt injection savunması ve stateless izolasyon. "
             "Teknolojiler: Python, FastAPI, Qdrant, Google Gemini API, JavaScript. "
         ),
